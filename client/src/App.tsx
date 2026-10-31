@@ -35,6 +35,7 @@ import About from "@/pages/About";
 import DataPolicy from "@/pages/DataPolicy";
 import ChartMethodology from "@/pages/ChartMethodology";
 import Auth from "@/pages/Auth";
+import { SearchDocumentSync } from "@/components/SearchDocumentSync";
 import { AnalyticsBootstrap } from "@/components/AnalyticsBootstrap";
 
 function Router() {
@@ -81,6 +82,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <AnalyticsBootstrap />
+        <SearchDocumentSync />
         <Toaster />
         <Router />
       </TooltipProvider>

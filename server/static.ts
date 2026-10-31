@@ -32,6 +32,12 @@ export function serveStatic(app: Express) {
   }
 
   app.use(blockDevOnlyPaths);
+  app.use((req, res, next) => {
+    if (/^\/(?:auth|admin(?:-login)?|my-tracks|upload|submit(?:-track)?|profile\/me)(?:\/|$)/.test(req.path)) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    }
+    next();
+  });
 
   app.use(
     express.static(CLIENT_DIST, {
@@ -68,6 +74,8 @@ export function serveStatic(app: Express) {
         return res.sendFile(candidate);
       }
     }
+    const known = /^(?:\/|\/index\.html|\/(?:join|auth|new|music|music-video|creators|submit|upload|my-tracks|profile|battle|rising|community|submit-track|radio|admin|admin-login|about|data-policy|chart-methodology)|\/profile\/me(?:\/analytics)?|\/(?:community|mv)\/[^/]+)$/.test(pathname.replace(/\/+$/, "") || "/");
+    if (!known) { res.status(404); res.setHeader("X-Robots-Tag", "noindex"); }
     res.sendFile(path.resolve(CLIENT_DIST, "index.html"));
   });
 }
