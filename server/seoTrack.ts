@@ -36,12 +36,43 @@ function clip(s: string, n: number): string {
   return t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
 }
 
+/** Submission-form junk that must never reach a search snippet. */
+const STATUS_WORDS = /^(submitted|pending|approved|rejected|draft|none|n\/a|na|-|unknown|other|etc)$/i;
+const URL_RE = /(?:https?:\/\/|www\.)\S+/gi;
+
+/**
+ * Public, human-written text or "". Strips URLs, internal auto-generated notes
+ * and status placeholders; anything shorter than minLen after cleanup is junk.
+ */
+export function publicText(s: unknown, minLen = 20): string {
+  if (typeof s !== "string") return "";
+  if (/^\s*auto-created from\b/i.test(s)) return "";
+  const t = s.replace(URL_RE, " ").replace(/[@#]\S+/g, " ").replace(/\s+/g, " ").trim();
+  if (STATUS_WORDS.test(t) || t.length < minLen) return "";
+  return t;
+}
+
+/** AI tool name ("Suno", "Udio v4") or "" when the field holds a URL/status. */
+export function aiToolName(s: unknown): string {
+  if (typeof s !== "string") return "";
+  const t = s.trim();
+  if (!t || /https?:\/\/|www\.|[/@]/i.test(t) || STATUS_WORDS.test(t) || t.length > 40) return "";
+  return t;
+}
+
+function isoDate(d: unknown): string | undefined {
+  const t = d ? new Date(d as any) : null;
+  return t && !isNaN(t.getTime()) ? t.toISOString() : undefined;
+}
+
 interface Seo {
   title: string;
   description: string;
   url: string;
   image: string;
   summary: string;
+  /** Extra pre-escaped HTML appended to the summary (links, lyrics, lists). */
+  extraHtml?: string;
   jsonLd: object;
 }
 
@@ -76,7 +107,7 @@ export function inject(html: string, seo: Seo): string {
   sub(/<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:image" content="${img}" />`);
   const ld = `<script type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, "\\u003c")}</script>`;
   out = out.replace(/<\/head>/i, () => `    ${ld}\n  </head>`);
-  const summary = `<section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h2>${esc(seo.title)}</h2><p>${esc(seo.summary)}</p><nav><a href="/music">AI music chart</a> · <a href="/battle">AI music battles</a> · <a href="/ko/about">넥스 소개</a> · <a href="/en/about">About NEX</a></nav></section>`;
+  const summary = `<section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h1>${esc(seo.title)}</h1><p>${esc(seo.summary)}</p>${seo.extraHtml || ""}<nav><a href="/music">AI music chart</a> · <a href="/battle">AI music battles</a> · <a href="/ko/about">넥스 소개</a> · <a href="/en/about">About NEX</a></nav></section>`;
   out = out.replace(/<html lang="[^"]*"/i, '<html lang="en"');
   out = out.replace(/<\/body>/i, () => `${summary}</body>`);
   return out;
@@ -136,15 +167,17 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     const urls: string[] = STATIC_ROUTES.map(([p, prio, freq]) =>
       xmlLoc(`${ORIGIN}${p === "/" ? "/" : p}`, "", freq, prio),
     );
-    const creators = new Map<string, any>();
+    // creator username -> latest public track date (their profile's lastmod)
+    const creators = new Map<string, string>();
     for (const t of tracks) {
-      urls.push(xmlLoc(`${ORIGIN}/${t.trackType === "video" ? "mv" : "track"}/${t.id}`, lastmodOf(t.updatedAt || t.createdAt), "daily", "0.6"));
+      const mod = lastmodOf(t.updatedAt || t.createdAt);
+      urls.push(xmlLoc(`${ORIGIN}/${t.trackType === "video" ? "mv" : "track"}/${t.id}`, mod, "daily", "0.6"));
       const uname = t.creator?.username;
-      if (uname && !creators.has(uname)) creators.set(uname, t.creator);
+      if (uname && (creators.get(uname) ?? "") < mod) creators.set(uname, mod);
     }
-    for (const uname of creators.keys()) {
+    for (const [uname, mod] of Array.from(creators)) {
       urls.push(
-        xmlLoc(`${ORIGIN}/profile/${encodeURIComponent(uname)}`, "", "weekly", "0.5"),
+        xmlLoc(`${ORIGIN}/profile/${encodeURIComponent(uname)}`, mod, "weekly", "0.5"),
       );
     }
     const xml =
@@ -153,6 +186,37 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       urls.join("\n") +
       `\n</urlset>\n`;
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.send(xml);
+  });
+
+  // RSS of the newest public tracks — Naver Search Advisor collects new pages
+  // fastest through a submitted RSS feed (in addition to the sitemap).
+  app.get("/rss.xml", async (_req, res) => {
+    let tracks: any[];
+    try {
+      tracks = (await Promise.all([storage.getTracks({}), storage.getTracks({ trackType: "video" })])).flat().filter(isIndexableTrack);
+    } catch {
+      res.setHeader("Retry-After", "300");
+      return res.status(503).end();
+    }
+    const time = (t: any) => new Date(t.releaseDate || t.createdAt || 0).getTime() || 0;
+    const latest = Array.from(new Map(tracks.map((t) => [t.id, t])).values())
+      .sort((a, b) => time(b) - time(a))
+      .slice(0, 50);
+    const items = latest.map((t) => {
+      const link = `${ORIGIN}/${t.trackType === "video" ? "mv" : "track"}/${t.id}`;
+      const artist = t.artistName || t.creator?.username || "NEX Artist";
+      const desc = clip(publicText(t.description) || `${t.title} by ${artist} — AI-generated ${t.genre ? `${t.genre} ` : ""}music on NEX 넥스.`, 300);
+      const date = time(t) ? `<pubDate>${new Date(time(t)).toUTCString()}</pubDate>` : "";
+      return `<item><title>${esc(`${t.title} — ${artist}`)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><description>${esc(desc)}</description>${t.genre ? `<category>${esc(t.genre)}</category>` : ""}${date}</item>`;
+    });
+    const xml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>` +
+      `<title>NEX 넥스 — New AI Music</title><link>${ORIGIN}/</link>` +
+      `<description>Newest AI-generated tracks and music videos on NEX 넥스, the AI music battle chart.</description>` +
+      `<language>ko</language>${items.join("")}</channel></rss>\n`;
+    res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=3600");
     return res.send(xml);
   });
@@ -174,29 +238,62 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     if (req.path.startsWith("/track/") && isVideo) return res.redirect(301, `/mv/${id}`);
 
     const artist = track.artistName || track.creator?.username || "NEX Artist";
+    const uname = track.creator?.username;
+    const profileUrl = uname ? `${ORIGIN}/profile/${encodeURIComponent(uname)}` : undefined;
     const genre = track.genre ? `${track.genre} ` : "";
-    const tool = track.aiTool ? ` made with ${track.aiTool}` : "";
+    const toolName = aiToolName(track.aiTool);
+    const tool = toolName ? ` made with ${toolName}` : "";
+    const kind = isVideo ? "music video" : "track";
     const title = clip(`${track.title} — ${artist} | NEX 넥스 AI Music`, 70);
-    const description = clip(
-      track.description ||
-        `${track.title} by ${artist}, an AI-generated ${genre}track${tool}, competing head-to-head on the NEX AI music chart.`,
-      160,
-    );
+    const fallback = `${track.title} by ${artist} — an AI-generated ${genre}${kind}${tool}. Listen and vote in head-to-head AI music battles on NEX 넥스.`;
+    const about = publicText(track.description);
+    const description = clip(about || fallback, 160);
     const url = `${ORIGIN}/${isVideo ? "mv" : "track"}/${id}`;
     const image = track.coverImageUrl || `${ORIGIN}/og-image.png`;
+    const plays = Number(track.playsCount ?? track.playCount) || 0;
     const jsonLd = {
       "@context": "https://schema.org",
-      "@type": "MusicRecording",
-      name: track.title,
-      url,
-      genre: track.genre || undefined,
-      image: track.coverImageUrl || undefined,
-      byArtist: { "@type": "MusicGroup", name: artist },
-      isPartOf: { "@id": `${ORIGIN}/#website` },
+      "@graph": [
+        {
+          "@type": "MusicRecording",
+          name: track.title,
+          url,
+          genre: track.genre || undefined,
+          image: track.coverImageUrl || undefined,
+          description,
+          datePublished: isoDate(track.releaseDate || track.createdAt),
+          byArtist: { "@type": "MusicGroup", name: artist, url: profileUrl },
+          interactionStatistic: plays
+            ? { "@type": "InteractionCounter", interactionType: "https://schema.org/ListenAction", userInteractionCount: plays }
+            : undefined,
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "NEX", item: `${ORIGIN}/` },
+            { "@type": "ListItem", position: 2, name: isVideo ? "AI Music Videos" : "AI Music Chart", item: `${ORIGIN}${isVideo ? "/music-video" : "/music"}` },
+            { "@type": "ListItem", position: 3, name: track.title, item: url },
+          ],
+        },
+      ],
     };
-    const summary = `${track.title} is an AI-generated ${genre}track by ${artist}${tool}. Listen and vote on NEX, the ranking chart for AI music.`;
+    const summary = `${track.title} is an AI-generated ${genre}${kind} by ${artist}${tool}. Listen and vote on NEX 넥스, the ranking chart for AI music.`;
+    const facts = [
+      track.genre && `Genre: ${track.genre}`,
+      toolName && `AI tool: ${toolName}`,
+      plays && `Plays: ${plays}`,
+      Number(track.listenerVotes) > 0 && `Votes: ${track.listenerVotes}`,
+      Number(track.winStreak) > 0 && `Battle win streak: ${track.winStreak}`,
+    ].filter(Boolean) as string[];
+    const lyrics = typeof track.lyrics === "string" ? track.lyrics.trim().slice(0, 2000) : "";
+    const extraHtml =
+      (facts.length ? `<ul>${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
+      (about ? `<p>${esc(about)}</p>` : "") +
+      (uname ? `<p>Creator: <a href="/profile/${esc(encodeURIComponent(uname))}">${esc(artist)}</a></p>` : "") +
+      (lyrics ? `<h2>Lyrics · 가사</h2><p style="white-space:pre-line">${esc(lyrics)}</p>` : "");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    return res.send(inject(shell, { title, description, url, image, summary, jsonLd }));
+    return res.send(inject(shell, { title, description, url, image, summary, extraHtml, jsonLd }));
   });
 
   app.get("/community/:id", async (req, res) => {
@@ -233,28 +330,40 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     if (!publicTracks.length) res.setHeader("X-Robots-Tag", "noindex");
 
     const uname = profile.username || name;
-    const title = clip(`${uname} — AI Music Creator | NEX`, 70);
+    const display = publicTracks.find((t) => t.artistName)?.artistName || uname;
+    const bio = publicText(profile.bio);
+    const titles = publicTracks.slice(0, 3).map((t) => t.title).join(", ");
+    const title = clip(`${display} — AI Music Creator | NEX 넥스`, 70);
     const description = clip(
-      profile.bio ||
-        `${uname} is an AI music creator on NEX. See their tracks, battle record and chart history.`,
+      bio ||
+        `${display} is an AI music creator on NEX 넥스 with ${publicTracks.length} public ${publicTracks.length === 1 ? "track" : "tracks"}${titles ? `: ${titles}` : ""}. Listen and vote in AI music battles.`,
       160,
     );
     const url = `${ORIGIN}/profile/${encodeURIComponent(uname)}`;
     const image = profile.avatarUrl || `${ORIGIN}/og-image.png`;
+    const trackUrl = (t: any) => `/${t.trackType === "video" ? "mv" : "track"}/${t.id}`;
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
+      url,
       mainEntity: {
         "@type": "MusicGroup",
-        name: uname,
+        name: display,
+        alternateName: display !== uname ? uname : undefined,
         url,
         image: profile.avatarUrl || undefined,
-        description: profile.bio || undefined,
+        description,
+        track: publicTracks.slice(0, 50).map((t) => ({ "@type": "MusicRecording", name: t.title, url: `${ORIGIN}${trackUrl(t)}` })),
       },
       isPartOf: { "@id": `${ORIGIN}/#website` },
     };
-    const summary = `${uname} is an AI music creator on NEX, the ranking chart for AI-generated music. View their tracks, battle wins and chart positions.`;
+    const summary = `${display} is an AI music creator on NEX 넥스, the ranking chart for AI-generated music. View their tracks, battle wins and chart positions.`;
+    const extraHtml =
+      (bio ? `<p>${esc(bio)}</p>` : "") +
+      (publicTracks.length
+        ? `<h2>Tracks</h2><ul>${publicTracks.slice(0, 50).map((t) => `<li><a href="${trackUrl(t)}">${esc(t.title)}</a>${t.genre ? ` · ${esc(t.genre)}` : ""}</li>`).join("")}</ul>`
+        : "");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    return res.send(inject(shell, { title, description, url, image, summary, jsonLd }));
+    return res.send(inject(shell, { title, description, url, image, summary, extraHtml, jsonLd }));
   });
 }

@@ -277,7 +277,7 @@ function injectSeo(html: string, route: Route): string {
   out = out.replace(/<\/head>/i, `    ${ld}\n  </head>`);
   out = out.replace(/<html lang="[^"]*"/i, `<html lang="${route.path === "/" ? "ko" : "en"}"`);
 
-  const summary = `<section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;border-top:1px solid #1BC4CC;font:16px/1.8 system-ui"><h2>${esc(route.title)}</h2><p>${esc(route.summary)}</p><nav aria-label="NEX sections">${navLinks()}</nav><p><a href="/ko/about">한국어 소개</a> · <a href="/en/about">English introduction</a></p></section>`;
+  const summary = `<section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;border-top:1px solid #1BC4CC;font:16px/1.8 system-ui"><h1>${esc(route.title)}</h1><p>${esc(route.summary)}</p><nav aria-label="NEX sections">${navLinks()}</nav><p><a href="/ko/about">한국어 소개</a> · <a href="/en/about">English introduction</a></p></section>`;
   out = out.replace(/<\/body>/i, `${summary}</body>`);
 
   return out;
