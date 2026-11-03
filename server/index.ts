@@ -285,6 +285,14 @@ app.use((req, res, next) => {
     }
   })().catch((err) => console.error("[boot] community EN backfill failed:", err));
 
+  // Each deploy may change page content: re-announce every public URL to
+  // Naver/Bing via IndexNow (no-op outside production).
+  if (process.env.NODE_ENV === "production") {
+    void Promise.all([import("./seoTrack"), import("./indexNow")])
+      .then(async ([seo, indexNow]) => indexNow.notifyIndexNow(await seo.allPublicUrls(storage)))
+      .catch((err) => console.error("[boot] indexnow failed:", err));
+  }
+
   const { startDailySnapshotScheduler } = await import("./dailySnapshot");
   startDailySnapshotScheduler(storage);
   // Playback-issue email/in-app: on-demand only (e.g. /api/suno/audio fail). No daily full-catalog crawl.

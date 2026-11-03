@@ -142,6 +142,23 @@ function xmlLoc(loc: string, lastmod: string, freq: string, priority: string): s
 export function isIndexableTrack(track: any): boolean {
  return !!track && !track.isDeleted && ["PUBLISHED","BATTLE_POOL","APPROVED","CHART","MV"].includes(track.status);
 }
+/** Canonical public URLs of a track and its creator (for IndexNow pings). */
+export function trackUrls(track: any): string[] {
+  if (!isIndexableTrack(track)) return [];
+  const urls = [`${ORIGIN}/${track.trackType === "video" ? "mv" : "track"}/${track.id}`];
+  if (track.creator?.username) urls.push(`${ORIGIN}/profile/${encodeURIComponent(track.creator.username)}`);
+  return urls;
+}
+
+/** Every public URL the sitemap lists: fixed routes, tracks/MVs, creators. */
+export async function allPublicUrls(storage: any): Promise<string[]> {
+  const tracks = (await Promise.all([storage.getTracks({}), storage.getTracks({ trackType: "video" })])).flat();
+  return Array.from(new Set([
+    ...STATIC_ROUTES.map(([p]) => `${ORIGIN}${p}`),
+    ...tracks.flatMap(trackUrls),
+  ]));
+}
+
 function unavailable(res: any, code: number) {
  res.setHeader("X-Robots-Tag", "noindex");
  res.setHeader("Cache-Control", "no-store");

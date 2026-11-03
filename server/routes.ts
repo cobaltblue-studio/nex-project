@@ -3011,6 +3011,10 @@ export async function registerRoutes(
     }
     if (status === "BATTLE_POOL" || status === "PUBLISHED" || status === "MV") {
       const reviewedTrack = await storage.getTrack(reviewedTrackId);
+      // Newly public: tell Naver/Bing right away (fire-and-forget).
+      void Promise.all([import("./seoTrack"), import("./indexNow")])
+        .then(([seo, indexNow]) => indexNow.notifyIndexNow(seo.trackUrls(reviewedTrack)))
+        .catch((err) => console.error("[admin/review] indexnow failed", reviewedTrackId, err));
       const profileId = reviewedTrack?.creatorId;
       if (profileId) {
         const reviewedProfile = await storage.getProfile(profileId);
