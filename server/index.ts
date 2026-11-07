@@ -8,9 +8,14 @@ import { registerNexFaviconRoutes } from "./favicon";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { staticCompression } from "./compression";
 
 const app = express();
 const isProductionBoot = process.env.NODE_ENV === "production";
+
+// Compress HTML, JSON, JavaScript and CSS before they leave the Express app.
+// Hashed assets remain cacheable; compression varies responses by Accept-Encoding.
+app.use(staticCompression);
 
 app.use(
   helmet({

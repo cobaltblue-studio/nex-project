@@ -8,6 +8,13 @@ const pages: Record<string, [string, string]> = {
  '/radio': ['NEX Radio | Discover AI Music', 'Discover new AI songs and creators through NEX Radio.'],
  '/new': ['New AI Music | NEX', 'Explore the latest public AI music submissions on NEX.'],
  '/creators': ['AI Music Creators | NEX', 'Discover AI music creators and their tracks on NEX.'],
+ '/rising': ['Rising AI Music | NEX', 'Discover AI tracks gaining momentum through public activity on NEX.'],
+ '/music-video': ['AI Music Videos | NEX', 'Watch public AI music videos and discover their creators on NEX.'],
+ '/community': ['NEX Community | AI Music Creators', 'Discuss AI music, tracks and creator work with the NEX community.'],
+ '/about': ['About NEX | AI Music Battles, Charts & Radio', 'Learn how NEX helps listeners compare and discover AI music.'],
+ '/join': ['Submit Your AI Music | NEX', 'Learn how to submit a playable AI track for review and possible battle participation.'],
+ '/chart-methodology': ['NEX AI Music Chart Methodology', 'Read the published audio ranking weights, promotion rule and integrity notes.'],
+ '/data-policy': ['NEX Data & Ranking Integrity Policy', 'Read how NEX handles public statistics, submissions and ranking integrity.'],
 };
 /** Initial HTML is authoritative. On SPA navigation discard the previous page's
  * summary/schema so a song never retains another song's metadata. Direct visits

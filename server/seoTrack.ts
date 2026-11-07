@@ -21,6 +21,16 @@ import path from "path";
 const CLIENT_DIST = path.resolve(import.meta.dirname, "..", "client", "dist");
 const ORIGIN = "https://nexmusic.ai";
 
+export function safeSeoImageUrl(value: unknown): string {
+  if (typeof value !== "string") return `${ORIGIN}/og-image.png`;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : `${ORIGIN}/og-image.png`;
+  } catch {
+    return `${ORIGIN}/og-image.png`;
+  }
+}
+
 function esc(s: string): string {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -107,7 +117,7 @@ export function inject(html: string, seo: Seo): string {
   sub(/<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:image" content="${img}" />`);
   const ld = `<script type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, "\\u003c")}</script>`;
   out = out.replace(/<\/head>/i, () => `    ${ld}\n  </head>`);
-  const summary = `<section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h1>${esc(seo.title)}</h1><p>${esc(seo.summary)}</p>${seo.extraHtml || ""}<nav><a href="/music">AI music chart</a> · <a href="/battle">AI music battles</a> · <a href="/ko/about">넥스 소개</a> · <a href="/en/about">About NEX</a></nav></section>`;
+  const summary = `<noscript><section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h1>${esc(seo.title)}</h1><p>${esc(seo.summary)}</p>${seo.extraHtml || ""}<nav><a href="/music">AI music chart</a> · <a href="/battle">AI music battles</a> · <a href="/ko/about">넥스 소개</a> · <a href="/en/about">About NEX</a></nav></section></noscript>`;
   out = out.replace(/<html lang="[^"]*"/i, '<html lang="en"');
   out = out.replace(/<\/body>/i, () => `${summary}</body>`);
   return out;
@@ -130,6 +140,11 @@ const STATIC_ROUTES: Array<[path: string, priority: string, freq: string]> = [
   ["/join", "0.7", "weekly"],
   ["/ko/about", "0.7", "weekly"],
   ["/en/about", "0.7", "weekly"],
+  ["/ko/ai-music-battle", "0.8", "weekly"],
+  ["/ko/ai-music-chart", "0.8", "daily"],
+  ["/ko/ai-music-radio", "0.7", "weekly"],
+  ["/ko/submit-ai-music", "0.8", "weekly"],
+  ["/ko/how-ranking-works", "0.7", "weekly"],
 ];
 
 function xmlLoc(loc: string, lastmod: string, freq: string, priority: string): string {
@@ -266,7 +281,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     const about = publicText(track.description);
     const description = clip(about || fallback, 160);
     const url = `${ORIGIN}/${isVideo ? "mv" : "track"}/${id}`;
-    const image = track.coverImageUrl || `${ORIGIN}/og-image.png`;
+    const image = safeSeoImageUrl(track.coverImageUrl);
     const plays = Number(track.playsCount ?? track.playCount) || 0;
     const jsonLd = {
       "@context": "https://schema.org",
@@ -276,7 +291,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
           name: track.title,
           url,
           genre: track.genre || undefined,
-          image: track.coverImageUrl || undefined,
+          image,
           description,
           datePublished: isoDate(track.releaseDate || track.createdAt),
           byArtist: { "@type": "MusicGroup", name: artist, url: profileUrl },
@@ -357,7 +372,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       160,
     );
     const url = `${ORIGIN}/profile/${encodeURIComponent(uname)}`;
-    const image = profile.avatarUrl || `${ORIGIN}/og-image.png`;
+    const image = safeSeoImageUrl(profile.avatarUrl);
     const trackUrl = (t: any) => `/${t.trackType === "video" ? "mv" : "track"}/${t.id}`;
     const jsonLd = {
       "@context": "https://schema.org",
@@ -368,7 +383,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
         name: display,
         alternateName: display !== uname ? uname : undefined,
         url,
-        image: profile.avatarUrl || undefined,
+        image,
         description,
         track: publicTracks.slice(0, 50).map((t) => ({ "@type": "MusicRecording", name: t.title, url: `${ORIGIN}${trackUrl(t)}` })),
       },

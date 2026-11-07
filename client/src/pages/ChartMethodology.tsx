@@ -1,38 +1,54 @@
-import { Trophy, TrendingUp, Headphones, Zap } from "lucide-react";
+import { Trophy, Heart, Headphones, Users, Sparkles, Clock } from "lucide-react";
 
 export default function ChartMethodology() {
   const factors = [
     {
       icon: Trophy,
-      title: "Battle Win Rate",
-      description: "Tracks compete head-to-head in the battle arena. A higher win rate signals consistent quality and listener preference, heavily influencing chart position.",
+      title: "Battle Performance — 50%",
+      description: "Head-to-head results are the largest audio ranking signal. Repeated listener choices build a comparative record; one battle does not determine a track's overall quality.",
       color: "text-yellow-400",
       bgColor: "bg-yellow-400/10",
       borderColor: "border-yellow-400/20",
     },
     {
-      icon: TrendingUp,
-      title: "Total Votes",
-      description: "Community voting reflects broad listener support. Each unique vote adds weight to a track's ranking score, rewarding tracks that resonate with the audience.",
+      icon: Heart,
+      title: "Likes — 20%",
+      description: "Counted likes represent direct support for a track. Integrity limits can be applied to reduce duplicate or abnormal activity.",
       color: "text-primary",
       bgColor: "bg-primary/10",
       borderColor: "border-primary/20",
     },
     {
       icon: Headphones,
-      title: "Track Play Count",
-      description: "Sustained listening activity demonstrates genuine engagement. Play counts are spam-protected — only verified, time-gated listens are counted.",
+      title: "Counted Plays — 20%",
+      description: "Eligible listening activity contributes to the audio ranking. Not every page load is treated as a counted play, and integrity rules can exclude abnormal activity.",
       color: "text-blue-400",
       bgColor: "bg-blue-400/10",
       borderColor: "border-blue-400/20",
     },
     {
-      icon: Zap,
-      title: "Recent Activity Boost",
-      description: "Newly submitted tracks receive a temporary boost to ensure fresh music gets fair exposure. The boost decays over 72 hours, keeping the chart dynamic.",
+      icon: Users,
+      title: "Creator Followers — 10%",
+      description: "Follower relationships provide a limited creator signal. They cannot determine the chart alone because battle performance carries the largest weight.",
       color: "text-green-400",
       bgColor: "bg-green-400/10",
       borderColor: "border-green-400/20",
+    },
+    {
+      icon: Sparkles,
+      title: "Quality & Retention — up to +15%",
+      description: "The weighted base score can receive a multiplier from completion rate (up to 8%), save and relisten rate (up to 4%), and unique-listener depth (up to 3%).",
+      color: "text-fuchsia-400",
+      bgColor: "bg-fuchsia-400/10",
+      borderColor: "border-fuchsia-400/20",
+    },
+    {
+      icon: Clock,
+      title: "Freshness — first 72 hours",
+      description: "A new track receives 30 score points for its first 24 hours, 20 for hours 24–48, 10 for hours 48–72, and no freshness points after 72 hours.",
+      color: "text-orange-400",
+      bgColor: "bg-orange-400/10",
+      borderColor: "border-orange-400/20",
     },
   ];
 
@@ -44,9 +60,9 @@ export default function ChartMethodology() {
           Chart Methodology
         </h1>
         <p className="text-zinc-400 text-[13px] leading-relaxed">
-          NEX rankings are determined through a transparent, multi-signal system that combines
-          listener engagement and battle performance. No single metric can dominate — tracks must
-          prove themselves across multiple dimensions to earn a chart position.
+          The current NEX audio ranking starts with four weighted base signals, then applies
+          published quality, retention and freshness modifiers. The values below match the
+          production score function. Chart entry and a particular position are never guaranteed.
         </p>
       </div>
 
@@ -89,20 +105,21 @@ export default function ChartMethodology() {
         </div>
 
         <p>
-          The ranking score combines all four factors into a single composite value.
-          Winning battles, accumulating votes, and generating play counts all contribute
-          to a track's position on the chart.
+          The four base signals are log-normalized before weighting. The quality and retention
+          multiplier is applied to that weighted core, then the time-limited freshness points are
+          added. NEX may exclude duplicated or abnormal activity from the underlying counts.
         </p>
 
         <p>
-          Tracks that achieve a strong win rate over at least 10 battles are automatically
-          promoted to the official NEX Chart, where they compete for Top 100 placement.
+          Under the current promotion rule, an eligible audio track can move to CHART status after
+          at least 10 battles and a win rate of 55% or higher. Promotion does not guarantee a Top 100
+          position, continued placement, reach or earnings.
         </p>
       </div>
 
       <div className="border border-primary/20 bg-primary/5 rounded-sm p-8 text-center">
         <p className="text-primary font-bold text-sm uppercase tracking-widest" data-testid="text-methodology-closing">
-          Only the strongest tracks rise through the system and reach the official NEX charts.
+          Listen to the tracks, inspect the published signals, and make your own choice.
         </p>
       </div>
     </div>

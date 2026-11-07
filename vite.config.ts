@@ -31,6 +31,21 @@ export default defineConfig({
   },
   build: {
     outDir: "dist",
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("framer-motion")) return "vendor-motion";
+          if (id.includes("@radix-ui")) return "vendor-radix";
+          if (id.includes("lucide-react") || id.includes("react-icons")) return "vendor-icons";
+          if (id.includes("@tanstack")) return "vendor-query";
+          if (id.includes("recharts")) return "vendor-charts";
+          if (id.includes("firebase")) return "vendor-firebase";
+          if (/node_modules\/(react|react-dom|scheduler|wouter)\//.test(id)) return "vendor-react";
+          return undefined;
+        },
+      },
+    },
   },
   resolve: {
     alias: {

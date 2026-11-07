@@ -24,6 +24,11 @@ export const NEX_DATA_DICTIONARY = {
       audio: { battle: 0.5, likes: 0.2, plays: 0.2, followers: 0.1 },
       mv: { plays: 0.4, likes: 0.35, comments: 0.25 },
     },
+    qualityBonusMax: {
+      audio: { completionRate: 0.08, saveRelistenRate: 0.04, uniqueListenerDepth: 0.03 },
+      mv: { completionRate: 0.06, saveRelistenRate: 0.04 },
+    },
+    freshnessBoost: { first24Hours: 30, hours24To48: 20, hours48To72: 10, after72Hours: 0 },
   },
   exports: {
     "creator-tracks.csv": {

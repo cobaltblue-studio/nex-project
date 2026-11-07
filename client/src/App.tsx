@@ -1,47 +1,52 @@
 import { Switch, Route } from "wouter";
+import { lazy, Suspense, type ComponentType } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 
 // Components
 import { Layout } from "@/components/Layout";
 import { OnboardingModal } from "@/components/OnboardingModal";
 import { CountrySelectModal } from "@/components/CountrySelectModal";
 
-// Pages
-import { Home } from "@/pages/Home";
-import { Join } from "@/pages/Join";
-import { CreatorList } from "@/pages/CreatorList";
-import { ProfileMe } from "@/pages/ProfileMe";
-import { CreatorAnalytics } from "@/pages/CreatorAnalytics";
-import { ProfileDetail } from "@/pages/ProfileDetail";
-import { TrackDetail } from "@/pages/WorkDetail";
-import { MVDetail } from "@/pages/MVDetail";
-import { UploadTrack } from "@/pages/UploadTrack";
-import { MyTracks } from "@/pages/MyTracks";
-import { Battle } from "@/pages/Battle";
-import { Rising } from "@/pages/Rising";
-import { Music } from "@/pages/Music";
-import { New } from "@/pages/New";
-import { MusicVideo } from "@/pages/MusicVideo";
-import SubmitTrack from "@/pages/SubmitTrack";
-import AdminPanel from "@/pages/AdminPanel";
-import AdminLogin from "@/pages/AdminLogin";
-import NexRadio from "@/pages/Radio";
-import Community from "@/pages/Community";
-import About from "@/pages/About";
-import DataPolicy from "@/pages/DataPolicy";
-import ChartMethodology from "@/pages/ChartMethodology";
-import Auth from "@/pages/Auth";
 import { SearchDocumentSync } from "@/components/SearchDocumentSync";
 import { AnalyticsBootstrap } from "@/components/AnalyticsBootstrap";
+
+function lazyNamed<T extends Record<string, unknown>>(loader: () => Promise<T>, name: keyof T) {
+  return lazy(async () => ({ default: (await loader())[name] as ComponentType }));
+}
+
+const Home = lazyNamed(() => import("@/pages/Home"), "Home");
+const Join = lazyNamed(() => import("@/pages/Join"), "Join");
+const CreatorList = lazyNamed(() => import("@/pages/CreatorList"), "CreatorList");
+const ProfileMe = lazyNamed(() => import("@/pages/ProfileMe"), "ProfileMe");
+const CreatorAnalytics = lazyNamed(() => import("@/pages/CreatorAnalytics"), "CreatorAnalytics");
+const TrackDetail = lazyNamed(() => import("@/pages/WorkDetail"), "TrackDetail");
+const MVDetail = lazyNamed(() => import("@/pages/MVDetail"), "MVDetail");
+const UploadTrack = lazyNamed(() => import("@/pages/UploadTrack"), "UploadTrack");
+const MyTracks = lazyNamed(() => import("@/pages/MyTracks"), "MyTracks");
+const Battle = lazyNamed(() => import("@/pages/Battle"), "Battle");
+const Rising = lazyNamed(() => import("@/pages/Rising"), "Rising");
+const Music = lazyNamed(() => import("@/pages/Music"), "Music");
+const New = lazyNamed(() => import("@/pages/New"), "New");
+const MusicVideo = lazyNamed(() => import("@/pages/MusicVideo"), "MusicVideo");
+const SubmitTrack = lazy(() => import("@/pages/SubmitTrack"));
+const AdminPanel = lazy(() => import("@/pages/AdminPanel"));
+const AdminLogin = lazy(() => import("@/pages/AdminLogin"));
+const NexRadio = lazy(() => import("@/pages/Radio"));
+const Community = lazy(() => import("@/pages/Community"));
+const About = lazy(() => import("@/pages/About"));
+const DataPolicy = lazy(() => import("@/pages/DataPolicy"));
+const ChartMethodology = lazy(() => import("@/pages/ChartMethodology"));
+const Auth = lazy(() => import("@/pages/Auth"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   return (
     <Layout>
-      <Switch>
+      <Suspense fallback={<div className="min-h-[45vh] flex items-center justify-center text-xs uppercase tracking-[0.3em] text-zinc-500">Loading NEX</div>}>
+       <Switch>
         <Route path="/" component={Home} />
         <Route path="/join" component={Join} />
         <Route path="/auth" component={Auth} />
@@ -70,7 +75,8 @@ function Router() {
         <Route path="/track/:id" component={TrackDetail} />
         <Route path="/mv/:id" component={MVDetail} />
         <Route component={NotFound} />
-      </Switch>
+       </Switch>
+      </Suspense>
       <OnboardingModal />
       <CountrySelectModal />
     </Layout>

@@ -1,125 +1,69 @@
 import { motion } from "framer-motion";
-import { Shield, Zap, Flame, Crown, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Headphones, Swords, Trophy } from "lucide-react";
 import { Link } from "wouter";
 import { buildApiUrl } from "@/lib/apiOrigin";
 
-export function Join() {
-  const leagues = [
-    {
-      name: "Spark",
-      score: "Avg ≥ 65",
-      req: "3+ Works",
-      icon: Zap,
-      color: "text-zinc-400",
-      bg: "bg-zinc-500/5",
-      border: "border-zinc-500/20",
-    },
-    {
-      name: "Core",
-      score: "Avg ≥ 75",
-      req: "1 Top 50 Entry",
-      icon: Shield,
-      color: "text-cyan-400",
-      bg: "bg-cyan-500/5",
-      border: "border-cyan-500/20",
-      glow: "shadow-[0_0_15px_rgba(34,211,238,0.1)]",
-    },
-    {
-      name: "Ascendant",
-      score: "Avg ≥ 85",
-      req: "2 Top 20 Entries",
-      icon: Flame,
-      color: "text-fuchsia-400",
-      bg: "bg-fuchsia-500/5",
-      border: "border-fuchsia-500/20",
-      glow: "shadow-[0_0_20px_rgba(192,38,211,0.15)]",
-    },
-    {
-      name: "Sovereign",
-      score: "Legendary",
-      req: "Committee Approval",
-      icon: Crown,
-      color: "text-amber-400",
-      bg: "bg-amber-500/5",
-      border: "border-amber-500/20",
-      glow: "shadow-[0_0_30px_rgba(251,191,36,0.2)]",
-    },
-  ];
+const steps = [
+  {
+    title: "Submit a public track",
+    body: "Sign in, add the track information requested by NEX, and submit a playable public source. Submissions are reviewed against current service rules.",
+    icon: Headphones,
+  },
+  {
+    title: "Enter the battle pool",
+    body: "Approved audio tracks can appear in head-to-head battles. Listeners compare the fixed highlight sections and choose the track they prefer.",
+    icon: Swords,
+  },
+  {
+    title: "Build a public record",
+    body: "Battle results, counted plays and other published engagement signals contribute to the chart. Entry, position and earnings are never guaranteed.",
+    icon: Trophy,
+  },
+];
 
+export function Join() {
   return (
-    <motion.div 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="space-y-16 pb-12"
-    >
-      <section className="text-center space-y-8 pt-8">
-        <div className="inline-block px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
-          Authority Ranking Layer
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-12 pb-12">
+      <section className="text-center space-y-6 pt-8">
+        <div className="inline-block px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-[0.2em]">
+          Creator entry
         </div>
-        <h1 className="text-5xl md:text-8xl font-display font-bold text-white tracking-tighter leading-[0.9] neon-text-green">
-          THE <span className="text-primary neon-text">NEX</span><br />LEAGUE
+        <h1 className="text-4xl md:text-7xl font-display font-bold text-white tracking-tighter leading-tight">
+          PUT YOUR AI MUSIC<br /><span className="text-primary">IN THE ARENA</span>
         </h1>
-        <p className="text-zinc-400 font-sans max-w-xl mx-auto text-base md:text-lg leading-relaxed">
-          NEX prioritizes <strong className="text-white">Craft Quality</strong> over viral metrics. Our proprietary AI Score Engine validates every prompt and output.
+        <p className="text-zinc-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+          NEX gives AI music creators a place to submit a track, meet listeners through direct comparison, and build a visible performance history.
         </p>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <a
-            href={buildApiUrl("/api/auth/login")}
-            className="w-full sm:w-auto flex items-center justify-center gap-3 bg-primary text-black font-bold uppercase tracking-widest px-10 py-4 rounded-sm hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,240,255,0.3)]"
-          >
-            Connect Account <ArrowRight className="w-4 h-4" />
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <a href={buildApiUrl("/api/auth/login")} className="w-full sm:w-auto flex items-center justify-center gap-3 bg-primary text-black font-bold uppercase tracking-widest px-10 py-4 rounded-sm hover:brightness-110 active:scale-95 transition-all">
+            Sign in to submit <ArrowRight className="w-4 h-4" />
           </a>
-          <Link href="/board" className="w-full sm:w-auto text-zinc-400 hover:text-white font-bold uppercase tracking-widest text-sm px-8 py-4 transition-colors">
-            View Leaderboard
+          <Link href="/battle" className="w-full sm:w-auto text-zinc-300 hover:text-white font-bold uppercase tracking-widest text-sm px-8 py-4 transition-colors">
+            Experience a battle
           </Link>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {leagues.map((league, idx) => (
-          <motion.div
-            key={league.name}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className={`p-10 rounded-sm border transition-all group hover:border-white/20 ${league.bg} ${league.border} ${league.glow || ''}`}
-          >
-            <div className="flex items-start justify-between mb-8">
-              <league.icon className={`w-10 h-10 ${league.color}`} />
-              <div className="text-[10px] font-bold uppercase tracking-widest opacity-40">Tier 0{idx + 1}</div>
-            </div>
-            <h3 className={`text-4xl font-display font-bold uppercase tracking-tighter mb-6 ${league.color}`}>
-              {league.name}
-            </h3>
-            <div className="space-y-4">
-              <div className="flex justify-between items-center text-xs border-b border-white/5 pb-4">
-                <span className="text-zinc-500 uppercase tracking-widest">AI Craft Score</span>
-                <span className="font-bold text-white">{league.score}</span>
-              </div>
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-zinc-500 uppercase tracking-widest">Requirement</span>
-                <span className="font-bold text-white">{league.req}</span>
-              </div>
-            </div>
-          </motion.div>
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="How to submit AI music to NEX">
+        {steps.map((step, index) => (
+          <motion.article key={step.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }} className="p-7 border border-white/10 bg-white/[0.03] rounded-sm">
+            <step.icon className="w-7 h-7 text-primary mb-5" />
+            <p className="text-[10px] text-zinc-600 font-bold tracking-[0.3em] mb-2">0{index + 1}</p>
+            <h2 className="text-lg text-white font-bold mb-3">{step.title}</h2>
+            <p className="text-sm text-zinc-400 leading-7">{step.body}</p>
+          </motion.article>
         ))}
       </section>
 
-      <section className="bg-white/5 border border-white/10 p-12 rounded-sm text-center space-y-6">
-        <h2 className="text-2xl font-display font-bold uppercase tracking-widest text-white neon-text-green">Verified Authority</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          {[
-            "Prompt Authentication",
-            "Model Verification",
-            "Proof of Creation"
-          ].map(text => (
-            <div key={text} className="flex flex-col items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-primary" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{text}</span>
-            </div>
-          ))}
-        </div>
+      <section className="border border-primary/20 bg-primary/5 rounded-sm p-7 md:p-10 space-y-4">
+        <h2 className="text-xl text-white font-bold">Before you submit</h2>
+        <ul className="grid md:grid-cols-2 gap-3 text-sm text-zinc-300 leading-6 list-disc pl-5">
+          <li>Use a source that listeners can play publicly.</li>
+          <li>Submit only music you are authorized to share.</li>
+          <li>Describe the creator and AI tool accurately.</li>
+          <li>Playback can depend on the external provider.</li>
+        </ul>
+        <p className="text-xs text-zinc-500">NEX may review, hold or decline a submission under its current service and integrity rules.</p>
       </section>
     </motion.div>
   );

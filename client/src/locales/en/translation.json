@@ -19,18 +19,18 @@
       "headline": "Elite Artist Entry",
       "tagline": "Many challenge, but only selected tracks sound the victory.",
       "points": [
-        "Entry into charts after Admin quality review.",
-        "Spam/meaningless submissions blocked by entropy analysis.",
-        "Skill proven through public prompt recipes."
+        "Submissions are reviewed under current service rules.",
+        "Duplicate or abnormal activity may be excluded from counting.",
+        "Public creator and production details help listeners understand the track."
       ]
     },
     "battleCard": {
       "headline": "Real-time Data Battle",
-      "tagline": "Unmanipulatable real-time data is your weapon.",
+      "tagline": "Published listening and battle signals build a track record.",
       "points": [
-        "Weighted summation after log normalization.",
-        "New track/completion rate quality signals reflected.",
-        "Rankings kept up-to-date with index recalculation."
+        "Audio ranking weights are published in the methodology.",
+        "Counted battles, likes, plays and follower signals are combined.",
+        "Completion, save/relisten, unique-listener and 72-hour freshness modifiers also apply."
       ]
     },
     "metrics": {
@@ -301,24 +301,24 @@
     "newToday": "New Today",
     "whatIsNexEyebrow": "What is NEX",
     "billboardTitle": "The Billboard for AI Music",
-    "billboardBody": "AI-generated music is a rapidly growing creative category with no definitive ranking authority. NEX fills that gap — a transparent, community-driven chart that establishes credibility and discoverability for AI music creators worldwide.",
+    "billboardBody": "AI-generated music is a rapidly growing creative category. NEX gives listeners one place to compare tracks through battles, explore a public chart and discover AI music creators.",
     "credibilityTitle": "Credibility",
-    "credibilityBody": "Rankings are determined by battle wins, community votes, and play counts — not marketing spend. Every position is earned through performance.",
+    "credibilityBody": "The current audio ranking uses 50/20/20/10 base weights for battles, likes, plays and followers, then applies published quality, retention and 72-hour freshness modifiers. Entry and a particular position are not guaranteed.",
     "discoveryTitle": "Discovery",
-    "discoveryBody": "The battle system surfaces quality tracks regardless of follower count. New creators compete on equal footing with established ones.",
+    "discoveryBody": "Battles let listeners compare two tracks directly. New and established creators can both submit eligible music, subject to review and service rules.",
     "transparencyTitle": "Transparency",
-    "transparencyBody": "Every ranking factor is visible. Listeners see battle records, win rates, play counts, and vote totals — no hidden algorithms.",
+    "transparencyBody": "NEX publishes the current audio ranking weights and available track statistics. Integrity controls may be applied to duplicated or abnormal activity.",
     "engineEyebrow": "The Engine",
     "battleRankingsTitle": "Battle-Driven Rankings",
-    "battleRankingsBody": "Two tracks enter. One wins. The battle engine is the core mechanism that drives all chart movement on NEX.",
+    "battleRankingsBody": "Two tracks enter and the listener chooses one. Accumulated battle performance is the largest published signal in the current audio ranking.",
     "stepSubmitTitle": "Submit",
     "stepSubmitBody": "Creator uploads an AI-generated track with a YouTube or SoundCloud link",
     "stepBattleTitle": "Battle",
     "stepBattleBody": "Track enters the battle pool and faces head-to-head matchups against other tracks",
     "stepRiseTitle": "Rise",
-    "stepRiseBody": "Tracks with strong win rates enter the Rising category — proving themselves",
+    "stepRiseBody": "Eligible tracks can appear in discovery surfaces as their public activity changes",
     "stepChartTitle": "Chart",
-    "stepChartBody": "Top performers earn a spot in the official NEX Top 100 chart",
+    "stepChartBody": "Eligible audio tracks can reach CHART status after 10 battles and a 55% win rate",
     "liveBattleEyebrow": "Live Battle",
     "trackAFallback": "Track A",
     "trackBFallback": "Track B",

@@ -3,6 +3,21 @@ import fs from "fs";
 import path from "path";
 const CLIENT_DIST = path.resolve(import.meta.dirname, "..", "client", "dist");
 
+export function trailingSlashRedirect(req: Request, res: Response, next: NextFunction) {
+  if (
+    (req.method === "GET" || req.method === "HEAD") &&
+    req.path.length > 1 &&
+    req.path.endsWith("/") &&
+    !req.path.startsWith("/api/") &&
+    !req.path.startsWith("/auth/")
+  ) {
+    const queryIndex = (req.originalUrl || req.url || "").indexOf("?");
+    const query = queryIndex >= 0 ? (req.originalUrl || req.url).slice(queryIndex) : "";
+    return res.redirect(301, `${req.path.replace(/\/+$/, "")}${query}`);
+  }
+  next();
+}
+
 function requestPathname(req: Request): string {
   const raw = req.originalUrl || req.url || "";
   return raw.split("?")[0] || "/";
@@ -32,6 +47,7 @@ export function serveStatic(app: Express) {
   }
 
   app.use(blockDevOnlyPaths);
+  app.use(trailingSlashRedirect);
   app.use((req, res, next) => {
     if (/^\/(?:auth|admin(?:-login)?|my-tracks|upload|submit(?:-track)?|profile\/me)(?:\/|$)/.test(req.path)) {
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
