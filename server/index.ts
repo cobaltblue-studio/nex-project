@@ -9,9 +9,13 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { staticCompression } from "./compression";
+import { startStallWatchdog } from "./stallWatchdog";
 
 const app = express();
 const isProductionBoot = process.env.NODE_ENV === "production";
+
+// Restart on a stuck event loop and log what was in flight (see server/stallWatchdog.ts).
+if (isProductionBoot) app.use(startStallWatchdog());
 
 // Compress HTML, JSON, JavaScript and CSS before they leave the Express app.
 // Hashed assets remain cacheable; compression varies responses by Accept-Encoding.
