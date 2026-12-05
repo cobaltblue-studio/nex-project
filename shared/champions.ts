@@ -5,7 +5,7 @@
 
 /** NEX's own (founder/studio) creator profiles. Their tracks rank normally but are labelled
  *  "NEX Studio" and never win weekly/season titles or prizes. */
-export const NEX_STUDIO_PROFILE_IDS: readonly number[] = [26, 51, 57, 99];
+export const NEX_STUDIO_PROFILE_IDS: readonly number[] = [24, 26, 51, 57, 99];
 export const isStudioCreator = (creatorId?: number | null) =>
   creatorId != null && NEX_STUDIO_PROFILE_IDS.includes(Number(creatorId));
 

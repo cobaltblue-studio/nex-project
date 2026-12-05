@@ -113,6 +113,11 @@ export default function DataPolicy() {
                 <strong className="text-zinc-300">비독점적 이용</strong> 권한을 부여받으며, 오디오/영상 파일 자체를
                 재판매하지 않습니다.
               </p>
+              <p className="mt-2">
+                <strong className="text-zinc-300">홍보·믹스·라이브 재생 (2026-12-06 추가)</strong>: 곡을 제출하면 NEX가 그 곡을 크레딧(곡명·크리에이터명·링크)과 함께
+                주간 LIVE MIX, 라이브 재생·송출, NEX 공식 숏폼·SNS 소개에 사용하는 데 동의하는 것으로 합니다. 원하지 않으면 언제든{" "}
+                d9ckoblack@gmail.com으로 알려 주세요. 해당 곡은 다음 회차부터 빠집니다. 이 날짜 이전에 제출된 곡은 공지 후 7일 동안 제외 요청을 받습니다.
+              </p>
             </section>
 
             <section>
@@ -237,6 +242,12 @@ export default function DataPolicy() {
                 Creators retain rights to submitted tracks, prompts, and links. By using NEX you grant a{" "}
                 <strong className="text-zinc-300">non-exclusive</strong> license for chart operation, statistics, and
                 service operation. We do not resell audio/video files.
+              </p>
+              <p className="mt-2">
+                <strong className="text-zinc-300">Promotion, mixes and live play (added 2026-12-06)</strong>: by submitting a track you agree that NEX may use it,
+                with credit (title, creator name, link), in the weekly LIVE MIX, live playback and streams, and official NEX shorts and social posts.
+                To opt out at any time, email d9ckoblack@gmail.com and the track is left out from the next edition. Tracks submitted before this date
+                get a 7-day opt-out window after the notice.
               </p>
             </section>
 

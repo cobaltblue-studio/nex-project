@@ -75,7 +75,9 @@
     "limitGuardianHint": "새 곡을 올리려면 My Tracks에서 기존 곡을 아카이브한 뒤, 교체 쿨다운(24시간)이 지나야 합니다.",
     "limitGuardianDismiss": "알겠어요",
     "submitError": "제출에 실패했습니다. 다시 시도해 주세요.",
-    "aiPromptPlaceholder": "이 곡의 음악적 철학과 핵심 프롬프트를 상세히 적어주세요. 최소 {{min}}자 이상 필수. 성의 없는 설명은 승인이 거절될 수 있습니다."
+    "aiPromptPlaceholder": "이 곡의 음악적 철학과 핵심 프롬프트를 상세히 적어주세요. 최소 {{min}}자 이상 필수. 성의 없는 설명은 승인이 거절될 수 있습니다.",
+    "promoConsent": "NEX가 이 곡을 크레딧과 함께 주간 LIVE MIX, 라이브 재생·송출, NEX 공식 숏폼·SNS 소개에 사용하는 데 동의합니다. (권리는 계속 크리에이터에게 있습니다)",
+    "promoConsentLink": "자세히"
   },
   "trackAdmin": {
     "editRequestSentTitle": "수정 요청 전송됨 (Edit request sent)",

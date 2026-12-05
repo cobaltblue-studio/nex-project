@@ -58,7 +58,7 @@ import {
   sunoUpstreamFetchHeaders,
 } from "./suno-audio";
 import { resolveSoundCloudShareToPermalink } from "./soundcloud-resolve";
-import { recordAnalyticsEvents, type AnalyticsEventInput } from "./analytics";
+import { recordAnalyticsEvents, recordServerAnalyticsEvent, type AnalyticsEventInput } from "./analytics";
 import { emailFromPreview, isDeliverableEmail, isEmailEnabled, isSandboxEmailFrom, probeResendApiKey, sendTestEmail } from "./email";
 import {
   enqueueAnnouncementCampaign,
@@ -1266,6 +1266,7 @@ export async function registerRoutes(
       trackType,
       aiPrompt,
       originalityConfirmed,
+      promoConsent,
       coverImageUrl,
       portfolioLink,
     } = req.body;
@@ -1402,6 +1403,14 @@ export async function registerRoutes(
       portfolioLink: portfolio,
       creatorId: p.id,
     });
+    // Consent to mixes / live play / official promo is part of the submission terms; keep a record per track.
+    if (promoConsent === true) {
+      void recordServerAnalyticsEvent({
+        eventName: "track_promo_consent",
+        userId: p.userId,
+        properties: { trackId: t.id, terms: "2026-12-06" },
+      }).catch(() => {});
+    }
     res.status(201).json({
       message: apiMsg("제출이 완료되었습니다", "Success"),
       trackId: t.id,

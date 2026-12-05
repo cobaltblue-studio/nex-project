@@ -126,6 +126,9 @@ function makeSubmitSchema(t: TFunction, isKorean: boolean, needsContactEmail: bo
       message: "You must confirm this track is original AI-generated content",
     }),
     videoVisibilityConfirmed: z.boolean().default(false),
+    promoConsent: z.boolean().refine((val) => val === true, {
+      message: "Consent is required to submit / 제출하려면 동의가 필요합니다",
+    }),
   }).superRefine((data, ctx) => {
     if (data.trackType === "video" && !data.videoVisibilityConfirmed) {
       ctx.addIssue({
@@ -210,6 +213,7 @@ function SubmitTrackForm() {
       aiPrompt: "",
       coverImageUrl: "",
       originalityConfirmed: false,
+      promoConsent: false,
       videoVisibilityConfirmed: false,
     },
   });
@@ -800,6 +804,25 @@ function SubmitTrackForm() {
                   <p className="text-xs text-red-400 mt-1.5 ml-7 uppercase tracking-widest">
                     {form.formState.errors.originalityConfirmed.message}
                   </p>
+                )}
+              </div>
+
+              {/* Mix / live / promo consent (terms 2026-12-06) */}
+              <div>
+                <label className="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    {...form.register("promoConsent")}
+                    data-testid="checkbox-promo-consent"
+                    className="mt-0.5 w-4 h-4 rounded-sm border border-white/20 bg-black/40 accent-primary cursor-pointer"
+                  />
+                  <span className="text-sm text-zinc-300 leading-relaxed group-hover:text-white transition-colors">
+                    {t("submitTrack.promoConsent")}{" "}
+                    <a href="/data-policy" target="_blank" rel="noreferrer" className="text-arena underline">{t("submitTrack.promoConsentLink")}</a>
+                  </span>
+                </label>
+                {form.formState.errors.promoConsent && (
+                  <p className="text-xs text-red-400 mt-1.5 ml-7">{form.formState.errors.promoConsent.message}</p>
                 )}
               </div>
 

@@ -75,7 +75,9 @@
     "limitGuardianHint": "To upload again, archive a track from My Tracks, then wait for the rotation cooldown (24 hours).",
     "limitGuardianDismiss": "Got it",
     "submitError": "Submission failed. Try again.",
-    "aiPromptPlaceholder": "Describe the musical philosophy and core prompts for this track. Minimum {{min}} characters. Low-effort text may be rejected under NEX policy."
+    "aiPromptPlaceholder": "Describe the musical philosophy and core prompts for this track. Minimum {{min}} characters. Low-effort text may be rejected under NEX policy.",
+    "promoConsent": "I agree that NEX may use this track, with credit, in the weekly LIVE MIX, live playback and streams, and official NEX shorts and social posts. (You keep all rights.)",
+    "promoConsentLink": "Details"
   },
   "trackAdmin": {
     "editRequestSentTitle": "Edit request sent",

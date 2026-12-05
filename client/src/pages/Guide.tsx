@@ -90,6 +90,7 @@ export function Guide() {
           <Link href="/submit-track" className="inline-flex items-center gap-2 rounded-xl bg-arena px-5 py-3 font-bold text-[hsl(var(--nex-on-wow))]"><Upload className="h-5 w-5" aria-hidden />{ko ? "곡 올리기" : "Submit a track"}</Link>
           <Link href="/chart-methodology" className="inline-flex items-center rounded-xl border border-white/20 px-5 py-3 font-semibold text-white hover:bg-white/5">{ko ? "점수 공식 보기" : "Chart formula"}</Link>
         </div>
+        <p className="text-sm text-zinc-400">{ko ? "올린 곡은 크레딧과 함께 주간 LIVE MIX·라이브 재생·NEX 공식 숏폼 소개에 쓰일 수 있습니다. 원하지 않으면 언제든 제외를 요청할 수 있습니다." : "Submitted tracks may appear, with credit, in the weekly LIVE MIX, live play and official NEX shorts. You can opt out at any time."}{" "}<Link href="/data-policy" className="text-arena underline">{ko ? "자세히" : "Details"}</Link></p>
         <p className="text-sm text-zinc-400">{ko ? "Suno 곡이 배틀에서 재생되지 않으면 Suno에서 곡을 '공개(Public)'로 바꿔 주세요." : "If a Suno track won't play in battles, set it to Public on Suno."}</p>
       </section>
 
