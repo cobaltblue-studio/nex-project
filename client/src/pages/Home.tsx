@@ -50,7 +50,7 @@ function TrackLine({ track, rank }: { track: HomeTrack; rank?: number }) {
       ) : null}
       <Cover track={track} />
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1.5 text-[15px] font-semibold text-white"><span className="truncate">{track.title}</span><StudioBadge creatorId={track.creatorId} /></p>
+        <p className="flex min-w-0 items-center gap-1.5 text-[15px] font-semibold text-white"><span className="min-w-0 truncate">{track.title}</span><StudioBadge creatorId={track.creatorId} /></p>
         <p className="truncate text-sm text-zinc-400">
           {track.creatorName || track.artistName}
           {track.genre ? <span className="text-zinc-400"> · {track.genre}</span> : null}

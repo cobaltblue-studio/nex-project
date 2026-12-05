@@ -53,7 +53,7 @@ function Cover({ e, size }: { e: ChampionEntry; size: string }) {
 export function ChampionRow({ e, rank }: { e: ChampionEntry; rank?: number }) {
   const ko = useKo();
   return (
-    <Link href={`/track/${e.trackId}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/5">
+    <Link href={`/track/${e.trackId}`} className="flex min-w-0 items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/5">
       {rank !== undefined ? <span className={`w-6 text-center font-display text-lg font-bold ${rank === 1 ? "text-arena" : "text-zinc-300"}`}>{rank}</span> : null}
       <Cover e={e} size="h-11 w-11" />
       <div className="min-w-0 flex-1">
@@ -80,7 +80,7 @@ export function WeeklyChampionCard() {
   return (
     <section className="grid gap-4 rounded-2xl border border-[hsl(var(--nex-wow-ember)/0.4)] bg-[linear-gradient(120deg,hsl(var(--nex-wow-ember)/0.14),rgba(10,11,16,0.85))] p-4 md:grid-cols-[1fr_1fr] md:p-5" data-testid="section-weekly-champion">
       {champ && last ? (
-        <Link href={`/track/${champ.trackId}`} className="flex items-center gap-4 rounded-xl p-1 hover:bg-white/5">
+        <Link href={`/track/${champ.trackId}`} className="flex min-w-0 items-center gap-4 rounded-xl p-1 hover:bg-white/5">
           <Cover e={champ} size="h-20 w-20 md:h-24 md:w-24" />
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-sm font-bold text-arena">
@@ -100,7 +100,7 @@ export function WeeklyChampionCard() {
           <p className="mt-1 text-sm text-zinc-300">{ko ? "이번 주 배틀 승리가 가장 많은 곡이 월요일에 챔피언이 됩니다." : "The track with the most battle wins this week is crowned on Monday."}</p>
         </div>
       )}
-      <div>
+      <div className="min-w-0">
         <div className="mb-1 flex items-center justify-between gap-2">
           <p className="text-sm font-bold text-white">{ko ? `이번 주 레이스${data.currentSeason ? ` · 시즌 ${data.currentSeason}` : ""}` : `This week's race${data.currentSeason ? ` · Season ${data.currentSeason}` : ""}`}</p>
           <Link href="/hall-of-fame" className="inline-flex shrink-0 items-center gap-1 text-sm text-zinc-300 hover:text-arena">

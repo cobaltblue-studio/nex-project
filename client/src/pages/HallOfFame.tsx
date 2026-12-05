@@ -11,7 +11,7 @@ export function HallOfFame() {
   const past = (data?.weeks ?? []).filter((w) => !w.isCurrent && w.top.length);
   const season = data?.seasons.find((s) => s.isCurrent);
   const pastSeasons = (data?.seasons ?? []).filter((s) => !s.isCurrent && s.top.length);
-  const box = "rounded-2xl border border-white/10 bg-zinc-950/70 p-4 md:p-5";
+  const box = "min-w-0 rounded-2xl border border-white/10 bg-zinc-950/70 p-4 md:p-5";
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 pb-24 pt-6 md:px-8" data-testid="hall-of-fame-page">
