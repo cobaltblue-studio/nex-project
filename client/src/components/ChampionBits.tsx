@@ -25,11 +25,25 @@ export function StudioBadge({ creatorId, className = "" }: { creatorId?: number 
 }
 
 /** "Weekly champion ×N" for a track, from the public champion board. */
-export function ChampionBadge({ trackId, className = "" }: { trackId: number; className?: string }) {
+export function ChampionBadge({ trackId, compact = false, className = "" }: { trackId: number; compact?: boolean; className?: string }) {
   const ko = useKo();
   const { data } = useChampions();
   const n = (data?.weeks ?? []).filter((w) => !w.isCurrent && w.top[0]?.trackId === trackId).length;
   if (!n) return null;
+  if (compact) {
+    return (
+      <Link
+        href="/hall-of-fame"
+        title={ko ? `주간 챔피언 ${n}회` : `Weekly champion ×${n}`}
+        className={`inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[hsl(var(--nex-wow-ember)/0.18)] px-1.5 py-0.5 text-[10px] font-bold text-arena ${className}`}
+        onClick={(e) => e.stopPropagation()}
+        data-testid={`badge-champion-${trackId}`}
+      >
+        <Crown className="h-3 w-3" aria-hidden />
+        {n > 1 ? `×${n}` : ko ? "챔피언" : "Champion"}
+      </Link>
+    );
+  }
   return (
     <Link
       href="/hall-of-fame"

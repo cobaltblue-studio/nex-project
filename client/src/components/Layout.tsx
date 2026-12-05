@@ -170,13 +170,12 @@ export function Layout({ children }: LayoutProps) {
           className="flex shrink-0 items-center gap-2 justify-self-start text-primary font-display font-bold tracking-tighter group border-none shadow-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
         >
           <img
-            src="/brand/nex-icon.png"
-            alt=""
-            width={32}
-            height={32}
-            className="w-7 h-7 md:w-8 md:h-8 rounded-[22%] main-logo-icon"
+            src="/brand/nex-logo.svg"
+            alt="NEX"
+            width={74}
+            height={30}
+            className="h-6 md:h-7 w-auto"
           />
-          <span className="text-[1.1rem] md:text-[1.5rem] main-logo-text">NEX</span>
         </Link>
 
         <nav className="hidden md:flex items-center justify-center gap-x-2 lg:gap-x-3 xl:gap-x-4 max-w-full overflow-x-auto [scrollbar-width:thin] px-1">

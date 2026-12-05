@@ -4,8 +4,8 @@
   "description": "The music arena — listen, clash, climb.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0B0E16",
-  "theme_color": "#8A5AF2",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "icons": [
     {
       "src": "/favicon.png",

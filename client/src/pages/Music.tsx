@@ -13,7 +13,7 @@ import { CreatorNameWithBadge } from "@/components/CreatorNameWithBadge";
 import { CreatorCrest } from "@/components/CreatorCrest";
 import { crestInputsFromChartTrack } from "@/lib/creatorCrest";
 import { TrackNewBadge } from "@/components/TrackNewBadge";
-import { StudioBadge } from "@/components/ChampionBits";
+import { ChampionBadge, StudioBadge } from "@/components/ChampionBits";
 import { useTranslation } from "react-i18next";
 
 interface ChartTrack {
@@ -252,6 +252,7 @@ export function Music() {
                             nameClassName="text-xs font-bold text-primary/80 uppercase tracking-wide"
                             testId={`text-chart-creator-${track.id}`}
                           />
+                          <ChampionBadge trackId={track.id} compact />
                           <CreatorCrest
                             mode="compact"
                             inputs={crestInputsFromChartTrack({
