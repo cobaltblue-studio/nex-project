@@ -59,8 +59,8 @@ export function ShareButtons({
   const btn =
     "font-bold uppercase tracking-widest border rounded-full transition-all disabled:opacity-40";
   const size = compact
-    ? `${btn} text-[8px] px-2.5 py-1`
-    : `${btn} text-[9px] px-3.5 py-2`;
+    ? `${btn} text-[11px] px-2.5 py-1`
+    : `${btn} text-[11px] px-3.5 py-2`;
   const secondary = arena
     ? `${size} border-white/15 text-zinc-300 hover:text-verdict hover:border-[hsl(var(--nex-wow-teal)/0.45)] bg-black/25`
     : compact

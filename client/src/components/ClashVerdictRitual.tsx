@@ -60,7 +60,7 @@ export function ClashVerdictRitual({
           Track {side} wins
         </p>
         <p className="line-clamp-2 text-sm text-zinc-300">{winnerLabel}</p>
-        <p className="text-[10px] uppercase tracking-widest text-zinc-500">Tap to skip</p>
+        <p className="text-xs uppercase tracking-widest text-zinc-400">Tap to skip</p>
       </div>
     </div>,
     document.body,

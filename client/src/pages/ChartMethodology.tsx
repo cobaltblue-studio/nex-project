@@ -55,7 +55,7 @@ export default function ChartMethodology() {
   return (
     <div className="max-w-3xl mx-auto py-8 space-y-12">
       <div>
-        <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-primary/60 mb-2">NEX Platform</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-2">NEX Platform</p>
         <h1 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-[0.15em] text-white mb-4 neon-text-green" data-testid="text-methodology-title">
           Chart Methodology
         </h1>
@@ -67,7 +67,7 @@ export default function ChartMethodology() {
       </div>
 
       <div className="space-y-4">
-        <p className="text-white font-bold text-[11px] uppercase tracking-widest mb-4">
+        <p className="text-white font-bold text-xs uppercase tracking-widest mb-4">
           Ranking Factors
         </p>
 
@@ -94,7 +94,7 @@ export default function ChartMethodology() {
 
       <div className="space-y-6 text-[13px] text-zinc-400 leading-relaxed">
         <div className="border-t border-white/5 pt-8">
-          <h3 className="text-white font-bold text-[11px] uppercase tracking-widest mb-4">
+          <h3 className="text-white font-bold text-xs uppercase tracking-widest mb-4">
             How It Works
           </h3>
           <p>

@@ -165,12 +165,12 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
           >
             {title}
           </DialogTitle>
-          <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] text-arena/80">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-arena/80">
             {creatorName}
           </p>
           <Link
             href={`/track/${trackId}`}
-            className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 hover:text-arena w-fit"
+            className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-arena w-fit"
           >
             Full track page →
           </Link>
@@ -204,9 +204,9 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
                 active={open}
               />
             ) : streamLoading && !playableSrc ? (
-              <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center gap-2 text-zinc-500">
+              <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center gap-2 text-zinc-400">
                 <Loader2 className="w-10 h-10 animate-spin text-arena/60" />
-                <p className="text-[9px] font-bold uppercase tracking-widest text-center px-4">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-center px-4">
                   {t("suno.resolving")}
                 </p>
               </div>
@@ -224,12 +224,12 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
               />
             ) : streamError ? (
               <div className="w-full h-full min-h-[200px] flex flex-col items-center justify-center gap-2 px-4 text-center">
-                <Music className="w-12 h-12 text-zinc-700" />
-                <p className="text-[10px] text-zinc-400 leading-relaxed">{streamError}</p>
+                <Music className="w-12 h-12 text-zinc-500" />
+                <p className="text-xs text-zinc-400 leading-relaxed">{streamError}</p>
               </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <Music className="w-16 h-16 text-zinc-700" />
+                <Music className="w-16 h-16 text-zinc-500" />
               </div>
             )}
           </div>
@@ -238,7 +238,7 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
               type="button"
               onClick={requestMediaFullscreen}
               data-testid="button-mv-fullscreen-feed"
-              className="flex items-center justify-center gap-2 w-full py-2.5 text-[10px] font-black uppercase tracking-[0.25em] border border-arena/40 text-arena bg-arena/10 hover:bg-arena/20 rounded-sm transition-premium"
+              className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-black uppercase tracking-[0.25em] border border-arena/40 text-arena bg-arena/10 hover:bg-arena/20 rounded-sm transition-premium"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               View fullscreen
@@ -248,30 +248,30 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
 
         <div className="rounded-sm border border-white/10 bg-black/35 backdrop-blur-sm p-3 sm:p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[9px] font-black uppercase tracking-[0.3em] text-arena/90">Prompt Recipe</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-arena/90">Prompt Recipe</p>
             {overlay.showQualityWarning ? (
-              <span className="text-[9px] uppercase tracking-widest text-yellow-300">
+              <span className="text-[11px] uppercase tracking-widest text-yellow-300">
                 Intent quality is weak
               </span>
             ) : null}
           </div>
           <div className="rounded-sm border border-arena/30 bg-arena/10 px-2.5 py-2">
-            <p className="text-[11px] text-zinc-200 whitespace-pre-wrap max-h-24 overflow-y-auto">
+            <p className="text-xs text-zinc-200 whitespace-pre-wrap max-h-24 overflow-y-auto">
               {overlay.promptRecipeText || "Prompt asset is not set."}
             </p>
           </div>
         </div>
 
         <div className="space-y-3 border-t border-white/10 pt-4">
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500">Comments</p>
+          <p className="text-xs font-black uppercase tracking-[0.14em] text-zinc-400">Comments</p>
           <div className="max-h-40 overflow-y-auto space-y-2 pr-1">
             {comments.length === 0 ? (
-              <p className="text-[11px] text-zinc-600">No comments yet.</p>
+              <p className="text-xs text-zinc-400">No comments yet.</p>
             ) : (
               comments.map((c) => (
                 <div
                   key={c.id}
-                  className="text-[11px] border border-white/5 rounded-sm px-3 py-2 bg-black/30"
+                  className="text-xs border border-white/5 rounded-sm px-3 py-2 bg-black/30"
                 >
                   <span className="font-bold text-arena/80">{c.authorName || "Creator"}</span>
                   <p className="text-zinc-300 mt-1 whitespace-pre-wrap">{c.content}</p>
@@ -291,7 +291,7 @@ export function TrackFeedModal({ open, onOpenChange, track, focusCommentOnOpen }
             type="button"
             disabled={commentMutation.isPending || !commentText.trim()}
             onClick={onSubmitComment}
-            className="w-full text-[10px] font-bold uppercase tracking-widest bg-arena/15 border border-arena/40 text-arena py-2.5 rounded-sm hover:bg-arena/25 disabled:opacity-40"
+            className="w-full text-xs font-bold uppercase tracking-widest bg-arena/15 border border-arena/40 text-arena py-2.5 rounded-sm hover:bg-arena/25 disabled:opacity-40"
           >
             {commentMutation.isPending ? "Sending…" : "Post comment"}
           </button>

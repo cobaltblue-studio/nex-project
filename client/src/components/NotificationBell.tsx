@@ -59,7 +59,7 @@ export function NotificationBell() {
       >
         <Bell className="w-4 h-4" />
         {unread > 0 ? (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-black text-[9px] font-black leading-4 text-center">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-black text-[11px] font-black leading-4 text-center">
             {unread > 9 ? "9+" : unread}
           </span>
         ) : null}
@@ -75,19 +75,19 @@ export function NotificationBell() {
           />
           <div className="absolute right-0 top-full mt-2 z-50 w-[min(92vw,360px)] max-h-[70vh] overflow-auto rounded-xl border border-primary/25 bg-black/95 shadow-2xl">
             <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">{t("notifications.title")}</p>
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">{t("notifications.title")}</p>
               {unread > 0 ? (
                 <button
                   type="button"
                   onClick={() => markAllMutation.mutate()}
-                  className="text-[9px] font-bold uppercase tracking-widest text-zinc-400 hover:text-primary"
+                  className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-primary"
                 >
                   {t("notifications.markAllRead")}
                 </button>
               ) : null}
             </div>
             {items.length === 0 ? (
-              <p className="px-3 py-6 text-center text-[11px] text-zinc-500">{t("notifications.empty")}</p>
+              <p className="px-3 py-6 text-center text-xs text-zinc-400">{t("notifications.empty")}</p>
             ) : (
               <ul className="divide-y divide-white/5">
                 {items.map((n) => {
@@ -106,8 +106,8 @@ export function NotificationBell() {
                       )}
                     >
                       <p className="text-xs font-bold text-white">{copy.title}</p>
-                      <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">{copy.body}</p>
-                      <p className="text-[9px] text-zinc-600 mt-1 uppercase tracking-widest">
+                      <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{copy.body}</p>
+                      <p className="text-[11px] text-zinc-400 mt-1 uppercase tracking-widest">
                         {new Date(n.createdAt).toLocaleString(dateLocale)}
                       </p>
                     </Link>

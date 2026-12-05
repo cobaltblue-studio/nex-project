@@ -29,7 +29,7 @@ export function NexPickTrackBanner({
   return (
     <div className="space-y-3">
       {isVerified && artistName ? (
-        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-primary/90">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary/90">
           <VerifiedCheckIcon provenanceStatus={provenanceStatus} size={14} filled showTooltip />
           <span>{artistName}</span>
         </div>
@@ -37,14 +37,14 @@ export function NexPickTrackBanner({
 
       {showNexPickBanner ? (
         <div className="rounded-sm border border-white/10 bg-white/[0.03] p-4 sm:p-5 space-y-3">
-          <p className="text-[11px] text-zinc-300 leading-relaxed">{t("provenance.nexPickBanner")}</p>
+          <p className="text-xs text-zinc-300 leading-relaxed">{t("provenance.nexPickBanner")}</p>
           <TrackClaimSection
             trackId={trackId}
             claimableByCreators={claimableByCreators}
             trackOwnerProfileId={trackOwnerProfileId}
             compact
           />
-          <p className="text-[10px] text-zinc-500">
+          <p className="text-xs text-zinc-400">
             <a
               href="mailto:d9ckoblack@gmail.com?subject=NEX%20track%20removal%20request"
               className="hover:text-primary transition-colors underline-offset-2 hover:underline"

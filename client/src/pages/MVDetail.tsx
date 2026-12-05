@@ -47,7 +47,7 @@ export function MVDetail() {
     return (
       <div className="p-20 flex flex-col items-center justify-center space-y-4">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">Syncing Visual Stream...</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">Syncing Visual Stream...</p>
       </div>
     );
   }
@@ -56,7 +56,7 @@ export function MVDetail() {
   if (!track) {
     return (
       <div className="p-20 text-center space-y-6">
-        <div className="font-display text-2xl uppercase tracking-widest text-zinc-500 border border-white/5 border-dashed p-12">
+        <div className="font-display text-2xl uppercase tracking-widest text-zinc-400 border border-white/5 border-dashed p-12">
           Video Not Found
         </div>
         <Link href="/music-video" className="inline-block text-primary font-bold uppercase tracking-widest hover:underline">
@@ -79,7 +79,7 @@ export function MVDetail() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-6xl mx-auto space-y-12 pb-20">
-      <Link href="/music-video" className="inline-flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">
+      <Link href="/music-video" className="inline-flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.2em]">
         <ArrowLeft className="w-4 h-4" /> Back to Music Video
       </Link>
 
@@ -87,18 +87,18 @@ export function MVDetail() {
         <div className="bg-black border border-white/5 rounded-sm overflow-hidden shadow-[0_0_100px_rgba(0,240,255,0.05)] relative">
           {videoEnded ? (
             <div className="aspect-video flex flex-col items-center justify-center gap-5 bg-black/90">
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500">Video Ended</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-400">Video Ended</p>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setVideoEnded(false)}
-                  className="flex items-center gap-2 px-5 py-2.5 border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-[0.2em] rounded-sm transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold uppercase tracking-[0.2em] rounded-sm transition-all"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Watch Again
                 </button>
                 <Link
                   href="/music-video"
-                  className="flex items-center gap-2 px-5 py-2.5 border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-400 text-[10px] font-bold uppercase tracking-[0.2em] rounded-sm transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-400 text-xs font-bold uppercase tracking-[0.2em] rounded-sm transition-all"
                 >
                   Back to Videos
                 </Link>
@@ -138,19 +138,19 @@ export function MVDetail() {
             </div>
 
             {/* TRACK INFORMATION BLOCK */}
-            <div className="grid grid-cols-3 gap-4 py-6 border-t border-white/5 text-[10px] font-mono text-zinc-500 font-bold uppercase tracking-widest">
+            <div className="grid grid-cols-3 gap-4 py-6 border-t border-white/5 text-xs font-mono text-zinc-400 font-bold uppercase tracking-widest">
               <div className="space-y-1">
-                <div className="text-zinc-700">RANK</div>
+                <div className="text-zinc-500">RANK</div>
                 <div className="text-white">
                   {chartRank ? `NEX #${String(chartRank).padStart(3, "0")}` : ((areTracksLoading || isChartTracksLoading) ? '...' : '-')}
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="text-zinc-700">ARTIST</div>
+                <div className="text-zinc-500">ARTIST</div>
                 <div className="text-white">{track.creatorName}</div>
               </div>
               <div className="space-y-1">
-                <div className="text-zinc-700">VOTES</div>
+                <div className="text-zinc-500">VOTES</div>
                 <div className="text-white">{track.votes}</div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export function MVDetail() {
 
           <div className="flex gap-4">
             <div className="bg-white/5 border border-white/10 px-6 py-4 rounded-sm text-center">
-              <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Votes</p>
+              <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">Votes</p>
               <p className="text-3xl font-display font-bold text-white">{track.votes}</p>
             </div>
           </div>

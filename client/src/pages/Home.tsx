@@ -51,7 +51,7 @@ function TrackLine({ track, rank }: { track: HomeTrack; rank?: number }) {
         <p className="truncate text-[15px] font-semibold text-white">{track.title}</p>
         <p className="truncate text-sm text-zinc-400">
           {track.creatorName || track.artistName}
-          {track.genre ? <span className="text-zinc-500"> · {track.genre}</span> : null}
+          {track.genre ? <span className="text-zinc-400"> · {track.genre}</span> : null}
         </p>
       </div>
       {track.winStreak && track.winStreak >= 2 ? (

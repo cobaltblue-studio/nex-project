@@ -38,7 +38,7 @@ export function Submit() {
       <div className="text-center py-32 border border-white/5 bg-white/5 rounded-sm">
         <AlertCircle className="w-12 h-12 text-primary mx-auto mb-6 opacity-40" />
         <h2 className="text-2xl font-display font-bold uppercase tracking-widest mb-4 neon-text-green">NEX PROFILE REQUIRED</h2>
-        <p className="text-zinc-500 mb-10 text-xs uppercase tracking-[0.2em]">Initialize your presence before data transmission</p>
+        <p className="text-zinc-400 mb-10 text-xs uppercase tracking-[0.2em]">Initialize your presence before data transmission</p>
         <button onClick={() => navigate("/profile/me")} className="bg-primary text-black px-10 py-4 rounded-sm font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(0,240,255,0.3)]">
           Setup Profile
         </button>
@@ -58,7 +58,7 @@ export function Submit() {
       <header className="mb-14 space-y-4">
         <div className="flex items-center gap-3 text-primary">
           <div className="w-8 h-px bg-primary/30" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em]">NEX REPOSITORY SUBMISSION</span>
+          <span className="text-xs font-bold uppercase tracking-[0.14em]">NEX REPOSITORY SUBMISSION</span>
         </div>
         <h1 className="text-5xl md:text-7xl font-display font-bold text-white tracking-tighter uppercase leading-none neon-text-green">Initialize<br />Evaluation</h1>
       </header>
@@ -69,7 +69,7 @@ export function Submit() {
           
           <div className="space-y-6">
             <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Work Title</label>
+              <label className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Work Title</label>
               <input
                 required
                 type="text"
@@ -81,7 +81,7 @@ export function Submit() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Neural Prompt (Metadata)</label>
+              <label className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Neural Prompt (Metadata)</label>
               <textarea
                 required
                 rows={6}
@@ -95,7 +95,7 @@ export function Submit() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
             <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">AI Architecture</label>
+              <label className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">AI Architecture</label>
               <select
                 className="w-full bg-black border border-white/10 rounded-sm px-4 py-4 text-white focus:outline-none focus:border-primary transition-all appearance-none font-bold uppercase tracking-widest text-xs"
                 value={formData.aiTool}
@@ -110,7 +110,7 @@ export function Submit() {
             </div>
             
             <div className="space-y-2">
-              <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Version Sync</label>
+              <label className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">Version Sync</label>
               <input
                 required
                 type="text"
@@ -124,7 +124,7 @@ export function Submit() {
         </section>
 
         <section className="space-y-6">
-          <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">Classification</label>
+          <label className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">Classification</label>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { id: 'image', label: 'Image' },
@@ -137,10 +137,10 @@ export function Submit() {
                 type="button"
                 onClick={() => setFormData({ ...formData, workType: type.id })}
                 className={clsx(
-                  "py-4 px-4 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] border transition-all duration-300",
+                  "py-4 px-4 rounded-sm text-xs font-bold uppercase tracking-[0.2em] border transition-all duration-300",
                   formData.workType === type.id 
                     ? "bg-primary/10 border-primary text-primary shadow-[0_0_15px_rgba(0,240,255,0.1)]" 
-                    : "bg-transparent border-white/5 text-zinc-600 hover:text-white hover:border-white/20"
+                    : "bg-transparent border-white/5 text-zinc-400 hover:text-white hover:border-white/20"
                 )}
               >
                 {type.label}
@@ -151,7 +151,7 @@ export function Submit() {
 
         <div className="flex items-start gap-4 p-6 bg-blue-500/5 border border-blue-500/10 rounded-sm">
           <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-          <p className="text-[10px] text-blue-400/80 leading-relaxed uppercase tracking-widest">
+          <p className="text-xs text-blue-400/80 leading-relaxed uppercase tracking-widest">
             AI Craft Engine will evaluate Engagement, Quality, Depth, and Velocity.
             Initial score will be generated upon transmission.
           </p>

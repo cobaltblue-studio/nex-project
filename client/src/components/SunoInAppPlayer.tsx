@@ -227,13 +227,13 @@ export function SunoInAppPlayer({
   if (loading) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-black text-zinc-500 ${
+        className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-black text-zinc-400 ${
           compact ? "min-h-[120px]" : "min-h-[200px]"
         }`}
         data-testid="suno-inapp-loading"
       >
         <Loader2 className="h-10 w-10 animate-spin text-primary/60" />
-        <p className="text-[9px] font-bold uppercase tracking-widest">{t("suno.resolving")}</p>
+        <p className="text-[11px] font-bold uppercase tracking-widest">{t("suno.resolving")}</p>
       </div>
     );
   }

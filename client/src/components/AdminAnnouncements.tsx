@@ -188,24 +188,24 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
   const recentRuns = useMemo(() => runs?.slice(0, 8) ?? [], [runs]);
 
   const fieldClass =
-    "w-full rounded-sm border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-white placeholder:text-zinc-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
+    "w-full rounded-sm border border-white/10 bg-black/30 px-3 py-2 text-xs text-white placeholder:text-zinc-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
 
   return (
     <div className="mb-10 border border-violet-400/20 rounded-sm bg-violet-400/[0.04] p-4">
       <div className="flex items-start gap-3 mb-4">
         <Mail className="w-5 h-5 text-violet-300 shrink-0 mt-0.5" />
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-violet-300">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-violet-300">
             {t("adminAnnouncements.title")}
           </p>
-          <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed max-w-2xl">
+          <p className="text-xs text-zinc-400 mt-1 leading-relaxed max-w-2xl">
             {t("adminAnnouncements.body")}
           </p>
-          <p className="text-[9px] text-zinc-600 uppercase tracking-widest mt-2">
+          <p className="text-[11px] text-zinc-400 uppercase tracking-widest mt-2">
             {t("adminAnnouncements.sender")}: NEX Team
           </p>
           {!emailEnabled ? (
-            <p className="text-[10px] text-amber-400/90 mt-2">{t("adminAnnouncements.emailDisabled")}</p>
+            <p className="text-xs text-amber-400/90 mt-2">{t("adminAnnouncements.emailDisabled")}</p>
           ) : null}
         </div>
       </div>
@@ -216,10 +216,10 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border transition-colors ${
+            className={`px-3 py-1.5 rounded-sm text-xs font-bold uppercase tracking-widest border transition-colors ${
               tab === key
                 ? "border-violet-400/50 text-violet-200 bg-violet-400/10"
-                : "border-white/10 text-zinc-500 hover:text-zinc-300"
+                : "border-white/10 text-zinc-400 hover:text-zinc-300"
             }`}
           >
             {t(`adminAnnouncements.tab_${key}`)}
@@ -230,7 +230,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
       {tab === "templates" ? (
         <div className="space-y-3">
           {campaignsLoading ? (
-            <div className="flex items-center gap-2 text-zinc-500 text-[11px] py-6 justify-center">
+            <div className="flex items-center gap-2 text-zinc-400 text-xs py-6 justify-center">
               <Loader2 className="w-4 h-4 animate-spin" />
               {t("adminAnnouncements.loading")}
             </div>
@@ -241,10 +241,10 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
                 className="border border-white/5 rounded-sm p-3 bg-black/20 flex flex-col sm:flex-row sm:items-center gap-3 justify-between"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold text-white">{row.campaign.nameKo}</p>
-                  <p className="text-[10px] text-zinc-500">{row.campaign.nameEn}</p>
-                  <p className="text-[9px] text-zinc-600 mt-1 font-mono">{row.campaign.slug}</p>
-                  <p className="text-[10px] text-zinc-400 mt-2">
+                  <p className="text-xs font-bold text-white">{row.campaign.nameKo}</p>
+                  <p className="text-xs text-zinc-400">{row.campaign.nameEn}</p>
+                  <p className="text-[11px] text-zinc-400 mt-1 font-mono">{row.campaign.slug}</p>
+                  <p className="text-xs text-zinc-400 mt-2">
                     {t("adminAnnouncements.stats", {
                       pending: row.pending,
                       sent: row.alreadySent,
@@ -257,7 +257,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
                     type="button"
                     disabled={!emailEnabled || busy != null}
                     onClick={() => void runAction({ kind: "template-test", slug: row.campaign.slug })}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
                   >
                     {busy === "template-test" ? <Loader2 className="w-3 h-3 animate-spin" /> : <FlaskConical className="w-3 h-3" />}
                     {t("adminAnnouncements.test")}
@@ -273,7 +273,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
                         dryRun: true,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
                   >
                     <Eye className="w-3 h-3" />
                     {t("adminAnnouncements.dryRun")}
@@ -289,7 +289,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
                         dryRun: false,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-violet-400/40 text-violet-200 hover:bg-violet-400/10 disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-violet-400/40 text-violet-200 hover:bg-violet-400/10 disabled:opacity-40"
                   >
                     <Send className="w-3 h-3" />
                     {t("adminAnnouncements.sendAll")}
@@ -301,7 +301,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-[10px] text-zinc-500 leading-relaxed">
+          <p className="text-xs text-zinc-400 leading-relaxed">
             {t("adminAnnouncements.composeKoHint")}
           </p>
           <input
@@ -342,7 +342,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
               onChange={(e) => setCustom((f) => ({ ...f, ctaHref: e.target.value }))}
             />
           </div>
-          <label className="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={custom.creatorsOnly}
@@ -353,18 +353,18 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
           </label>
           {englishPreview ? (
             <div className="rounded-sm border border-white/10 bg-black/25 p-3 space-y-2">
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
                 {t("adminAnnouncements.englishPreview")}
               </p>
-              <p className="text-[10px] text-zinc-400">
-                <span className="text-zinc-600">{t("adminAnnouncements.subjectEn")}: </span>
+              <p className="text-xs text-zinc-400">
+                <span className="text-zinc-400">{t("adminAnnouncements.subjectEn")}: </span>
                 {englishPreview.subjectEn}
               </p>
-              <p className="text-[10px] text-zinc-400">
-                <span className="text-zinc-600">{t("adminAnnouncements.headlineEn")}: </span>
+              <p className="text-xs text-zinc-400">
+                <span className="text-zinc-400">{t("adminAnnouncements.headlineEn")}: </span>
                 {englishPreview.headlineEn}
               </p>
-              <p className="text-[10px] text-zinc-400 whitespace-pre-wrap">{englishPreview.bodyEn}</p>
+              <p className="text-xs text-zinc-400 whitespace-pre-wrap">{englishPreview.bodyEn}</p>
             </div>
           ) : null}
           <div className="flex flex-wrap gap-2 pt-1">
@@ -372,7 +372,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
               type="button"
               disabled={!emailEnabled || customPreview.isPending}
               onClick={() => customPreview.mutate()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
             >
               {customPreview.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <Eye className="w-3 h-3" />}
               {t("adminAnnouncements.previewCount")}
@@ -381,7 +381,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
               type="button"
               disabled={!emailEnabled || busy != null}
               onClick={() => void runAction({ kind: "custom-test" })}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-white/10 text-zinc-300 hover:bg-white/5 disabled:opacity-40"
             >
               <FlaskConical className="w-3 h-3" />
               {t("adminAnnouncements.test")}
@@ -410,7 +410,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
                   });
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest border border-violet-400/40 text-violet-200 hover:bg-violet-400/10 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest border border-violet-400/40 text-violet-200 hover:bg-violet-400/10 disabled:opacity-40"
             >
               <Send className="w-3 h-3" />
               {t("adminAnnouncements.sendAll")}
@@ -421,12 +421,12 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
 
       {recentRuns.length > 0 ? (
         <div className="mt-6 border-t border-white/5 pt-4">
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-2">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-2">
             {t("adminAnnouncements.recentRuns")}
           </p>
           <div className="space-y-2">
             {recentRuns.map((run) => (
-              <div key={run.id} className="text-[10px] text-zinc-500 flex flex-wrap gap-x-3 gap-y-1 font-mono">
+              <div key={run.id} className="text-xs text-zinc-400 flex flex-wrap gap-x-3 gap-y-1 font-mono">
                 <span className="text-zinc-400">#{run.id}</span>
                 <span>{run.campaignSlug}</span>
                 <span className={run.status === "completed" ? "text-emerald-400" : run.status === "failed" ? "text-red-400" : "text-amber-400"}>
@@ -464,7 +464,7 @@ export function AdminAnnouncements({ emailEnabled }: { emailEnabled: boolean }) 
               type="button"
               disabled={busy != null}
               onClick={() => confirm && void runAction(confirm)}
-              className="text-[10px] font-bold uppercase tracking-widest bg-violet-500/15 border border-violet-400/40 text-violet-200 px-4 py-2 rounded-sm hover:bg-violet-500/25 disabled:opacity-40"
+              className="text-xs font-bold uppercase tracking-widest bg-violet-500/15 border border-violet-400/40 text-violet-200 px-4 py-2 rounded-sm hover:bg-violet-500/25 disabled:opacity-40"
             >
               {busy != null ? <Loader2 className="w-4 h-4 animate-spin inline" /> : t("adminAnnouncements.confirm")}
             </button>

@@ -380,7 +380,7 @@ export function TrackDetail() {
     return (
       <div className="p-20 flex flex-col items-center justify-center space-y-4">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">Loading Neural Data...</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">Loading Neural Data...</p>
       </div>
     );
   }
@@ -388,7 +388,7 @@ export function TrackDetail() {
   if (!track) {
     return (
       <div className="p-20 text-center space-y-6">
-        <div className="font-display text-2xl uppercase tracking-widest text-zinc-500 border border-white/5 border-dashed p-12">
+        <div className="font-display text-2xl uppercase tracking-widest text-zinc-400 border border-white/5 border-dashed p-12">
           Track Not Found
         </div>
         <Link href="/music" className="inline-block text-primary font-bold uppercase tracking-widest hover:underline">
@@ -401,7 +401,7 @@ export function TrackDetail() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-4xl mx-auto space-y-12 pb-20">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/music" className="inline-flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">
+        <Link href="/music" className="inline-flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.2em]">
           <ArrowLeft className="w-4 h-4" /> Back to Music
         </Link>
         <TrackAdminActions track={adminTrack} deleteRedirectTo="/music" />
@@ -417,31 +417,31 @@ export function TrackDetail() {
 
       {isTrackOwner ? (
         <div className="rounded-sm border border-amber-500/25 bg-amber-500/5 p-4 sm:p-5 space-y-3">
-          <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400/90 flex items-center gap-2">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400/90 flex items-center gap-2">
             <Zap className="w-3.5 h-3.5" /> Battle boost (your track)
           </p>
           {activeBoostForTrack ? (
-            <p className="text-[11px] text-zinc-300">
+            <p className="text-xs text-zinc-300">
               Active: {activeBoostForTrack.currentImpressions} / {activeBoostForTrack.targetImpressions} impressions.
               When complete, a 48h cooldown applies before you can boost this track again.
             </p>
           ) : boostEligibility?.reason === "cooldown_active" && boostCooldownRemainingMs > 0 ? (
-            <p className="text-[11px] text-zinc-300">
+            <p className="text-xs text-zinc-300">
               Cooldown: <span className="font-mono text-amber-300">{formatBoostRemaining(boostCooldownRemainingMs)}</span>{" "}
               remaining (global 48h after last run).
             </p>
           ) : boostEligibility?.reason === "weekly_limit" ? (
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-xs text-zinc-400">
               Weekly boost starts used: {boostEligibility.weeklyStartsUsed} / {boostEligibility.weeklyStartsMax}. Try again
               after older runs fall outside the rolling 7-day window.
             </p>
           ) : (
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-xs text-zinc-400">
               Spend one boost ticket to increase this track&apos;s chance of appearing in battles until the impression goal
               is reached. One active boost per track; 48h cooldown after completion.
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-3 text-[10px] text-zinc-500 uppercase tracking-widest">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400 uppercase tracking-widest">
             <span>Tickets: {boostMe?.ticketBalance ?? "—"}</span>
             {boostEligibility ? (
               <span>
@@ -460,7 +460,7 @@ export function TrackDetail() {
               boostEligibility?.eligible === false
             }
             onClick={() => boostActivateMutation.mutate()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-[10px] font-black uppercase tracking-widest bg-amber-500/90 text-black hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-xs font-black uppercase tracking-widest bg-amber-500/90 text-black hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none"
           >
             {boostActivateMutation.isPending ? "Starting…" : activeBoostForTrack ? "Boost running" : "Use 1 ticket — start boost"}
           </button>
@@ -499,9 +499,9 @@ export function TrackDetail() {
                     onEnded={handleTrackEnded}
                   />
                 ) : streamLoading && !playableSrc ? (
-                  <div className="w-full min-h-[280px] flex flex-col items-center justify-center gap-3 text-zinc-500">
+                  <div className="w-full min-h-[280px] flex flex-col items-center justify-center gap-3 text-zinc-400">
                     <Loader2 className="w-12 h-12 animate-spin text-primary/60" />
-                    <p className="text-[9px] font-bold uppercase tracking-widest">{t("suno.resolving")}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest">{t("suno.resolving")}</p>
                   </div>
                 ) : playableSrc ? (
                   <iframe
@@ -517,7 +517,7 @@ export function TrackDetail() {
                 ) : streamError ? (
                   <div className="w-full min-h-[200px] flex flex-col items-center justify-center gap-2 px-6 text-center">
                     <Music className="w-16 h-16 text-zinc-800" />
-                    <p className="text-[11px] text-zinc-400 leading-relaxed">{streamError}</p>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{streamError}</p>
                   </div>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
@@ -534,7 +534,7 @@ export function TrackDetail() {
                 onClick={() => setAutoPlayNext(v => !v)}
                 data-testid="button-autoplay-toggle"
                 title={autoPlayNext ? "Auto-play ON" : "Auto-play OFF"}
-                className={`flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest transition-all ${autoPlayNext ? "text-primary" : "text-zinc-700 hover:text-zinc-500"}`}
+                className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest transition-all ${autoPlayNext ? "text-primary" : "text-zinc-500 hover:text-zinc-400"}`}
               >
                 <Infinity className="w-3.5 h-3.5" />
                 <span className="hidden sm:block">{autoPlayNext ? "AUTO" : "MANUAL"}</span>
@@ -580,11 +580,11 @@ export function TrackDetail() {
                 className="space-y-2"
               >
                 <h1 className="text-5xl md:text-6xl font-display font-bold text-white tracking-tighter uppercase leading-none neon-text-strong neon-text-green flex flex-wrap items-center justify-center gap-3">
-                  <TrackNewBadge createdAt={(track as { createdAt?: string }).createdAt} testId="badge-new-detail" className="text-[10px] px-2 py-1" />
+                  <TrackNewBadge createdAt={(track as { createdAt?: string }).createdAt} testId="badge-new-detail" className="text-xs px-2 py-1" />
                   {track.title}
                 </h1>
                 <Link href={`/profile/${encodeURIComponent(creatorProfileSlug)}`}>
-                  <p className="text-primary font-bold uppercase tracking-[0.4em] cursor-pointer hover:text-white transition-colors mt-4" style={{ fontSize: "10px" }}>
+                  <p className="text-primary font-bold uppercase tracking-[0.16em] cursor-pointer hover:text-white transition-colors mt-4" style={{ fontSize: "10px" }}>
                     BY {track.creatorName}
                   </p>
                 </Link>
@@ -594,30 +594,30 @@ export function TrackDetail() {
             <div className="flex justify-center">
               <Link
                 href="/community"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-primary transition hover:bg-primary/10 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.25em] text-primary transition hover:bg-primary/10 hover:text-white"
               >
                 Join the Community Conversation
               </Link>
             </div>
 
             {/* TRACK INFORMATION BLOCK */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-y border-white/5 text-[10px] font-mono text-zinc-400 font-bold uppercase tracking-widest">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-8 border-y border-white/5 text-xs font-mono text-zinc-400 font-bold uppercase tracking-widest">
               <div className="space-y-1">
-                <div className="text-zinc-600">RANK</div>
+                <div className="text-zinc-400">RANK</div>
                 <div className="text-white text-xs">
                   {chartRank ? `NEX #${String(chartRank).padStart(3, "0")}` : ((areTracksLoading || isChartTracksLoading) ? "..." : "-")}
                 </div>
               </div>
               <div className="space-y-1">
-                <div className="text-zinc-600">TITLE</div>
+                <div className="text-zinc-400">TITLE</div>
                 <div className="text-white text-xs truncate">{track.title}</div>
               </div>
               <div className="space-y-1">
-                <div className="text-zinc-600">ARTIST</div>
+                <div className="text-zinc-400">ARTIST</div>
                 <div className="text-white text-xs">{track.creatorName}</div>
               </div>
               <div className="space-y-1 flex flex-col items-center">
-                <div className="text-zinc-600">VOTES</div>
+                <div className="text-zinc-400">VOTES</div>
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
@@ -637,7 +637,7 @@ export function TrackDetail() {
               <div className="pt-6 space-y-3">
                 <div className="flex items-center gap-3 justify-center">
                   <div className="h-px flex-1 bg-white/5" />
-                  <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-600">
+                  <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400">
                     {autoPlayNext && <Infinity className="w-3 h-3 text-primary/60" />}
                     UP NEXT
                   </span>
@@ -655,23 +655,23 @@ export function TrackDetail() {
                     {nextTrack.coverImageUrl ? (
                       <img src={nextTrack.coverImageUrl} alt={nextTrack.title} className="w-full h-full object-cover" />
                     ) : (
-                      <Music className="w-5 h-5 text-zinc-700 group-hover:text-primary transition-colors" />
+                      <Music className="w-5 h-5 text-zinc-500 group-hover:text-primary transition-colors" />
                     )}
                   </div>
                   <div className="text-left min-w-0 flex-1">
                     <p className="text-sm font-bold text-white uppercase truncate group-hover:text-primary transition-colors">{nextTrack.title}</p>
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-widest truncate">by {nextTrack.creatorName}</p>
+                    <p className="text-xs text-zinc-400 uppercase tracking-widest truncate">by {nextTrack.creatorName}</p>
                   </div>
-                  <SkipForward className="w-4 h-4 text-zinc-700 group-hover:text-primary transition-colors flex-shrink-0" />
+                  <SkipForward className="w-4 h-4 text-zinc-500 group-hover:text-primary transition-colors flex-shrink-0" />
                 </motion.button>
               </div>
             )}
 
             {/* LYRICS SECTION */}
             <div className="pt-12 w-full max-w-2xl mx-auto">
-              <div className="flex items-center gap-3 justify-center mb-6 text-zinc-500">
+              <div className="flex items-center gap-3 justify-center mb-6 text-zinc-400">
                 <div className="h-[1px] flex-1 bg-white/5" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">LYRICS</span>
+                <span className="text-xs font-bold uppercase tracking-widest">LYRICS</span>
                 <div className="h-[1px] flex-1 bg-white/5" />
               </div>
               <div className="space-y-6 text-xl md:text-2xl font-bold text-zinc-400 text-center leading-relaxed">

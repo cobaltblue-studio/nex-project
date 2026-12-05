@@ -140,25 +140,25 @@ export function Music() {
         <h2 className="nex-ember-lead-title" data-testid="text-chart-title">
           {t("musicChart.title")}
         </h2>
-        <p className="text-zinc-500 text-sm mt-2">{t("musicChart.subtitle")}</p>
+        <p className="text-zinc-400 text-sm mt-2">{t("musicChart.subtitle")}</p>
         {!isSearching && chartTracks.length > 0 && chartTracks.length < 100 && (
-          <p className="text-[11px] text-zinc-600 mt-1" data-testid="text-chart-live-count">
+          <p className="text-xs text-zinc-400 mt-1" data-testid="text-chart-live-count">
             {t("chart.showingTop", { count: chartTracks.length })}
           </p>
         )}
         <div className="mt-4 relative max-w-md">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("common.searchPlaceholder")}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
             data-testid="input-search-music"
             aria-label={t("common.searchPlaceholder")}
           />
         </div>
         {isSearching && (
-          <p className="text-[10px] text-zinc-600 mt-2">
+          <p className="text-xs text-zinc-400 mt-2">
             {t("common.searchHintAudio")}
           </p>
         )}
@@ -167,21 +167,21 @@ export function Music() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <Loader2 className="w-8 h-8 text-arena animate-spin" />
-          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">{t("common.loadingChart")}</p>
+          <p className="text-xs font-bold tracking-[0.14em] uppercase text-zinc-400">{t("common.loadingChart")}</p>
         </div>
       ) : isError ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-          <MusicIcon className="w-10 h-10 text-zinc-700" />
-          <p className="text-zinc-500 font-bold uppercase tracking-widest text-sm" data-testid="text-chart-error">{t("common.failedLoadChart")}</p>
-          <p className="text-zinc-700 text-[11px] max-w-sm">{t("common.failedLoadRetry")}</p>
+          <MusicIcon className="w-10 h-10 text-zinc-500" />
+          <p className="text-zinc-400 font-bold uppercase tracking-widest text-sm" data-testid="text-chart-error">{t("common.failedLoadChart")}</p>
+          <p className="text-zinc-500 text-xs max-w-sm">{t("common.failedLoadRetry")}</p>
         </div>
       ) : chartTracks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
-          {isSearching ? <Search className="w-8 h-8 text-zinc-700" /> : <MusicIcon className="w-10 h-10 text-zinc-700" />}
+          {isSearching ? <Search className="w-8 h-8 text-zinc-500" /> : <MusicIcon className="w-10 h-10 text-zinc-500" />}
           <p className="text-sm font-bold uppercase tracking-widest text-zinc-400" data-testid="text-chart-empty">
             {isSearching ? t("common.noSearchResults", { q: search.trim() }) : t("common.chartLoadingEmpty")}
           </p>
-          <p className="text-[11px] text-zinc-600">
+          <p className="text-xs text-zinc-400">
             {isSearching ? t("common.searchKeywordsHint") : t("common.chartEmptyHint")}
           </p>
         </div>
@@ -198,11 +198,11 @@ export function Music() {
                     data-testid={`zone-label-${rank}`}
                   >
                     <zone.icon className={`w-4 h-4 ${zone.color}`} />
-                    <span className={`text-[11px] font-bold uppercase tracking-[0.3em] ${zone.color}`}>
+                    <span className={`text-xs font-bold uppercase tracking-[0.14em] ${zone.color}`}>
                       {zone.label}
                     </span>
                     <div className={`h-px flex-1 ${zone.borderColor}`} />
-                    <span className="text-[9px] uppercase tracking-widest text-zinc-600">
+                    <span className="text-[11px] uppercase tracking-widest text-zinc-400">
                       {rank === 1 ? "#1 – #10" : rank === 11 ? "#11 – #50" : "#51 – #100"}
                     </span>
                   </div>
@@ -232,7 +232,7 @@ export function Music() {
                         {track.coverImageUrl ? (
                           <img src={track.coverImageUrl} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <ChartGenreIcon className="w-4 h-4 text-zinc-600" strokeWidth={1.75} aria-hidden />
+                          <ChartGenreIcon className="w-4 h-4 text-zinc-400" strokeWidth={1.75} aria-hidden />
                         )}
                       </button>
 
@@ -248,7 +248,7 @@ export function Music() {
                           <CreatorNameWithBadge
                             name={track.creatorName}
                             provenanceStatus={track.provenanceStatus}
-                            nameClassName="text-[9px] font-bold text-primary/70 uppercase tracking-widest"
+                            nameClassName="text-[11px] font-bold text-primary/70 uppercase tracking-widest"
                             testId={`text-chart-creator-${track.id}`}
                           />
                           <CreatorCrest
@@ -262,7 +262,7 @@ export function Music() {
                           />
                         </div>
                         <div className="flex items-center gap-2 mt-1 flex-wrap md:hidden">
-                          <span className="text-[7px] text-zinc-700 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
+                          <span className="text-[7px] text-zinc-500 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
                             {track.genre}
                           </span>
                           {track.winStreak > 0 && (
@@ -276,7 +276,7 @@ export function Music() {
 
                     <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
                       <div className="hidden md:flex items-center gap-2">
-                        <span className="text-[7px] text-zinc-700 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
+                        <span className="text-[7px] text-zinc-500 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
                           {track.genre}
                         </span>
                         {track.winStreak > 0 && (

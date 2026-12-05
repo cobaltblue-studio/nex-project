@@ -186,7 +186,7 @@ export function Layout({ children }: LayoutProps) {
                 : location === item.path || location.startsWith(`${item.path}/`);
             return (
               <Link key={item.path} href={item.path} className={clsx(
-                "text-[10px] xl:text-[11px] font-bold uppercase tracking-[0.1em] xl:tracking-[0.18em] transition-all relative py-2 whitespace-nowrap shrink-0",
+                "text-xs xl:text-xs font-bold uppercase tracking-[0.1em] xl:tracking-[0.18em] transition-all relative py-2 whitespace-nowrap shrink-0",
                 isActive ? "text-white" : "text-white/85 hover:text-white"
               )}>
                 {item.label}
@@ -213,7 +213,7 @@ export function Layout({ children }: LayoutProps) {
           ) : ui.showLoginButton ? (
             <Link href={loginHref}
               data-testid="button-login"
-              className="text-[10px] font-bold uppercase tracking-widest border border-primary/30 text-primary px-5 py-2 rounded-sm bg-primary/5 hover:bg-primary/20 transition-all whitespace-nowrap"
+              className="text-xs font-bold uppercase tracking-widest border border-primary/30 text-primary px-5 py-2 rounded-sm bg-primary/5 hover:bg-primary/20 transition-all whitespace-nowrap"
             >
               {t("layout.login")}
             </Link>
@@ -226,7 +226,7 @@ export function Layout({ children }: LayoutProps) {
                 onClick={() => setUserMenuOpen((v) => !v)}
                 data-testid="button-user-menu"
                 className={clsx(
-                  "flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest border border-primary/30 text-primary rounded-sm bg-primary/5 hover:bg-primary/20 transition-all whitespace-nowrap",
+                  "flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest border border-primary/30 text-primary rounded-sm bg-primary/5 hover:bg-primary/20 transition-all whitespace-nowrap",
                   isAdmin ? "px-2.5 py-2" : "px-4 py-2 gap-2",
                 )}
                 aria-expanded={userMenuOpen}
@@ -253,7 +253,7 @@ export function Layout({ children }: LayoutProps) {
                         <p
                           data-testid="text-dropdown-role"
                           className={clsx(
-                            "text-[11px] font-black uppercase tracking-[0.12em] leading-normal",
+                            "text-xs font-black uppercase tracking-[0.12em] leading-normal",
                             isAdmin ? "text-primary" : "text-white"
                           )}
                         >
@@ -261,7 +261,7 @@ export function Layout({ children }: LayoutProps) {
                         </p>
                       </div>
                       {!isAdmin && profile?.username && (
-                        <p className="text-[9px] text-zinc-600 mt-0.5 lowercase tracking-wider">
+                        <p className="text-[11px] text-zinc-400 mt-0.5 lowercase tracking-wider">
                           @{profile.username}
                         </p>
                       )}
@@ -274,7 +274,7 @@ export function Layout({ children }: LayoutProps) {
                       >
                         <div
                           data-testid="link-my-profile"
-                          className="flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                          className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
                         >
                           <CircleUserRound className="w-3 h-3" />
                           {t("layout.viewProfile")}
@@ -288,7 +288,7 @@ export function Layout({ children }: LayoutProps) {
                       >
                         <div
                           data-testid="link-creator-analytics"
-                          className="flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                          className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
                         >
                           <BarChart3 className="w-3 h-3" />
                           {t("layout.creatorAnalytics")}
@@ -302,7 +302,7 @@ export function Layout({ children }: LayoutProps) {
                       >
                         <div
                           data-testid="link-submit-track"
-                          className="flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-primary hover:text-white hover:bg-primary/10 transition-all cursor-pointer"
+                          className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-primary hover:text-white hover:bg-primary/10 transition-all cursor-pointer"
                         >
                           <Send className="w-3 h-3" />
                           {t("layout.submitTrackMenu")}
@@ -318,7 +318,7 @@ export function Layout({ children }: LayoutProps) {
                       >
                         <div
                           data-testid="link-admin-panel"
-                          className="flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-primary hover:text-white hover:bg-primary/10 transition-all cursor-pointer"
+                          className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-primary hover:text-white hover:bg-primary/10 transition-all cursor-pointer"
                         >
                           <ShieldCheck className="w-3 h-3" />
                           {t("layout.adminPanelMenu")}
@@ -330,7 +330,7 @@ export function Layout({ children }: LayoutProps) {
                       <button
                         onClick={handleLogout}
                         data-testid="button-logout"
-                        className="w-full flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-zinc-400 hover:text-red-400 hover:bg-red-500/5 transition-all"
+                        className="w-full flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-red-400 hover:bg-red-500/5 transition-all"
                       >
                         <LogOut className="w-3 h-3" />
                         {t("layout.logout")}
@@ -371,8 +371,8 @@ export function Layout({ children }: LayoutProps) {
       )}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-white">© 2026 NEX</p>
-            <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-600 mt-0.5">{t("layout.footerTagline")}</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-white">© 2026 NEX</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mt-0.5">{t("layout.footerTagline")}</p>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {[
@@ -386,7 +386,7 @@ export function Layout({ children }: LayoutProps) {
                 <a
                   key={label}
                   href={href}
-                  className="text-[9px] font-bold uppercase tracking-widest text-zinc-600 hover:text-primary transition-colors"
+                  className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors"
                 >
                   {label}
                 </a>
@@ -394,7 +394,7 @@ export function Layout({ children }: LayoutProps) {
                 <Link
                   key={label}
                   href={href}
-                  className="text-[9px] font-bold uppercase tracking-widest text-zinc-600 hover:text-primary transition-colors"
+                  className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors"
                 >
                   {label}
                 </Link>
@@ -411,10 +411,10 @@ export function Layout({ children }: LayoutProps) {
           return (
             <Link key={item.path} href={item.path} className={clsx(
               "flex flex-col items-center gap-1.5 transition-all",
-              isActive ? "text-primary" : "text-zinc-500"
+              isActive ? "text-primary" : "text-zinc-400"
             )}>
               <item.icon className="w-5 h-5" />
-              <span className="text-[8px] font-bold uppercase tracking-widest">{item.label}</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest">{item.label}</span>
             </Link>
           );
         })}

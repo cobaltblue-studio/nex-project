@@ -288,7 +288,7 @@ export function ProfileMe() {
                   {displayName.toUpperCase()}
                 </h1>
                 {isCreatorProfileRole(creatorProfile?.role) && (
-                  <span className="text-[9px] font-bold uppercase tracking-widest border border-primary/40 text-primary px-2 py-0.5 rounded-sm shrink-0">CREATOR</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest border border-primary/40 text-primary px-2 py-0.5 rounded-sm shrink-0">CREATOR</span>
                 )}
                 {!isOwnProfile && isCreatorProfileRole(creatorProfile?.role) && (
                   <motion.button
@@ -298,7 +298,7 @@ export function ProfileMe() {
                     onClick={handleFollow}
                     disabled={followLoading}
                     data-testid="button-follow-inline"
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest transition-all shrink-0 border ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-widest transition-all shrink-0 border ${
                       isFollowing
                         ? "bg-primary/10 border-primary/40 text-primary"
                         : "bg-primary/15 border-primary/50 text-primary hover:bg-primary/25"
@@ -311,13 +311,13 @@ export function ProfileMe() {
               </div>
               <div className="flex items-center gap-4 mt-1">
                 {creatorProfile?.country && (
-                  <span className="flex items-center gap-1 text-[10px] text-zinc-600 uppercase tracking-widest">
+                  <span className="flex items-center gap-1 text-xs text-zinc-400 uppercase tracking-widest">
                     <MapPin className="w-3 h-3" />
                     {creatorProfile.country}
                   </span>
                 )}
                 {creatorProfile?.aiToolUsed && (
-                  <span className="text-[10px] text-primary/60 uppercase tracking-widest">{creatorProfile.aiToolUsed}</span>
+                  <span className="text-xs text-primary/60 uppercase tracking-widest">{creatorProfile.aiToolUsed}</span>
                 )}
               </div>
             </div>
@@ -331,7 +331,7 @@ export function ProfileMe() {
               whileTap={{ scale: 0.98 }}
               onClick={startEditing}
               data-testid="button-edit-profile"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-all self-start mt-3"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-all self-start mt-3"
             >
               <Edit3 className="w-3.5 h-3.5" />
               Edit Profile
@@ -349,7 +349,7 @@ export function ProfileMe() {
       />
 
       <div className="bg-[#0A0A0A] border border-white/5 p-5 rounded-sm space-y-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+        <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">
           Who am I
         </p>
         {visibleBio ? (
@@ -374,7 +374,7 @@ export function ProfileMe() {
 
           <div className="space-y-4">
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2 block">
+              <label className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2 block">
                 Username
               </label>
               <input
@@ -384,12 +384,12 @@ export function ProfileMe() {
                 placeholder="3-24 chars: a-z, 0-9, _"
                 className="w-full bg-black border border-white/10 rounded-sm px-3 py-2.5 text-sm text-white focus:border-primary/40 focus:outline-none transition-colors"
               />
-              <p className="text-[9px] text-zinc-600 uppercase tracking-widest mt-1">
+              <p className="text-[11px] text-zinc-400 uppercase tracking-widest mt-1">
                 lowercase letters, numbers, underscore only
               </p>
             </div>
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2 block">
+              <label className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2 block">
                 Profile image (max 500KB)
               </label>
               <div className="flex items-center gap-4">
@@ -397,10 +397,10 @@ export function ProfileMe() {
                   {(pendingAvatarDataUrl || creatorProfile?.avatarUrl) ? (
                     <img src={pendingAvatarDataUrl || creatorProfile?.avatarUrl || ""} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <ImagePlus className="w-6 h-6 text-zinc-600" />
+                    <ImagePlus className="w-6 h-6 text-zinc-400" />
                   )}
                 </div>
-                <label className="cursor-pointer text-[10px] font-bold uppercase tracking-widest px-4 py-2 border border-white/15 rounded-sm text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors">
+                <label className="cursor-pointer text-xs font-bold uppercase tracking-widest px-4 py-2 border border-white/15 rounded-sm text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors">
                   Upload
                   <input type="file" accept="image/*" className="hidden" onChange={onAvatarFile} data-testid="input-avatar" />
                 </label>
@@ -408,7 +408,7 @@ export function ProfileMe() {
             </div>
 
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2 block">
+              <label className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2 block">
                 Country
               </label>
               <select
@@ -425,7 +425,7 @@ export function ProfileMe() {
             </div>
 
             <div>
-              <label className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2 block">
+              <label className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2 block">
                 Bio
               </label>
               <textarea
@@ -444,7 +444,7 @@ export function ProfileMe() {
               onClick={saveProfile}
               disabled={saving}
               data-testid="button-save-profile"
-              className="flex items-center gap-2 px-5 py-2.5 bg-primary text-black font-bold text-[10px] uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2.5 bg-primary text-black font-bold text-xs uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50"
             >
               <Check className="w-3.5 h-3.5" />
               {saving ? "Saving..." : "Save"}
@@ -452,7 +452,7 @@ export function ProfileMe() {
             <button
               onClick={cancelEditing}
               data-testid="button-cancel-edit"
-              className="flex items-center gap-2 px-5 py-2.5 border border-white/10 text-zinc-400 font-bold text-[10px] uppercase tracking-widest rounded-sm hover:text-white hover:border-white/30 transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 border border-white/10 text-zinc-400 font-bold text-xs uppercase tracking-widest rounded-sm hover:text-white hover:border-white/30 transition-all"
             >
               <X className="w-3.5 h-3.5" />
               Cancel
@@ -465,37 +465,37 @@ export function ProfileMe() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-4">
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><Music className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">TRACKS</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">TRACKS</p>
           <p className="text-3xl font-display font-bold text-primary">{creatorTracks.length}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><TrendingUp className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">TOTAL VOTES</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">TOTAL VOTES</p>
           <p className="text-3xl font-display font-bold text-primary">{totalVotes}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><Heart className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">TOTAL LIKES</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">TOTAL LIKES</p>
           <p className="text-3xl font-display font-bold text-primary">{totalLikes}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><TrendingUp className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">TOTAL PLAYS</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">TOTAL PLAYS</p>
           <p className="text-3xl font-display font-bold text-primary">{totalPlays}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><Users className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">FOLLOWERS</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">FOLLOWERS</p>
           <p className="text-3xl font-display font-bold text-primary">{followerCount}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><Zap className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">BATTLE WINS</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">BATTLE WINS</p>
           <p className="text-3xl font-display font-bold text-primary">{totalBattleWins}</p>
         </div>
         <div className="bg-[#0A0A0A] border border-white/5 p-6 rounded-sm space-y-2 text-center">
           <div className="flex justify-center mb-1"><Trophy className="w-4 h-4 text-primary/60" /></div>
-          <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">BEST RANK</p>
+          <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">BEST RANK</p>
           <p className="text-3xl font-display font-bold text-primary">
             {bestRank ? `#${bestRank}` : "-"}
           </p>
@@ -510,13 +510,13 @@ export function ProfileMe() {
               <h3 className="text-sm font-black uppercase tracking-[0.25em] text-primary flex items-center gap-2">
                 <Zap className="w-4 h-4" /> Battle pulse
               </h3>
-              <p className="text-[11px] text-zinc-500 mt-1 max-w-xl">
+              <p className="text-xs text-zinc-400 mt-1 max-w-xl">
                 Your latest arena matchups: vote bar shows listener battle votes for each side (updates as the community votes).
               </p>
             </div>
             <Link
               href="/battle"
-              className="text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/35 px-3 py-2 rounded-sm hover:bg-primary/10 transition-colors shrink-0"
+              className="text-xs font-bold uppercase tracking-widest text-primary border border-primary/35 px-3 py-2 rounded-sm hover:bg-primary/10 transition-colors shrink-0"
             >
               Open arena →
             </Link>
@@ -532,15 +532,15 @@ export function ProfileMe() {
                   className="border border-white/10 rounded-sm bg-black/50 p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-600">
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
                       Match · battle #{b.battleId}
                     </span>
                     {leader === "you" ? (
-                      <span className="text-[9px] font-black uppercase text-primary">Leading</span>
+                      <span className="text-[11px] font-black uppercase text-primary">Leading</span>
                     ) : leader === "opp" ? (
-                      <span className="text-[9px] font-black uppercase text-zinc-500">Trailing</span>
+                      <span className="text-[11px] font-black uppercase text-zinc-400">Trailing</span>
                     ) : (
-                      <span className="text-[9px] font-black uppercase text-zinc-500">Tied</span>
+                      <span className="text-[11px] font-black uppercase text-zinc-400">Tied</span>
                     )}
                   </div>
                   <div className="flex gap-3">
@@ -548,14 +548,14 @@ export function ProfileMe() {
                       {b.trackCoverImageUrl ? (
                         <img src={b.trackCoverImageUrl} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <Music className="w-6 h-6 text-zinc-700 m-auto mt-4" />
+                        <Music className="w-6 h-6 text-zinc-500 m-auto mt-4" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <Link href={`/track/${b.trackId}`} className="text-sm font-bold text-white hover:text-primary line-clamp-2">
                         {b.trackTitle}
                       </Link>
-                      <p className="text-[10px] text-primary font-mono mt-1">{b.myVotes} votes</p>
+                      <p className="text-xs text-primary font-mono mt-1">{b.myVotes} votes</p>
                     </div>
                   </div>
                   <div className="h-2 rounded-full bg-zinc-800 overflow-hidden flex border border-white/5">
@@ -570,14 +570,14 @@ export function ProfileMe() {
                       {b.opponentCoverImageUrl ? (
                         <img src={b.opponentCoverImageUrl} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <Music className="w-5 h-5 text-zinc-700 m-auto mt-3" />
+                        <Music className="w-5 h-5 text-zinc-500 m-auto mt-3" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <Link href={`/track/${b.opponentTrackId}`} className="text-xs font-semibold text-zinc-300 hover:text-white line-clamp-2">
                         {b.opponentTitle}
                       </Link>
-                      <p className="text-[10px] text-zinc-500 font-mono mt-0.5">{b.opponentVotes} votes</p>
+                      <p className="text-xs text-zinc-400 font-mono mt-0.5">{b.opponentVotes} votes</p>
                     </div>
                   </div>
                 </div>
@@ -608,7 +608,7 @@ export function ProfileMe() {
                       className="bg-[#0A0A0A] border border-white/5 p-5 rounded-sm flex justify-between items-center group hover:border-primary/20 transition-all cursor-pointer"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-8 h-8 bg-primary/5 border border-white/5 rounded-sm flex items-center justify-center text-[10px] font-mono font-bold text-zinc-600">
+                        <div className="w-8 h-8 bg-primary/5 border border-white/5 rounded-sm flex items-center justify-center text-xs font-mono font-bold text-zinc-400">
                           {chartRank != null ? String(chartRank).padStart(2, "0") : "—"}
                         </div>
                         <div>
@@ -616,14 +616,14 @@ export function ProfileMe() {
                             <TrackNewBadge createdAt={(track as { createdAt?: string }).createdAt} testId={`badge-new-${track.id}`} className="mr-1.5 align-middle" />
                             {track.title}
                           </h4>
-                          <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-0.5">{track.aiTool} · {track.genre}</p>
+                          <p className="text-xs text-zinc-400 uppercase tracking-widest mt-0.5">{track.aiTool} · {track.genre}</p>
                         </div>
                       </div>
                       <div className="text-right space-y-0.5">
-                        <p className="text-[11px] font-bold text-white">{track.votes} <span className="text-[9px] text-zinc-600">votes</span></p>
-                        <p className="text-[11px] font-bold text-white">{track.likesCount ?? 0} <span className="text-[9px] text-zinc-600">likes</span></p>
-                        <p className="text-[11px] font-bold text-white">{track.playsCount ?? track.playCount ?? 0} <span className="text-[9px] text-zinc-600">plays</span></p>
-                        <p className="text-[11px] font-bold text-white">{track.wins ?? 0} <span className="text-[9px] text-zinc-600">wins</span></p>
+                        <p className="text-xs font-bold text-white">{track.votes} <span className="text-[11px] text-zinc-400">votes</span></p>
+                        <p className="text-xs font-bold text-white">{track.likesCount ?? 0} <span className="text-[11px] text-zinc-400">likes</span></p>
+                        <p className="text-xs font-bold text-white">{track.playsCount ?? track.playCount ?? 0} <span className="text-[11px] text-zinc-400">plays</span></p>
+                        <p className="text-xs font-bold text-white">{track.wins ?? 0} <span className="text-[11px] text-zinc-400">wins</span></p>
                       </div>
                     </motion.div>
                   </Link>
@@ -632,7 +632,7 @@ export function ProfileMe() {
           </div>
         ) : (
           <div className="py-20 text-center border border-white/5 border-dashed rounded-sm">
-            <p className="text-zinc-500 uppercase tracking-widest text-xs font-bold">No tracks yet</p>
+            <p className="text-zinc-400 uppercase tracking-widest text-xs font-bold">No tracks yet</p>
           </div>
         )}
       </div>

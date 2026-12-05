@@ -102,16 +102,16 @@ export function New() {
         <h2 className="nex-ember-lead-title" data-testid="text-new-title">
           {t("newPage.title")}
         </h2>
-        <p className="text-zinc-500 text-sm mt-2">
+        <p className="text-zinc-400 text-sm mt-2">
           {t("new.listSub")}
         </p>
         <div className="mt-4 relative max-w-md">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("common.searchPlaceholder")}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
             data-testid="input-search-new"
             aria-label={t("common.searchPlaceholder")}
           />
@@ -121,16 +121,16 @@ export function New() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <Loader2 className="w-8 h-8 text-arena animate-spin" />
-          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">{t("common.loadingNew")}</p>
+          <p className="text-xs font-bold tracking-[0.14em] uppercase text-zinc-400">{t("common.loadingNew")}</p>
         </div>
       ) : isError ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-          <Clock className="w-10 h-10 text-zinc-700" />
-          <p className="text-zinc-500 font-bold uppercase tracking-widest text-sm" data-testid="text-new-error">{t("common.failedLoadChart")}</p>
+          <Clock className="w-10 h-10 text-zinc-500" />
+          <p className="text-zinc-400 font-bold uppercase tracking-widest text-sm" data-testid="text-new-error">{t("common.failedLoadChart")}</p>
         </div>
       ) : sortedTracks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
-          <Clock className="w-10 h-10 text-zinc-700" />
+          <Clock className="w-10 h-10 text-zinc-500" />
           <p className="text-sm font-bold uppercase tracking-widest text-zinc-400" data-testid="text-new-empty">
             {search.trim() ? t("new.noSearch", { q: search.trim() }) : t("new.noTracksYet")}
           </p>
@@ -147,7 +147,7 @@ export function New() {
             <div key={track.id} className="space-y-2">
             {showAwaitingHeader ? (
               <p
-                className="text-[10px] font-bold uppercase tracking-[0.35em] text-zinc-600 pt-4 border-t border-white/5"
+                className="text-xs font-bold uppercase tracking-[0.35em] text-zinc-400 pt-4 border-t border-white/5"
                 data-testid="text-new-awaiting-header"
               >
                 {t("new.awaitingPlaysSection")}
@@ -184,7 +184,7 @@ export function New() {
                     />
                   ) : (
                     <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center">
-                      <GenreIcon className="w-4 h-4 text-zinc-600" strokeWidth={1.75} />
+                      <GenreIcon className="w-4 h-4 text-zinc-400" strokeWidth={1.75} />
                     </div>
                   )}
                 </button>
@@ -201,10 +201,10 @@ export function New() {
                     <CreatorNameWithBadge
                       name={track.creatorName}
                       provenanceStatus={track.provenanceStatus}
-                      nameClassName="text-[9px] font-bold text-primary/70 uppercase tracking-widest"
+                      nameClassName="text-[11px] font-bold text-primary/70 uppercase tracking-widest"
                       testId={`text-new-track-creator-${track.id}`}
                     />
-                    <span className="text-[8px] text-zinc-600 uppercase tracking-widest">
+                    <span className="text-[11px] text-zinc-400 uppercase tracking-widest">
                       {track.genre}
                     </span>
                   </div>
@@ -217,7 +217,7 @@ export function New() {
                     className="hidden sm:flex flex-col items-end text-right min-w-[56px]"
                     data-testid={`text-new-awaiting-${track.id}`}
                   >
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-zinc-600">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
                       {t("new.awaitingPlays")}
                     </p>
                   </div>

@@ -42,7 +42,7 @@ export function UploadTrack() {
     return (
       <div className="flex flex-col items-center justify-center py-40 space-y-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">Initializing...</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">Initializing...</p>
       </div>
     );
   }
@@ -50,8 +50,8 @@ export function UploadTrack() {
   if (!isAuthenticated) {
     return (
       <div className="py-40 text-center space-y-6">
-        <p className="font-display text-2xl uppercase tracking-widest text-zinc-500">Authentication Required</p>
-        <a href={getLoginUrl("/upload")} className="inline-block border border-primary/30 text-primary px-6 py-3 text-[10px] font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all">
+        <p className="font-display text-2xl uppercase tracking-widest text-zinc-400">Authentication Required</p>
+        <a href={getLoginUrl("/upload")} className="inline-block border border-primary/30 text-primary px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all">
           Login to Continue
         </a>
       </div>
@@ -64,9 +64,9 @@ export function UploadTrack() {
         <div className="border border-yellow-400/20 border-dashed p-12 rounded-sm max-w-md mx-auto space-y-4">
           <Music className="w-12 h-12 text-yellow-500/80 mx-auto" />
           <p className="font-display text-xl uppercase tracking-widest text-yellow-400/90">Creator approval pending</p>
-          <p className="text-zinc-500 text-sm">Your application is under review. Upload opens after admin approval.</p>
+          <p className="text-zinc-400 text-sm">Your application is under review. Upload opens after admin approval.</p>
         </div>
-        <Link href="/" className="inline-block text-zinc-500 text-[10px] font-bold uppercase tracking-widest hover:text-white transition-colors">
+        <Link href="/" className="inline-block text-zinc-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-colors">
           Return Home
         </Link>
       </div>
@@ -77,11 +77,11 @@ export function UploadTrack() {
     return (
       <div className="py-40 text-center space-y-6">
         <div className="border border-white/5 border-dashed p-16 rounded-sm max-w-md mx-auto space-y-4">
-          <Music className="w-12 h-12 text-zinc-700 mx-auto" />
-          <p className="font-display text-xl uppercase tracking-widest text-zinc-500">Creator Access Only</p>
-          <p className="text-zinc-600 text-sm">Only approved creators and platform admins can upload tracks here.</p>
+          <Music className="w-12 h-12 text-zinc-500 mx-auto" />
+          <p className="font-display text-xl uppercase tracking-widest text-zinc-400">Creator Access Only</p>
+          <p className="text-zinc-400 text-sm">Only approved creators and platform admins can upload tracks here.</p>
         </div>
-        <Link href="/" className="inline-block text-zinc-500 text-[10px] font-bold uppercase tracking-widest hover:text-white transition-colors">
+        <Link href="/" className="inline-block text-zinc-400 text-xs font-bold uppercase tracking-widest hover:text-white transition-colors">
           Return Home
         </Link>
       </div>
@@ -119,13 +119,13 @@ export function UploadTrack() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-2xl mx-auto pb-20 space-y-10">
-      <Link href="/my-tracks" className="inline-flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors text-[10px] font-bold uppercase tracking-[0.2em]">
+      <Link href="/my-tracks" className="inline-flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.2em]">
         <ArrowLeft className="w-4 h-4" /> My Tracks
       </Link>
 
       <div className="space-y-2">
         <h1 className="font-display text-4xl font-bold uppercase tracking-tighter text-white neon-text-green">Upload Track</h1>
-        <p className="text-zinc-600 text-[10px] font-mono uppercase tracking-widest">Submit AI-generated music to NEX charts</p>
+        <p className="text-zinc-400 text-xs font-mono uppercase tracking-widest">Submit AI-generated music to NEX charts</p>
       </div>
 
       <div className="bg-[#080808] border border-white/5 rounded-sm p-8 space-y-8">
@@ -139,7 +139,7 @@ export function UploadTrack() {
             placeholder="Enter track title"
             maxLength={80}
             data-testid="input-track-title"
-            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono transition-colors"
+            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono transition-colors"
           />
         </Field>
 
@@ -152,10 +152,10 @@ export function UploadTrack() {
                 type="button"
                 onClick={() => setAiTool(tool)}
                 data-testid={`button-aitool-${tool.toLowerCase()}`}
-                className={`py-2.5 px-3 text-[10px] font-bold uppercase tracking-widest rounded-sm border transition-all ${
+                className={`py-2.5 px-3 text-xs font-bold uppercase tracking-widest rounded-sm border transition-all ${
                   aiTool === tool
                     ? "border-primary bg-primary/10 text-primary"
-                    : "border-white/10 text-zinc-500 hover:border-white/30 hover:text-white"
+                    : "border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                 }`}
               >
                 {tool}
@@ -189,7 +189,7 @@ export function UploadTrack() {
             onChange={e => setAudioUrl(e.target.value)}
             placeholder="https://suno.com/song/..."
             data-testid="input-audio-url"
-            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono transition-colors"
+            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono transition-colors"
           />
         </Field>
 
@@ -201,7 +201,7 @@ export function UploadTrack() {
             onChange={e => setVideoUrl(e.target.value)}
             placeholder="https://youtube.com/watch?v=..."
             data-testid="input-video-url"
-            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono transition-colors"
+            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono transition-colors"
           />
         </Field>
 
@@ -213,7 +213,7 @@ export function UploadTrack() {
             onChange={e => setCoverImageUrl(e.target.value)}
             placeholder="https://example.com/cover.jpg"
             data-testid="input-cover-image"
-            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono transition-colors"
+            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono transition-colors"
           />
           {coverImageUrl && (
             <div className="mt-2 w-20 h-20 rounded-sm overflow-hidden border border-white/10">
@@ -231,9 +231,9 @@ export function UploadTrack() {
             rows={3}
             maxLength={500}
             data-testid="input-description"
-            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono resize-none transition-colors"
+            className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono resize-none transition-colors"
           />
-          <p className="text-right text-[9px] text-zinc-700 font-mono">{description.length}/500</p>
+          <p className="text-right text-[11px] text-zinc-500 font-mono">{description.length}/500</p>
         </Field>
 
         {/* Confirmation */}
@@ -250,7 +250,7 @@ export function UploadTrack() {
           }`}>
             {confirmed && <CheckCircle2 className="w-3 h-3 text-black" />}
           </div>
-          <span className={`text-[11px] font-bold uppercase tracking-widest leading-relaxed ${confirmed ? "text-primary" : "text-zinc-500"}`}>
+          <span className={`text-xs font-bold uppercase tracking-widest leading-relaxed ${confirmed ? "text-primary" : "text-zinc-400"}`}>
             I confirm this track is primarily AI-generated.
           </span>
         </button>
@@ -283,12 +283,12 @@ function Field({ label, required, hint, children }: {
 }) {
   return (
     <div className="space-y-2">
-      <label className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+      <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-400">
         {label}
         {required && <span className="text-primary">*</span>}
       </label>
       {children}
-      {hint && <p className="text-[10px] text-zinc-700 font-mono">{hint}</p>}
+      {hint && <p className="text-xs text-zinc-500 font-mono">{hint}</p>}
     </div>
   );
 }

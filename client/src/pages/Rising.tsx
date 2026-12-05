@@ -88,7 +88,7 @@ export function Rising() {
           <p className="nex-rising-eyebrow">{t("rising.label")}</p>
         </div>
         <h1 className="nex-rising-title">{t("rising.title")}</h1>
-        <p className="text-zinc-500 text-sm mt-2">{t("rising.subtitle")}</p>
+        <p className="text-zinc-400 text-sm mt-2">{t("rising.subtitle")}</p>
 
         <div className="flex flex-wrap gap-2 mt-4">
           <span className="nex-rising-badge nex-rising-badge--lead">
@@ -102,12 +102,12 @@ export function Rising() {
           </span>
         </div>
         <div className="mt-4 relative max-w-md">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("common.searchPlaceholder")}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[hsl(var(--nex-wow-ember)/0.45)]"
             data-testid="input-search-rising"
             aria-label={t("common.searchPlaceholder")}
           />
@@ -117,21 +117,21 @@ export function Rising() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <Loader2 className="w-8 h-8 text-arena animate-spin" />
-          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">{t("rising.loading")}</p>
+          <p className="text-xs font-bold tracking-[0.14em] uppercase text-zinc-400">{t("rising.loading")}</p>
         </div>
       ) : !tracks || tracks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-          <Flame className="w-10 h-10 text-zinc-700" aria-hidden />
-          <p className="text-zinc-500 font-bold uppercase tracking-widest text-sm">{t("rising.empty")}</p>
-          <p className="text-zinc-700 text-[11px] max-w-sm">{t("rising.emptyHint")}</p>
+          <Flame className="w-10 h-10 text-zinc-500" aria-hidden />
+          <p className="text-zinc-400 font-bold uppercase tracking-widest text-sm">{t("rising.empty")}</p>
+          <p className="text-zinc-500 text-xs max-w-sm">{t("rising.emptyHint")}</p>
           <div className="flex items-center gap-2 mt-2">
             <Clock className="w-4 h-4 text-arena nex-rising-fuel-icon" aria-hidden />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-arena/80">{t("rising.fuelChart")}</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-arena/80">{t("rising.fuelChart")}</span>
           </div>
           <Link href="/battle">
             <button
               type="button"
-              className="mt-2 px-6 py-2.5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-[10px] uppercase tracking-widest rounded-full border border-[hsl(var(--nex-wow-ember)/0.45)] transition-premium"
+              className="mt-2 px-6 py-2.5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-xs uppercase tracking-widest rounded-full border border-[hsl(var(--nex-wow-ember)/0.45)] transition-premium"
             >
               {t("rising.goBattle")}
             </button>
@@ -160,7 +160,7 @@ export function Rising() {
                   {track.coverImageUrl ? (
                     <img src={track.coverImageUrl} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <GenreIcon className="w-4 h-4 text-zinc-600" strokeWidth={1.75} />
+                    <GenreIcon className="w-4 h-4 text-zinc-400" strokeWidth={1.75} />
                   )}
                 </button>
 
@@ -173,10 +173,10 @@ export function Rising() {
                     <CreatorNameWithBadge
                       name={track.creatorName}
                       provenanceStatus={track.provenanceStatus}
-                      nameClassName="text-[9px] sm:text-[10px] font-bold text-arena/75 uppercase tracking-widest"
+                      nameClassName="text-[11px] sm:text-xs font-bold text-arena/75 uppercase tracking-widest"
                       testId={`text-rising-creator-${track.id}`}
                     />
-                    <span className="text-[8px] text-zinc-700 px-1.5 py-0.5 border border-white/5 rounded-sm">
+                    <span className="text-[11px] text-zinc-500 px-1.5 py-0.5 border border-white/5 rounded-sm">
                       {track.genre}
                     </span>
                   </div>

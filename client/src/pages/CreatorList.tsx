@@ -90,7 +90,7 @@ function CreatorFollowChip({
         type="button"
         onClick={onClick}
         disabled={followMutation.isPending}
-        className="text-[9px] font-bold uppercase tracking-widest text-zinc-400 hover:text-pink-400 border border-white/10 px-3 py-1.5 rounded-sm shrink-0"
+        className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-pink-400 border border-white/10 px-3 py-1.5 rounded-sm shrink-0"
         data-testid={`button-follow-creator-${creatorId}`}
         title={isFollowing ? `Unfollow @${username}` : `Follow @${username}`}
       >
@@ -149,7 +149,7 @@ export function CreatorList() {
         <div className="flex items-center gap-3 mb-2">
           <User className="w-5 h-5 text-primary" />
           <h1
-            className="text-[11px] font-bold tracking-[0.4em] uppercase text-primary"
+            className="text-xs font-bold tracking-[0.16em] uppercase text-primary"
             data-testid="text-creators-label"
           >
             {t("creators.label")}
@@ -161,7 +161,7 @@ export function CreatorList() {
         >
           {t("creators.title")}
         </h2>
-        <p className="text-zinc-500 text-sm mt-2">
+        <p className="text-zinc-400 text-sm mt-2">
           {t("creators.directorySub", {
             tracks: totalTrackCount,
             count: creatorsWithTracks.length,
@@ -172,14 +172,14 @@ export function CreatorList() {
             Search creators
           </label>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
             <input
               id="creator-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("common.creatorSearchPlaceholder")}
-              className="w-full bg-black/40 border border-white/10 rounded-sm pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-primary/50 transition-colors"
+              className="w-full bg-black/40 border border-white/10 rounded-sm pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-primary/50 transition-colors"
               data-testid="input-creator-search"
             />
           </div>
@@ -259,7 +259,7 @@ export function CreatorList() {
                     testId={`crest-creator-${creator.id}`}
                   />
                   {creator.country ? (
-                    <span className="inline-flex items-center gap-0.5 text-[9px] text-zinc-500 uppercase tracking-widest shrink-0">
+                    <span className="inline-flex items-center gap-0.5 text-[11px] text-zinc-400 uppercase tracking-widest shrink-0">
                       <MapPin className="w-2.5 h-2.5" />
                       {creator.country}
                     </span>
@@ -267,19 +267,19 @@ export function CreatorList() {
                   {isVerified ? <VerifiedPillBadge /> : null}
                 </div>
                 <p
-                  className="text-[9px] text-zinc-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5"
+                  className="text-[11px] text-zinc-400 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5"
                   data-testid={`text-creator-stats-${creator.id}`}
                 >
                   <span className="inline-flex items-center gap-0.5">
-                    <Headphones className="w-3 h-3 text-zinc-600" />
+                    <Headphones className="w-3 h-3 text-zinc-400" />
                     {plays}
                   </span>
-                  <span className="text-zinc-700">·</span>
+                  <span className="text-zinc-500">·</span>
                   <span className="inline-flex items-center gap-0.5">
                     <Heart className="w-3 h-3 text-pink-400/60" />
                     {likes}
                   </span>
-                  <span className="text-zinc-700">·</span>
+                  <span className="text-zinc-500">·</span>
                   <span className="inline-flex items-center gap-0.5 text-primary/80">
                     <Trophy className="w-3 h-3 text-primary/40" />
                     {wins}
@@ -288,7 +288,7 @@ export function CreatorList() {
                 {showClaim ? (
                   <button
                     type="button"
-                    className="mt-1.5 text-[9px] text-zinc-400 hover:text-primary underline-offset-2 hover:underline text-left"
+                    className="mt-1.5 text-[11px] text-zinc-400 hover:text-primary underline-offset-2 hover:underline text-left"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/track/${creator.claimProfileTrackId}`);
@@ -306,7 +306,7 @@ export function CreatorList() {
         })}
       </div>
       {filteredCreators.length === 0 && (
-        <div className="text-center py-10 text-zinc-500 text-sm" data-testid="text-no-creator-results">
+        <div className="text-center py-10 text-zinc-400 text-sm" data-testid="text-no-creator-results">
           No creators found for "{searchQuery.trim()}".
         </div>
       )}

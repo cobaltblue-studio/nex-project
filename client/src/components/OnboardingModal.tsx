@@ -121,16 +121,16 @@ export function OnboardingModal() {
           <div className="p-8 space-y-5">
             <div className="flex items-center gap-2 px-4 py-2.5 bg-primary/5 border border-primary/20 rounded-sm">
               <UserPlus className="w-4 h-4 text-primary flex-shrink-0" />
-              <p className="text-[10px] text-primary font-bold uppercase tracking-widest">
+              <p className="text-xs text-primary font-bold uppercase tracking-widest">
                 First-time setup
               </p>
             </div>
-            <p className="text-zinc-500 text-[11px] font-bold uppercase tracking-widest text-center">
+            <p className="text-zinc-400 text-xs font-bold uppercase tracking-widest text-center">
               닉네임만 정하면 바로 시작할 수 있어요
             </p>
 
             <div className="space-y-2">
-              <label className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-400">
                 USERNAME *
               </label>
               <input
@@ -138,12 +138,12 @@ export function OnboardingModal() {
                 value={username}
                 onChange={(e) => setUsername(sanitizeUsername(e.target.value))}
                 placeholder="e.g. nexfan"
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-700 font-mono tracking-wide transition-colors"
+                className="w-full bg-white/5 border border-white/10 text-white text-sm px-4 py-3 rounded-sm focus:outline-none focus:border-primary/50 placeholder:text-zinc-500 font-mono tracking-wide transition-colors"
                 maxLength={20}
                 data-testid="input-onboarding-username"
                 autoFocus
               />
-              <p className="text-[10px] text-zinc-600">
+              <p className="text-xs text-zinc-400">
                 영문 소문자, 숫자, 언더스코어만 사용할 수 있습니다.
               </p>
             </div>
@@ -154,7 +154,7 @@ export function OnboardingModal() {
               onClick={() => void handleSubmit()}
               disabled={submitting}
               data-testid="button-onboarding-complete"
-              className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-black text-[10px] font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-black text-xs font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50"
             >
               {submitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

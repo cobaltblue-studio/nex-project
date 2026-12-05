@@ -39,10 +39,10 @@ class SubmitTrackErrorBoundary extends Component<{ children: ReactNode }, { hasE
       return (
         <div className="max-w-xl mx-auto px-4 py-12 text-center space-y-4">
           <p className="text-lg font-bold text-white uppercase tracking-wider">Something went wrong</p>
-          <p className="text-[11px] text-zinc-500 uppercase tracking-widest">Unable to load the submission form.</p>
+          <p className="text-xs text-zinc-400 uppercase tracking-widest">Unable to load the submission form.</p>
           <button
             onClick={() => this.setState({ hasError: false })}
-            className="text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/30 px-4 py-2 rounded-sm hover:bg-primary/10 transition-all"
+            className="text-xs font-bold uppercase tracking-widest text-primary border border-primary/30 px-4 py-2 rounded-sm hover:bg-primary/10 transition-all"
             data-testid="button-retry-submit"
           >
             Try Again
@@ -301,7 +301,7 @@ function SubmitTrackForm() {
   if (authLoading || !isAuthenticated) {
     return (
       <div className="max-w-xl mx-auto px-4 py-12 text-center space-y-4">
-        <p className="text-[11px] text-zinc-500 uppercase tracking-widest">Checking permissions...</p>
+        <p className="text-xs text-zinc-400 uppercase tracking-widest">Checking permissions...</p>
       </div>
     );
   }
@@ -309,7 +309,7 @@ function SubmitTrackForm() {
   if (!maySubmit) {
     return (
       <div className="max-w-xl mx-auto px-4 py-12 text-center space-y-4">
-        <p className="text-[11px] text-zinc-500 uppercase tracking-widest">Checking permissions...</p>
+        <p className="text-xs text-zinc-400 uppercase tracking-widest">Checking permissions...</p>
       </div>
     );
   }
@@ -320,22 +320,22 @@ function SubmitTrackForm() {
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-2">
           <Send className="w-5 h-5 text-primary" />
-          <p className="text-[11px] font-bold tracking-[0.4em] uppercase text-primary">
+          <p className="text-xs font-bold tracking-[0.16em] uppercase text-primary">
             NEX Platform
           </p>
         </div>
         <h1 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-white neon-text-strong neon-text-green">
           SUBMIT TRACK
         </h1>
-        <p className="text-zinc-500 text-sm mt-2">
+        <p className="text-zinc-400 text-sm mt-2">
           AI-generated music · Verified through Battle
         </p>
-        <p className="text-[11px] text-zinc-500 mt-3 leading-relaxed normal-case">
+        <p className="text-xs text-zinc-400 mt-3 leading-relaxed normal-case">
           {t("submitTrack.adminBlurb")}
         </p>
         {showListenerSubmitNotice ? (
           <p
-            className="text-[11px] text-amber-200/90 mt-3 p-3 rounded-sm border border-amber-500/25 bg-amber-500/5 leading-relaxed normal-case"
+            className="text-xs text-amber-200/90 mt-3 p-3 rounded-sm border border-amber-500/25 bg-amber-500/5 leading-relaxed normal-case"
             data-testid="text-listener-submit-notice"
           >
             {t("submitTrack.listenerSubmitNotice")}
@@ -343,7 +343,7 @@ function SubmitTrackForm() {
         ) : null}
         {needsContactEmail ? (
           <p
-            className="text-[11px] text-amber-200/90 mt-3 p-3 rounded-sm border border-amber-500/25 bg-amber-500/5 leading-relaxed normal-case"
+            className="text-xs text-amber-200/90 mt-3 p-3 rounded-sm border border-amber-500/25 bg-amber-500/5 leading-relaxed normal-case"
             data-testid="text-contact-email-required-notice"
           >
             {isKorean
@@ -354,18 +354,18 @@ function SubmitTrackForm() {
       </div>
 
       {/* Status path */}
-      <div className="flex items-center gap-2 mb-8 text-[9px] font-bold uppercase tracking-widest">
+      <div className="flex items-center gap-2 mb-8 text-[11px] font-bold uppercase tracking-widest">
         {form.watch("trackType") === "video" ? (
           <>
             <span className="px-2 py-1 rounded-sm bg-yellow-500/10 border border-yellow-500/30 text-yellow-400">
               PENDING
             </span>
-            <span className="text-zinc-700">→</span>
-            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-500">
+            <span className="text-zinc-500">→</span>
+            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-400">
               ADMIN REVIEW
             </span>
-            <span className="text-zinc-700">→</span>
-            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-500">
+            <span className="text-zinc-500">→</span>
+            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-400">
               MV PAGE
             </span>
           </>
@@ -374,16 +374,16 @@ function SubmitTrackForm() {
             <span className="px-2 py-1 rounded-sm bg-yellow-500/10 border border-yellow-500/30 text-yellow-400">
               PENDING
             </span>
-            <span className="text-zinc-700">→</span>
-            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-500">
+            <span className="text-zinc-500">→</span>
+            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-400">
               ADMIN REVIEW
             </span>
-            <span className="text-zinc-700">→</span>
-            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-500">
+            <span className="text-zinc-500">→</span>
+            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-400">
               BATTLE
             </span>
-            <span className="text-zinc-700">→</span>
-            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-500">
+            <span className="text-zinc-500">→</span>
+            <span className="px-2 py-1 rounded-sm bg-white/5 border border-white/10 text-zinc-400">
               CHART
             </span>
           </>
@@ -405,33 +405,33 @@ function SubmitTrackForm() {
             <p className="text-lg font-black uppercase tracking-[0.15em] text-white mb-1">
               Success
             </p>
-            <p className="text-[11px] text-zinc-500 uppercase tracking-widest mb-6">
+            <p className="text-xs text-zinc-400 uppercase tracking-widest mb-6">
               Your {submittedTrackType === "video" ? "music video" : "track"} is submitted and pending review · ID #{trackId}
             </p>
-            <div className="text-left border border-white/5 rounded-sm p-4 bg-black/30 mb-6 text-[10px] text-zinc-400 uppercase tracking-widest space-y-2">
+            <div className="text-left border border-white/5 rounded-sm p-4 bg-black/30 mb-6 text-xs text-zinc-400 uppercase tracking-widest space-y-2">
               {submittedTrackType === "video" ? (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Status</span>
+                    <span className="text-zinc-400">Status</span>
                     <span className="text-yellow-400 font-bold">PENDING</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Pipeline</span>
+                    <span className="text-zinc-400">Pipeline</span>
                     <span>Admin review → MV page</span>
                   </div>
                 </>
               ) : (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Status</span>
+                    <span className="text-zinc-400">Status</span>
                     <span className="text-yellow-400 font-bold">PENDING</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Battle entry</span>
+                    <span className="text-zinc-400">Battle entry</span>
                     <span>After admin approval (BATTLE_POOL)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-zinc-600">Chart entry</span>
+                    <span className="text-zinc-400">Chart entry</span>
                     <span>10+ Battles · 55%+ Win Rate</span>
                   </div>
                 </>
@@ -444,7 +444,7 @@ function SubmitTrackForm() {
                 form.reset();
               }}
               data-testid="button-submit-another"
-              className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-primary transition-colors border border-white/10 hover:border-primary/30 px-4 py-2 rounded-sm"
+              className="text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-primary transition-colors border border-white/10 hover:border-primary/30 px-4 py-2 rounded-sm"
             >
               Submit Another Track
             </button>
@@ -459,7 +459,7 @@ function SubmitTrackForm() {
               <fieldset className="space-y-5 disabled:opacity-50 disabled:pointer-events-none">
               {/* Track Title */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <Music className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Track Title#
                 </label>
@@ -470,7 +470,7 @@ function SubmitTrackForm() {
                   className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
                 {form.formState.errors.title && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.title.message}
                   </p>
                 )}
@@ -478,7 +478,7 @@ function SubmitTrackForm() {
 
               {/* Creator Name */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <User className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Creator Name
                 </label>
@@ -488,7 +488,7 @@ function SubmitTrackForm() {
                   className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
                 {form.formState.errors.artistName && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.artistName.message}
                   </p>
                 )}
@@ -496,7 +496,7 @@ function SubmitTrackForm() {
 
               {/* Genre */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <Tag className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Genre
                 </label>
@@ -507,7 +507,7 @@ function SubmitTrackForm() {
                     className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 pr-10 text-sm text-white focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all appearance-none"
                     defaultValue=""
                   >
-                    <option value="" disabled className="bg-zinc-900 text-zinc-500">
+                    <option value="" disabled className="bg-zinc-900 text-zinc-400">
                       Select a genre
                     </option>
                     {GENRES.map((g) => (
@@ -516,10 +516,10 @@ function SubmitTrackForm() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 </div>
                 {form.formState.errors.genre && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.genre.message}
                   </p>
                 )}
@@ -527,7 +527,7 @@ function SubmitTrackForm() {
 
               {/* Track Type */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <Tag className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Track Type
                 </label>
@@ -536,10 +536,10 @@ function SubmitTrackForm() {
                     type="button"
                     onClick={() => form.setValue("trackType", "audio", { shouldDirty: true, shouldTouch: true, shouldValidate: true })}
                     data-testid="radio-track-type-audio"
-                    className={`flex items-center justify-center gap-2 py-3 rounded-sm border text-[10px] font-bold uppercase tracking-widest transition-all ${
+                    className={`flex items-center justify-center gap-2 py-3 rounded-sm border text-xs font-bold uppercase tracking-widest transition-all ${
                       form.watch("trackType") === "audio"
                         ? "border-primary bg-primary/10 text-primary"
-                        : "border-white/10 text-zinc-500 hover:border-white/30 hover:text-white"
+                        : "border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                     }`}
                   >
                     <Headphones className="w-3.5 h-3.5" />
@@ -549,10 +549,10 @@ function SubmitTrackForm() {
                     type="button"
                     onClick={() => form.setValue("trackType", "video", { shouldDirty: true, shouldTouch: true, shouldValidate: true })}
                     data-testid="radio-track-type-video"
-                    className={`flex items-center justify-center gap-2 py-3 rounded-sm border text-[10px] font-bold uppercase tracking-widest transition-all ${
+                    className={`flex items-center justify-center gap-2 py-3 rounded-sm border text-xs font-bold uppercase tracking-widest transition-all ${
                       form.watch("trackType") === "video"
                         ? "border-primary bg-primary/10 text-primary"
-                        : "border-white/10 text-zinc-500 hover:border-white/30 hover:text-white"
+                        : "border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                     }`}
                   >
                     <Video className="w-3.5 h-3.5" />
@@ -563,7 +563,7 @@ function SubmitTrackForm() {
 
               {/* Track Link */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <Link className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Track Link
                 </label>
@@ -575,28 +575,28 @@ function SubmitTrackForm() {
                     className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 pr-28 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                   />
                   {detectedPlatform && (
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[9px] font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-sm">
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold uppercase tracking-widest text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-sm">
                       {detectedPlatform}
                     </span>
                   )}
                 </div>
-                <p className="text-[9px] text-zinc-600 mt-1.5 leading-relaxed normal-case">
-                  <span className="uppercase tracking-widest text-zinc-700 block mb-1">
+                <p className="text-[11px] text-zinc-400 mt-1.5 leading-relaxed normal-case">
+                  <span className="uppercase tracking-widest text-zinc-500 block mb-1">
                     {t("submitTrack.sunoHelp")}
                   </span>
                   {t("submitTrack.supportedPlatforms")}
                 </p>
                 {linkPreviewLoading && detectedPlatform === "Suno" && (
-                  <p className="text-[9px] text-primary/80 uppercase tracking-widest mt-1 flex items-center gap-2">
+                  <p className="text-[11px] text-primary/80 uppercase tracking-widest mt-1 flex items-center gap-2">
                     <Loader2 className="w-3 h-3 animate-spin shrink-0" />
                     {t("suno.resolving")}
                   </p>
                 )}
                 {linkPreviewError && (
-                  <p className="text-[9px] text-amber-300/90 mt-1 leading-relaxed normal-case">{linkPreviewError}</p>
+                  <p className="text-[11px] text-amber-300/90 mt-1 leading-relaxed normal-case">{linkPreviewError}</p>
                 )}
                 {linkLooksPlayable && (
-                  <p className="text-[9px] text-emerald-300 uppercase tracking-widest mt-1">
+                  <p className="text-[11px] text-emerald-300 uppercase tracking-widest mt-1">
                     {t("submitTrack.linkOk")}
                   </p>
                 )}
@@ -605,21 +605,21 @@ function SubmitTrackForm() {
                     href={watchedLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[9px] text-cyan-300/90 hover:text-cyan-200 uppercase tracking-widest mt-1.5"
+                    className="inline-flex items-center gap-1 text-[11px] text-cyan-300/90 hover:text-cyan-200 uppercase tracking-widest mt-1.5"
                   >
                     <Link className="w-3 h-3" />
                     Open Link to verify playback
                   </a>
                 )}
                 {form.formState.errors.trackLink && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.trackLink.message}
                   </p>
                 )}
                 {duplicateUrl && (
                   <div className="flex items-center gap-2 mt-2 p-2.5 border border-red-500/30 bg-red-500/5 rounded-sm" data-testid="warning-duplicate-url">
                     <AlertTriangle className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                    <p className="text-[10px] text-red-400 uppercase tracking-widest">
+                    <p className="text-xs text-red-400 uppercase tracking-widest">
                       {t("submitTrack.duplicateUrl")}
                     </p>
                   </div>
@@ -632,17 +632,17 @@ function SubmitTrackForm() {
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                       <div className="space-y-1">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-amber-200">
+                        <p className="text-xs font-bold uppercase tracking-widest text-amber-200">
                           {isKorean ? "뮤직비디오 업로드 전 확인" : "Check before uploading a music video"}
                         </p>
-                        <p className="text-[10px] text-amber-100/90 leading-relaxed normal-case">
+                        <p className="text-xs text-amber-100/90 leading-relaxed normal-case">
                           {isKorean
                             ? "NEX는 원본 플랫폼의 공개/임베드 상태를 그대로 따릅니다. 유튜브나 원본 서비스에서 비공개, 로그인 필요, 지역 제한, 임베드 차단이 걸려 있으면 업로드 후에도 재생되지 않습니다."
                             : "NEX follows the source platform's visibility and embed permissions. If YouTube or the source service marks the video private, login-only, region-blocked, or embed-blocked, it will not play after upload."}
                         </p>
                       </div>
                     </div>
-                    <div className="text-[10px] text-amber-100/85 leading-relaxed normal-case space-y-1">
+                    <div className="text-xs text-amber-100/85 leading-relaxed normal-case space-y-1">
                       <p>
                         {isKorean
                           ? "1. 지금 링크를 열어 로그아웃/시크릿 창에서도 재생되는지 확인하세요."
@@ -666,14 +666,14 @@ function SubmitTrackForm() {
                         data-testid="checkbox-video-visibility-confirmed"
                         className="mt-0.5 w-4 h-4 rounded-sm border border-white/20 bg-black/40 accent-primary cursor-pointer"
                       />
-                      <span className="text-[10px] text-amber-100/90 leading-relaxed normal-case group-hover:text-white transition-colors">
+                      <span className="text-xs text-amber-100/90 leading-relaxed normal-case group-hover:text-white transition-colors">
                         {isKorean
                           ? "위 링크가 공개 상태이고, 로그인 없이 재생되며, 외부 사이트 임베드 차단이 없는 것을 확인했습니다."
                           : "I confirmed this link is public, plays without login, and is not blocked from external embeds."}
                       </span>
                     </label>
                     {form.formState.errors.videoVisibilityConfirmed && (
-                      <p className="text-[10px] text-red-300 tracking-wide">
+                      <p className="text-xs text-red-300 tracking-wide">
                         {form.formState.errors.videoVisibilityConfirmed.message}
                       </p>
                     )}
@@ -683,7 +683,7 @@ function SubmitTrackForm() {
 
               {/* Social/Portfolio Link */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <Link className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Social / Portfolio Link
                 </label>
@@ -694,7 +694,7 @@ function SubmitTrackForm() {
                   className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
                 {form.formState.errors.portfolioLink && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.portfolioLink.message}
                   </p>
                 )}
@@ -702,7 +702,7 @@ function SubmitTrackForm() {
 
               {needsContactEmail && (
                 <div>
-                  <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-amber-300 mb-2">
+                  <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300 mb-2">
                     Contact Email For Creator Alerts
                   </label>
                   <input
@@ -714,13 +714,13 @@ function SubmitTrackForm() {
                     data-testid="input-contact-email"
                     className="w-full bg-black/40 border border-amber-500/30 rounded-sm px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-300/70 focus:ring-1 focus:ring-amber-300/20 transition-all"
                   />
-                  <p className="text-[9px] text-amber-200/80 tracking-wide mt-1.5 normal-case leading-relaxed">
+                  <p className="text-[11px] text-amber-200/80 tracking-wide mt-1.5 normal-case leading-relaxed">
                     {isKorean
                       ? "이 주소로 배틀 승리, 재생, 좋아요, 팔로우, 재생 불가 링크 수정 요청 메일이 영어→한국어 순으로 발송됩니다."
                       : "NEX will send battle wins, plays, likes, follows, and link-fix alerts to this address in English first, then Korean."}
                   </p>
                   {form.formState.errors.contactEmail && (
-                    <p className="text-[10px] text-red-400 mt-1 tracking-wide">
+                    <p className="text-xs text-red-400 mt-1 tracking-wide">
                       {form.formState.errors.contactEmail.message}
                     </p>
                   )}
@@ -729,7 +729,7 @@ function SubmitTrackForm() {
 
               {/* Cover Image URL */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                   <ImageIcon className="inline w-3 h-3 mr-1 -mt-0.5" />
                   Cover Image URL
                 </label>
@@ -741,11 +741,11 @@ function SubmitTrackForm() {
                   data-testid="input-cover-image-url"
                   className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
                 />
-                <p className="text-[9px] text-zinc-700 uppercase tracking-widest mt-1.5">
+                <p className="text-[11px] text-zinc-500 uppercase tracking-widest mt-1.5">
                   Optional — direct link to a square image (used in NEW & chart lists)
                 </p>
                 {form.formState.errors.coverImageUrl && (
-                  <p className="text-[10px] text-red-400 mt-1 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1 uppercase tracking-widest">
                     {form.formState.errors.coverImageUrl.message}
                   </p>
                 )}
@@ -753,7 +753,7 @@ function SubmitTrackForm() {
 
               {/* Artistic intent & prompt (required) */}
               <div>
-                <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-primary mb-2">
+                <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-2">
                   ARTISTIC INTENT & PROMPT (REQUIRED)
                 </label>
                 <div className="relative">
@@ -766,8 +766,8 @@ function SubmitTrackForm() {
                   />
                   <span
                     className={cn(
-                      "pointer-events-none absolute bottom-2 right-3 text-[10px] font-mono tabular-nums",
-                      artisticIntentMeetsMin ? "text-primary/80" : "text-zinc-500",
+                      "pointer-events-none absolute bottom-2 right-3 text-xs font-mono tabular-nums",
+                      artisticIntentMeetsMin ? "text-primary/80" : "text-zinc-400",
                     )}
                     data-testid="text-artistic-intent-counter"
                   >
@@ -775,7 +775,7 @@ function SubmitTrackForm() {
                   </span>
                 </div>
                 {form.formState.errors.aiPrompt && (
-                  <p className="text-[10px] text-red-400 mt-1 tracking-wide">
+                  <p className="text-xs text-red-400 mt-1 tracking-wide">
                     {form.formState.errors.aiPrompt.message}
                   </p>
                 )}
@@ -790,12 +790,12 @@ function SubmitTrackForm() {
                     data-testid="checkbox-originality"
                     className="mt-0.5 w-4 h-4 rounded-sm border border-white/20 bg-black/40 accent-primary cursor-pointer"
                   />
-                  <span className="text-[10px] text-zinc-400 uppercase tracking-widest leading-relaxed group-hover:text-zinc-300 transition-colors">
+                  <span className="text-xs text-zinc-400 uppercase tracking-widest leading-relaxed group-hover:text-zinc-300 transition-colors">
                     I confirm this track is original AI-generated content
                   </span>
                 </label>
                 {form.formState.errors.originalityConfirmed && (
-                  <p className="text-[10px] text-red-400 mt-1.5 ml-7 uppercase tracking-widest">
+                  <p className="text-xs text-red-400 mt-1.5 ml-7 uppercase tracking-widest">
                     {form.formState.errors.originalityConfirmed.message}
                   </p>
                 )}
@@ -808,7 +808,7 @@ function SubmitTrackForm() {
                   disabled={mutation.isPending || duplicateUrl || !artisticIntentMeetsMin || !videoReadyToSubmit || !contactEmailReadyToSubmit}
                   data-testid="button-submit-track"
                   className={cn(
-                    "w-full py-3.5 text-[11px] font-black uppercase tracking-[0.3em] rounded-sm transition-all flex items-center justify-center gap-2 border",
+                    "w-full py-3.5 text-xs font-black uppercase tracking-[0.14em] rounded-sm transition-all flex items-center justify-center gap-2 border",
                     mutation.isPending || duplicateUrl || !artisticIntentMeetsMin || !videoReadyToSubmit || !contactEmailReadyToSubmit
                       ? "bg-primary/10 border-primary/30 text-primary/50 cursor-not-allowed opacity-60"
                       : "bg-primary border-primary text-primary-foreground hover:bg-primary/90 hover:border-primary shadow-[0_0_24px_-8px_hsl(var(--primary)/0.55)]",
@@ -819,7 +819,7 @@ function SubmitTrackForm() {
                 </button>
                 {!artisticIntentMeetsMin && (
                   <p
-                    className="text-center text-[10px] text-zinc-500 leading-relaxed px-1"
+                    className="text-center text-xs text-zinc-400 leading-relaxed px-1"
                     data-testid="text-artistic-intent-hint"
                   >
                     {t("submitTrack.validationIntent", { min: MIN_TRACK_ARTISTIC_INTENT_CHARS })}
@@ -827,7 +827,7 @@ function SubmitTrackForm() {
                 )}
                 {isVideoSubmission && !videoVisibilityConfirmed && (
                   <p
-                    className="text-center text-[10px] text-amber-300/90 leading-relaxed px-1"
+                    className="text-center text-xs text-amber-300/90 leading-relaxed px-1"
                     data-testid="text-video-visibility-hint"
                   >
                     {isKorean
@@ -837,7 +837,7 @@ function SubmitTrackForm() {
                 )}
                 {needsContactEmail && !contactEmailReadyToSubmit && (
                   <p
-                    className="text-center text-[10px] text-amber-300/90 leading-relaxed px-1"
+                    className="text-center text-xs text-amber-300/90 leading-relaxed px-1"
                     data-testid="text-contact-email-hint"
                   >
                     {isKorean
@@ -849,7 +849,7 @@ function SubmitTrackForm() {
 
               {mutation.isError && (
                 <p
-                  className="text-[10px] text-red-400 text-center normal-case tracking-wide leading-relaxed px-1"
+                  className="text-xs text-red-400 text-center normal-case tracking-wide leading-relaxed px-1"
                   data-testid="text-submit-error"
                 >
                   {mutation.error instanceof Error && mutation.error.message.includes("409")
@@ -861,8 +861,8 @@ function SubmitTrackForm() {
               )}
 
               {/* Info box */}
-              <div className="border border-white/5 rounded-sm p-4 bg-white/2 text-[9px] text-zinc-600 uppercase tracking-widest space-y-1.5">
-                <p className="text-zinc-500 font-bold mb-2">How it works</p>
+              <div className="border border-white/5 rounded-sm p-4 bg-white/2 text-[11px] text-zinc-400 uppercase tracking-widest space-y-1.5">
+                <p className="text-zinc-400 font-bold mb-2">How it works</p>
                 <p>① Submit → Status: PENDING</p>
                 <p>② Admin approves → Status: BATTLE_POOL (battle eligible)</p>
                 <p>③ 10+ battles · 55%+ win rate → Status: CHART</p>

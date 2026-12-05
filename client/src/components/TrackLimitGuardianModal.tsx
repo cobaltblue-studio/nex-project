@@ -46,7 +46,7 @@ export function TrackLimitGuardianModal({ open, onClose }: Props) {
                 <Disc3 className="w-14 h-14 text-primary drop-shadow-[0_0_12px_hsl(var(--primary)/0.7)]" />
                 <Sparkles className="w-4 h-4 text-primary/80 absolute -top-1 -right-1" />
               </motion.div>
-              <p className="text-[9px] font-black uppercase tracking-[0.45em] text-primary/70">
+              <p className="text-[11px] font-black uppercase tracking-[0.45em] text-primary/70">
                 {t("submitTrack.limitGuardianEyebrow")}
               </p>
               <h2
@@ -58,14 +58,14 @@ export function TrackLimitGuardianModal({ open, onClose }: Props) {
               <p className="text-sm text-zinc-300 leading-relaxed normal-case tracking-normal">
                 {t("submitTrack.limitGuardianBody")}
               </p>
-              <p className="text-[11px] text-zinc-500 normal-case leading-relaxed">
+              <p className="text-xs text-zinc-400 normal-case leading-relaxed">
                 {t("submitTrack.limitGuardianHint")}
               </p>
               <button
                 type="button"
                 onClick={onClose}
                 data-testid="button-track-limit-guardian-ok"
-                className="w-full py-3 text-[10px] font-black uppercase tracking-[0.28em] rounded-sm border border-primary/40 bg-primary/15 text-primary hover:bg-primary/25 transition-all"
+                className="w-full py-3 text-xs font-black uppercase tracking-[0.28em] rounded-sm border border-primary/40 bg-primary/15 text-primary hover:bg-primary/25 transition-all"
               >
                 {t("submitTrack.limitGuardianDismiss")}
               </button>

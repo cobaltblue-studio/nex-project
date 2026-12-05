@@ -326,7 +326,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
           {trackHref && post.attachedTrack && (
             <Link
               href={trackHref}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition hover:bg-black/[0.02]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition hover:bg-white/5"
               style={{ borderColor: COMMUNITY_REDDIT_BORDER, color: COMMUNITY_REDDIT_INK, backgroundColor: COMMUNITY_REDDIT_HOVER }}
             >
               <Music2 className="h-3.5 w-3.5" />
@@ -341,7 +341,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
             </div>
           )}
 
-          <div className="mt-4 whitespace-pre-wrap text-sm leading-7" style={{ color: "#3C3C3C" }}>{displayBody}</div>
+          <div className="mt-4 whitespace-pre-wrap text-sm leading-7" style={{ color: "#C9CED8" }}>{displayBody}</div>
 
           {post.externalUrl && (
             <a
@@ -361,7 +361,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
               type="button"
               disabled={!isAuthenticated}
               onClick={() => likeMutation.mutate()}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:bg-black/[0.04] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-60"
               style={{ color: post.viewerHasLiked ? COMMUNITY_REDDIT_UPVOTE : COMMUNITY_REDDIT_MUTED }}
             >
               <ArrowBigUp className={`h-4 w-4 ${post.viewerHasLiked ? "fill-current" : ""}`} />
@@ -374,7 +374,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
             <button
               type="button"
               onClick={() => void sharePost()}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:bg-black/[0.04]"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition hover:bg-white/5"
               style={{ color: COMMUNITY_REDDIT_MUTED }}
             >
               <Share2 className="h-4 w-4" />
@@ -431,7 +431,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
                 const text = comment.trim();
                 if (text) commentMutation.mutate(text);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2 text-sm font-bold text-white disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-arena px-5 py-2 text-sm font-bold text-[hsl(var(--nex-on-wow))] disabled:opacity-60"
             >
               {commentMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {copy.submitComment}
@@ -461,7 +461,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
                         action: item.hiddenAt ? "unhide" : "hide",
                       })
                     }
-                    className="rounded-full border border-red-300 px-2 py-0.5 text-[10px] text-red-700"
+                    className="rounded-full border border-red-300 px-2 py-0.5 text-xs text-red-700"
                   >
                     {item.hiddenAt ? copy.unhide : copy.hide}
                   </button>

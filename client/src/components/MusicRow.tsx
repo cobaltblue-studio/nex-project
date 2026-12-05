@@ -72,7 +72,7 @@ export function MusicRow({ track, rank }: MusicRowProps) {
       transition={{ delay: rank * 0.02 }}
       className="group flex items-center gap-4 p-3 hover:bg-white/5 rounded-sm transition-all border-b border-white/5 last:border-0"
     >
-      <div className="w-16 text-[10px] font-mono text-zinc-600 font-bold uppercase tracking-tighter">
+      <div className="w-16 text-xs font-mono text-zinc-400 font-bold uppercase tracking-tighter">
         NEX #{String(rank).padStart(3, "0")}
       </div>
 
@@ -83,21 +83,21 @@ export function MusicRow({ track, rank }: MusicRowProps) {
             {track.title}
           </h3>
         </Link>
-        <div className="hidden md:flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-zinc-500 mt-1">
+        <div className="hidden md:flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-zinc-400 mt-1">
           <span className="text-verdict/80">
             {track.creatorName || "unknown"}
           </span>
-          <span className="px-1.5 py-0.5 bg-white/5 rounded-xs text-[8px] border border-white/10">
+          <span className="px-1.5 py-0.5 bg-white/5 rounded-xs text-[11px] border border-white/10">
             {track.aiTool}
           </span>
           {track.winStreak > 0 && (
-            <span className="px-1.5 py-0.5 bg-orange-500/10 text-orange-400 rounded-xs text-[8px] border border-orange-500/20" data-testid={`text-streak-${track.id}`}>
+            <span className="px-1.5 py-0.5 bg-orange-500/10 text-orange-400 rounded-xs text-[11px] border border-orange-500/20" data-testid={`text-streak-${track.id}`}>
               🔥 WIN STREAK: {track.winStreak}
             </span>
           )}
         </div>
         <div className="flex md:hidden flex-wrap items-center gap-1 mt-1 min-w-0">
-          <span className="text-[8px] font-bold text-verdict/80 uppercase tracking-widest truncate max-w-[80px]">
+          <span className="text-[11px] font-bold text-verdict/80 uppercase tracking-widest truncate max-w-[80px]">
             {track.creatorName || "unknown"}
           </span>
           <span className="px-1 py-0.5 bg-white/5 rounded-xs text-[7px] border border-white/10 shrink-0">
@@ -117,7 +117,7 @@ export function MusicRow({ track, rank }: MusicRowProps) {
           onClick={handleVote}
           disabled={hasVoted || voteMutation.isPending}
           data-testid={`button-vote-${track.id}`}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-[10px] font-bold uppercase tracking-widest transition-all ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-all ${
             hasVoted
               ? "border-verdict/40 bg-verdict/10 text-verdict cursor-default"
               : "border-white/10 bg-white/5 text-zinc-400 hover:border-verdict/40 hover:bg-verdict/10 hover:text-verdict"

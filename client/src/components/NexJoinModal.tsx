@@ -37,7 +37,7 @@ export function NexJoinModal({ open, onClose }: Props) {
               <Disc3 className="w-5 h-5 text-primary animate-[spin_6s_linear_infinite]" />
               <span className="text-white font-display font-bold text-lg uppercase tracking-widest">JOIN NEX</span>
             </div>
-            <button onClick={onClose} className="text-zinc-600 hover:text-white transition-colors">
+            <button onClick={onClose} className="text-zinc-400 hover:text-white transition-colors">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -63,13 +63,13 @@ export function NexJoinModal({ open, onClose }: Props) {
               ].map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-3 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span className="text-zinc-300 uppercase tracking-widest text-[10px] font-bold">{label}</span>
+                  <span className="text-zinc-300 uppercase tracking-widest text-xs font-bold">{label}</span>
                 </div>
               ))}
             </div>
 
             <div className="space-y-3">
-              <p className="text-[10px] text-zinc-600 uppercase tracking-widest text-center">
+              <p className="text-xs text-zinc-400 uppercase tracking-widest text-center">
                 Connect your account to continue.
                 <br />Your artist profile will be set up after login.
               </p>

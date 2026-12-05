@@ -45,7 +45,7 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 function Router() {
   return (
     <Layout>
-      <Suspense fallback={<div className="min-h-[45vh] flex items-center justify-center text-xs uppercase tracking-[0.3em] text-zinc-500">Loading NEX</div>}>
+      <Suspense fallback={<div className="min-h-[45vh] flex items-center justify-center text-xs uppercase tracking-[0.14em] text-zinc-400">Loading NEX</div>}>
        <Switch>
         <Route path="/" component={Home} />
         <Route path="/join" component={Join} />

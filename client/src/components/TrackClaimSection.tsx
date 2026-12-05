@@ -90,16 +90,16 @@ export function TrackClaimSection({
   return (
     <div className={wrapClass}>
       {!compact ? (
-        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary">{t("trackClaim.heading")}</p>
+        <p className="text-xs font-black uppercase tracking-[0.25em] text-primary">{t("trackClaim.heading")}</p>
       ) : null}
       {!compact ? (
-        <p className="text-[11px] text-zinc-400 leading-relaxed">{t("trackClaim.body")}</p>
+        <p className="text-xs text-zinc-400 leading-relaxed">{t("trackClaim.body")}</p>
       ) : null}
       <button
         type="button"
         disabled={claimRequestMutation.isPending || claimInfo.trim().length < 10}
         onClick={() => claimRequestMutation.mutate()}
-        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-[10px] font-black uppercase tracking-widest bg-primary text-black hover:brightness-110 disabled:opacity-40 w-full sm:w-auto"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-xs font-black uppercase tracking-widest bg-primary text-black hover:brightness-110 disabled:opacity-40 w-full sm:w-auto"
       >
         <Send className="w-3.5 h-3.5" />
         {claimRequestMutation.isPending ? t("trackClaim.sending") : t("trackClaim.cta")}
@@ -108,11 +108,11 @@ export function TrackClaimSection({
         value={claimInfo}
         onChange={(e) => setClaimInfo(e.target.value)}
         placeholder={t("trackClaim.proofPlaceholder")}
-        className="w-full bg-black/40 border border-white/10 rounded-sm px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-primary/40 focus:outline-none resize-none min-h-[72px] sm:min-h-[88px]"
+        className="w-full bg-black/40 border border-white/10 rounded-sm px-3 py-2 text-sm text-white placeholder:text-zinc-400 focus:border-primary/40 focus:outline-none resize-none min-h-[72px] sm:min-h-[88px]"
       />
-      <p className="text-[9px] text-zinc-500">{t("trackClaim.adminHint")}</p>
+      <p className="text-[11px] text-zinc-400">{t("trackClaim.adminHint")}</p>
       <div className="pt-2 border-t border-white/10 space-y-2">
-        <p className="text-[9px] font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-1.5">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
           <KeyRound className="w-3 h-3" /> {t("trackClaim.instantLabel")}
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
@@ -122,13 +122,13 @@ export function TrackClaimSection({
             placeholder={t("trackClaim.instantPlaceholder")}
             value={claimSecret}
             onChange={(e) => setClaimSecret(e.target.value)}
-            className="flex-1 bg-black/50 border border-white/15 rounded-sm px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-primary/40 focus:outline-none"
+            className="flex-1 bg-black/50 border border-white/15 rounded-sm px-3 py-2 text-sm text-white placeholder:text-zinc-400 focus:border-primary/40 focus:outline-none"
           />
           <button
             type="button"
             disabled={claimInstantMutation.isPending || !claimSecret.trim()}
             onClick={() => claimInstantMutation.mutate(claimSecret)}
-            className="px-4 py-2 rounded-sm text-[10px] font-black uppercase tracking-widest border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-40"
+            className="px-4 py-2 rounded-sm text-xs font-black uppercase tracking-widest border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-40"
           >
             {claimInstantMutation.isPending ? "…" : t("trackClaim.instantCta")}
           </button>

@@ -167,11 +167,11 @@ function BattleBlindCard({
     >
       <div className="flex items-center gap-2">
         <div
-          className={`w-6 h-6 rounded-lg border flex items-center justify-center text-[9px] font-bold ${accentClass}`}
+          className={`w-6 h-6 rounded-lg border flex items-center justify-center text-[11px] font-bold ${accentClass}`}
         >
           {badge}
         </div>
-        <span className="text-[9px] uppercase tracking-widest text-zinc-500">
+        <span className="text-[11px] uppercase tracking-widest text-zinc-400">
           Track {badge}
         </span>
       </div>
@@ -188,13 +188,13 @@ function BattleBlindCard({
           />
         ) : (
           <div className="battle-cover-fallback">
-            <Music2 className="w-8 h-8 text-zinc-700" />
+            <Music2 className="w-8 h-8 text-zinc-500" />
           </div>
         )}
         {!isRevealed && (
           <div className="battle-cover-overlay" aria-hidden>
             <CircleHelp className="w-7 h-7 text-clash" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-clash/90">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-clash/90">
               {veilLabel}
             </span>
           </div>
@@ -209,13 +209,13 @@ function BattleBlindCard({
             >
               {track.title}
             </p>
-            <p className="text-[10px] text-zinc-600 uppercase tracking-widest mt-0.5 battle-reveal-text">
+            <p className="text-xs text-zinc-400 uppercase tracking-widest mt-0.5 battle-reveal-text">
               {track.creatorName}
             </p>
           </>
         ) : (
           <p
-            className="font-bold text-clash text-[11px] uppercase tracking-[0.12em] whitespace-normal break-words leading-relaxed"
+            className="font-bold text-clash text-xs uppercase tracking-[0.12em] whitespace-normal break-words leading-relaxed"
             data-testid={`text-${dataTestIdPrefix}-title`}
           >
             {veilLabel}
@@ -224,7 +224,7 @@ function BattleBlindCard({
       </div>
       <div
         data-testid={`button-vote-${dataTestIdPrefix.replace("vote-", "")}`}
-        className={`w-full py-2 text-center rounded-xl border uppercase tracking-[0.18em] text-[10px] font-bold transition-premium ${voteReady && !voteLocked ? "battle-vote-ready-glow border-primary/50 text-primary" : "border-white/15 text-zinc-500"}`}
+        className={`w-full py-2 text-center rounded-xl border uppercase tracking-[0.18em] text-xs font-bold transition-premium ${voteReady && !voteLocked ? "battle-vote-ready-glow border-primary/50 text-primary" : "border-white/15 text-zinc-400"}`}
       >
         {selectStateLabel}
       </div>
@@ -340,15 +340,15 @@ function BattleTrackPlayer({
   return (
     <div className="flex flex-col gap-2 battle-player-stage">
       <div className="flex items-center gap-2">
-        <span className="text-[9px] font-bold tracking-[0.3em] text-primary/60 uppercase">
+        <span className="text-[11px] font-bold tracking-[0.14em] text-primary/60 uppercase">
           {label}
         </span>
         <div className="h-px flex-1 bg-primary/10" />
-        <span className="hidden md:inline text-[9px] font-bold tracking-[0.3em] text-zinc-600 uppercase">
+        <span className="hidden md:inline text-[11px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
           20S PREVIEW
         </span>
       </div>
-      <span className="battle-preview-label md:hidden text-zinc-600 uppercase">
+      <span className="battle-preview-label md:hidden text-zinc-400 uppercase">
         (20S PREVIEW)
       </span>
       <div className={`relative border border-white/10 rounded-2xl overflow-hidden bg-black/40 transition-premium battle-player-container ${autoplay ? "animate-neon-pulse ring-1 ring-primary/30" : ""}`} style={{ maxHeight: "32vh" }}>
@@ -423,15 +423,15 @@ function BattleTrackPlayer({
                 />
               </div>
             ) : battleStreamError ? (
-              <p className="text-[10px] text-zinc-500 text-center px-4 leading-relaxed max-w-md">
+              <p className="text-xs text-zinc-400 text-center px-4 leading-relaxed max-w-md">
                 {battleStreamError}
               </p>
             ) : (
-              <Music2 className="w-8 h-8 text-zinc-600" />
+              <Music2 className="w-8 h-8 text-zinc-400" />
             )}
           </div>
         ) : (
-          <div className="w-full aspect-[21/9] flex items-center justify-center text-zinc-600" style={{ maxHeight: "32vh" }}>
+          <div className="w-full aspect-[21/9] flex items-center justify-center text-zinc-400" style={{ maxHeight: "32vh" }}>
             <Music2 className="w-8 h-8" />
           </div>
         )}
@@ -443,7 +443,7 @@ function BattleTrackPlayer({
         ) : null}
         {blindMode ? (
           <div className="pointer-events-none absolute top-2 left-2 z-20">
-            <span className="rounded-md border border-clash/50 bg-black/60 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-clash">
+            <span className="rounded-md border border-clash/50 bg-black/60 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-clash">
               {veilLabel}
             </span>
           </div>
@@ -908,7 +908,7 @@ export function Battle() {
           <div className="flex items-center gap-3 min-w-0">
             <Zap className={`w-5 h-5 shrink-0 ${clashNight ? "text-clash" : "text-zinc-400"}`} />
             <h1
-              className={`battle-arena-eyebrow text-[10px] md:text-[11px] ${clashNight ? "text-clash" : "text-zinc-400"}`}
+              className={`battle-arena-eyebrow text-xs md:text-xs ${clashNight ? "text-clash" : "text-zinc-400"}`}
               data-testid="text-battle-label"
             >
               {t("battle.label")}
@@ -921,7 +921,7 @@ export function Battle() {
             aria-pressed={blindMode}
             title={blindMode ? t("battle.blindTitleOn") : t("battle.blindTitleOff")}
             className={[
-              "inline-flex items-center gap-1.5 sm:gap-2 self-start sm:self-auto shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg border text-[9px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-premium",
+              "inline-flex items-center gap-1.5 sm:gap-2 self-start sm:self-auto shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg border text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-premium",
               blindMode
                 ? "border-clash/50 text-clash bg-clash/15"
                 : "border-white/20 text-zinc-400 bg-white/5 hover:border-white/30 hover:text-zinc-300",
@@ -946,19 +946,19 @@ export function Battle() {
           </h2>
           <Link
             href="/community"
-            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-primary transition hover:bg-primary/10 hover:text-white md:px-4 md:py-2 md:text-[10px] md:tracking-[0.25em]"
+            className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-primary transition hover:bg-primary/10 hover:text-white md:px-4 md:py-2 md:text-xs md:tracking-[0.25em]"
           >
             Discuss Battles in Community
           </Link>
         </div>
-        <p className="text-zinc-500 text-sm mt-2">
+        <p className="text-zinc-400 text-sm mt-2">
           {t("battle.subtitle")}
         </p>
       </div>
       <div className="battle-page-container min-w-0">
       <div className={`mb-2 text-center min-w-0 ${phase === "vote" ? "pt-0" : "pt-1"}`}>
         <p
-          className="text-[10px] font-black uppercase tracking-[0.18em] md:tracking-[0.35em] text-zinc-500 mt-[4px] md:mt-0 max-w-full break-words px-1"
+          className="text-xs font-black uppercase tracking-[0.18em] md:tracking-[0.35em] text-zinc-400 mt-[4px] md:mt-0 max-w-full break-words px-1"
           data-testid="battle-progress-indicator"
         >
           {t("battle.dailyProgress", { count: displayCount, max: dailyMax })}
@@ -969,30 +969,30 @@ export function Battle() {
       <div className="mb-2 premium-card p-2.5 battle-stats-panel" data-testid="panel-today-stats">
         <div className="flex items-center gap-2 mb-2">
           <span className="nex-arena-pulse-dot shrink-0" aria-hidden />
-          <span className="nex-arena-pulse-live text-[10px] font-bold uppercase tracking-[0.3em]">
+          <span className="nex-arena-pulse-live text-xs font-bold uppercase tracking-[0.14em]">
             {t("battle.statsTitle")}
           </span>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <div className="text-center" data-testid="stat-votes-today">
-            <Vote className="w-3 h-3 text-zinc-500 mx-auto mb-0.5" />
+            <Vote className="w-3 h-3 text-zinc-400 mx-auto mb-0.5" />
             <p className="text-sm font-display font-bold text-white">{todayStats?.totalVotesToday ?? 0}</p>
-            <p className="text-[7px] uppercase tracking-widest text-zinc-600">{t("battle.votesToday")}</p>
+            <p className="text-[7px] uppercase tracking-widest text-zinc-400">{t("battle.votesToday")}</p>
           </div>
           <div className="text-center" data-testid="stat-battles-today">
-            <BarChart3 className="w-3 h-3 text-zinc-500 mx-auto mb-0.5" />
+            <BarChart3 className="w-3 h-3 text-zinc-400 mx-auto mb-0.5" />
             <p className="text-sm font-display font-bold text-white">{todayStats?.battlesPlayedToday ?? 0}</p>
-            <p className="text-[7px] uppercase tracking-widest text-zinc-600">{t("battle.battlesPlayed")}</p>
+            <p className="text-[7px] uppercase tracking-widest text-zinc-400">{t("battle.battlesPlayed")}</p>
           </div>
           <div className="text-center" data-testid="stat-tracks-pool">
-            <ListMusic className="w-3 h-3 text-zinc-500 mx-auto mb-0.5" />
+            <ListMusic className="w-3 h-3 text-zinc-400 mx-auto mb-0.5" />
             <p className="text-sm font-display font-bold text-white">{todayStats?.tracksInPool ?? 0}</p>
-            <p className="text-[7px] uppercase tracking-widest text-zinc-600">{t("battle.poolTracks")}</p>
+            <p className="text-[7px] uppercase tracking-widest text-zinc-400">{t("battle.poolTracks")}</p>
           </div>
           <div className="text-center" data-testid="stat-new-tracks">
-            <Plus className="w-3 h-3 text-zinc-500 mx-auto mb-0.5" />
+            <Plus className="w-3 h-3 text-zinc-400 mx-auto mb-0.5" />
             <p className="text-sm font-display font-bold text-white">{todayStats?.newTracksToday ?? 0}</p>
-            <p className="text-[7px] uppercase tracking-widest text-zinc-600">{t("battle.newToday")}</p>
+            <p className="text-[7px] uppercase tracking-widest text-zinc-400">{t("battle.newToday")}</p>
           </div>
         </div>
       </div>
@@ -1025,8 +1025,8 @@ export function Battle() {
                   data-testid="button-battle-login"
                   className={
                     clashNight
-                      ? "px-10 py-5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-sm uppercase tracking-[0.3em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.45)] hover:scale-105 inline-block"
-                      : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.3em] rounded-xl transition-premium hover:scale-105 inline-block"
+                      ? "px-10 py-5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-sm uppercase tracking-[0.14em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.45)] hover:scale-105 inline-block"
+                      : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.14em] rounded-xl transition-premium hover:scale-105 inline-block"
                   }
                 >
                   {t("battle.guestCta")}
@@ -1038,8 +1038,8 @@ export function Battle() {
                 data-testid="button-start-battle"
                 className={
                   clashNight
-                    ? "px-10 py-5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-sm uppercase tracking-[0.3em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.45)] hover:scale-105"
-                    : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.3em] rounded-xl transition-premium hover:scale-105"
+                    ? "px-10 py-5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-sm uppercase tracking-[0.14em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.45)] hover:scale-105"
+                    : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.14em] rounded-xl transition-premium hover:scale-105"
                 }
               >
                 {clashNight ? t("battle.clashNightEnter") : t("battle.startNow")}
@@ -1057,7 +1057,7 @@ export function Battle() {
             className="flex flex-col items-center justify-center py-12 gap-3"
           >
             <Zap className="w-8 h-8 text-primary animate-pulse" />
-            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">
+            <p className="text-xs font-bold tracking-[0.14em] uppercase text-zinc-400">
               {t("battle.loading")}
             </p>
           </motion.div>
@@ -1151,10 +1151,10 @@ export function Battle() {
           >
             <div className="flex items-center gap-3 mb-3">
               <div
-                className={`flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest ${listenedA ? "text-primary" : "text-zinc-600"}`}
+                className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${listenedA ? "text-primary" : "text-zinc-400"}`}
               >
                 <span
-                  className={`w-5 h-5 rounded-lg flex items-center justify-center text-[8px] border ${listenedA ? "bg-primary/10 border-primary/40 text-primary" : "bg-white/3 border-white/10 text-zinc-600"}`}
+                  className={`w-5 h-5 rounded-lg flex items-center justify-center text-[11px] border ${listenedA ? "bg-primary/10 border-primary/40 text-primary" : "bg-white/3 border-white/10 text-zinc-400"}`}
                 >
                   A
                 </span>
@@ -1162,10 +1162,10 @@ export function Battle() {
               </div>
               <div className="h-px flex-1 bg-white/5" />
               <div
-                className={`flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest ${listenedB ? "text-blue-400" : "text-zinc-600"}`}
+                className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${listenedB ? "text-blue-400" : "text-zinc-400"}`}
               >
                 <span
-                  className={`w-5 h-5 rounded-lg flex items-center justify-center text-[8px] border ${listenedB ? "bg-blue-500/10 border-blue-500/40 text-blue-400" : "bg-white/3 border-white/10 text-zinc-600"}`}
+                  className={`w-5 h-5 rounded-lg flex items-center justify-center text-[11px] border ${listenedB ? "bg-blue-500/10 border-blue-500/40 text-blue-400" : "bg-white/3 border-white/10 text-zinc-400"}`}
                 >
                   B
                 </span>
@@ -1174,12 +1174,12 @@ export function Battle() {
             </div>
 
             {(!listenedA || !listenedB) && (
-              <p className="text-[10px] text-zinc-600 uppercase tracking-widest text-center mb-2">
+              <p className="text-xs text-zinc-400 uppercase tracking-widest text-center mb-2">
                 Listen to both tracks before voting
               </p>
             )}
             {voteReady && votedId == null && (
-              <p className="text-[10px] text-primary uppercase tracking-widest text-center mb-2 animate-pulse">
+              <p className="text-xs text-primary uppercase tracking-widest text-center mb-2 animate-pulse">
                 {t("battle.votingUnlocked")}
               </p>
             )}
@@ -1193,7 +1193,7 @@ export function Battle() {
               />
             )}
 
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-400 mb-1 md:mb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 mb-1 md:mb-3">
               Which track wins the {selectedGenre} battle?
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 battle-vote-grid">
@@ -1247,7 +1247,7 @@ export function Battle() {
           >
             <div className="flex items-center justify-center gap-2">
               <Trophy className="w-5 h-5 text-primary shrink-0" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
                 Battle Result
               </p>
             </div>
@@ -1257,13 +1257,13 @@ export function Battle() {
                 <p className="text-2xl font-display font-black text-white uppercase tracking-tight">
                   {winnerTrack.title}
                 </p>
-                <p className="text-zinc-500 text-[10px] uppercase tracking-widest">
+                <p className="text-zinc-400 text-xs uppercase tracking-widest">
                   by {winnerTrack.creatorName}
                 </p>
-                <p className="text-[8px] text-zinc-700 uppercase tracking-[0.2em]">AI Music Creator</p>
+                <p className="text-[11px] text-zinc-500 uppercase tracking-[0.2em]">AI Music Creator</p>
                 {voteResult.clashNightWinBonus != null && voteResult.clashNightWinBonus > 0 && (
                   <p
-                    className="text-[10px] font-bold uppercase tracking-[0.14em] text-[hsl(var(--nex-wow-ember))] pt-1"
+                    className="text-xs font-bold uppercase tracking-[0.14em] text-[hsl(var(--nex-wow-ember))] pt-1"
                     data-testid="text-clash-night-win-bonus"
                   >
                     {t("battle.clashNightWinBonus", { bonus: voteResult.clashNightWinBonus })}
@@ -1273,7 +1273,7 @@ export function Battle() {
                   <Link
                     href={`/track/${winnerTrack.id}`}
                     data-testid="button-view-winner-track-detail"
-                    className="inline-block text-[8px] font-bold uppercase tracking-[0.2em] text-primary/90 border border-primary/35 px-3 py-1.5 rounded-sm bg-primary/5 hover:bg-primary/15 transition-premium"
+                    className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-primary/90 border border-primary/35 px-3 py-1.5 rounded-sm bg-primary/5 hover:bg-primary/15 transition-premium"
                   >
                     View Track Detail
                   </Link>
@@ -1285,11 +1285,11 @@ export function Battle() {
               <div className="space-y-2 w-full">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{battle.trackA.title}</span>
-                    <p className="text-[8px] text-zinc-600 uppercase tracking-widest">{battle.trackA.creatorName}</p>
-                    <p className="text-[7px] text-zinc-700 uppercase tracking-[0.2em]">AI Music Creator</p>
+                    <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">{battle.trackA.title}</span>
+                    <p className="text-[11px] text-zinc-400 uppercase tracking-widest">{battle.trackA.creatorName}</p>
+                    <p className="text-[7px] text-zinc-500 uppercase tracking-[0.2em]">AI Music Creator</p>
                     {voteResult.trackAWinStreak > 0 && (
-                      <span className="inline-block mt-1 px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded-lg text-[8px] font-bold border border-orange-500/20" data-testid="text-result-streak-a">
+                      <span className="inline-block mt-1 px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded-lg text-[11px] font-bold border border-orange-500/20" data-testid="text-result-streak-a">
                         🔥 WIN STREAK: {voteResult.trackAWinStreak}
                       </span>
                     )}
@@ -1310,11 +1310,11 @@ export function Battle() {
               <div className="space-y-2 w-full">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{battle.trackB.title}</span>
-                    <p className="text-[8px] text-zinc-600 uppercase tracking-widest">{battle.trackB.creatorName}</p>
-                    <p className="text-[7px] text-zinc-700 uppercase tracking-[0.2em]">AI Music Creator</p>
+                    <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">{battle.trackB.title}</span>
+                    <p className="text-[11px] text-zinc-400 uppercase tracking-widest">{battle.trackB.creatorName}</p>
+                    <p className="text-[7px] text-zinc-500 uppercase tracking-[0.2em]">AI Music Creator</p>
                     {voteResult.trackBWinStreak > 0 && (
-                      <span className="inline-block mt-1 px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded-lg text-[8px] font-bold border border-orange-500/20" data-testid="text-result-streak-b">
+                      <span className="inline-block mt-1 px-2 py-0.5 bg-orange-500/10 text-orange-400 rounded-lg text-[11px] font-bold border border-orange-500/20" data-testid="text-result-streak-b">
                         🔥 WIN STREAK: {voteResult.trackBWinStreak}
                       </span>
                     )}
@@ -1334,7 +1334,7 @@ export function Battle() {
               </div>
             </div>
 
-            <p className="text-[10px] uppercase tracking-widest text-zinc-500" data-testid="text-total-votes">
+            <p className="text-xs uppercase tracking-widest text-zinc-400" data-testid="text-total-votes">
               Total Votes: {totalVotes}
             </p>
 
@@ -1360,7 +1360,7 @@ export function Battle() {
               <button
                 onClick={nextBattle}
                 data-testid="button-next-battle"
-                className="px-8 py-3 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-[11px] uppercase tracking-[0.25em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.4)]"
+                className="px-8 py-3 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-xs uppercase tracking-[0.25em] rounded-full transition-premium border border-[hsl(var(--nex-wow-ember)/0.4)]"
               >
                 Next Battle <ChevronRight className="w-4 h-4 inline ml-1" />
               </button>

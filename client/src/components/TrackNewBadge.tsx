@@ -22,8 +22,8 @@ export function TrackNewBadge({
         "inline-flex shrink-0 items-center rounded-sm border font-bold uppercase leading-none text-primary shadow-[0_0_10px_rgba(0,209,255,0.25)]",
         "border-primary/70 bg-primary/20",
         compact
-          ? "px-1.5 py-0.5 text-[9px] tracking-[0.14em]"
-          : "px-2 py-0.5 text-[10px] tracking-[0.16em]",
+          ? "px-1.5 py-0.5 text-[11px] tracking-[0.14em]"
+          : "px-2 py-0.5 text-xs tracking-[0.16em]",
         className,
       )}
       data-testid={testId}

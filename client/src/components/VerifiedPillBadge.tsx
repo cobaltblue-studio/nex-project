@@ -18,7 +18,7 @@ export function VerifiedPillBadge({ className = "" }: Props) {
         strokeWidth={1.75}
         aria-hidden
       />
-      <span className="text-[8px] font-semibold text-primary leading-none normal-case tracking-normal">
+      <span className="text-[11px] font-semibold text-primary leading-none normal-case tracking-normal">
         {t("creators.verifiedLabel")}
       </span>
     </span>

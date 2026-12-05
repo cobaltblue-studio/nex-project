@@ -46,6 +46,27 @@ const CATEGORY_ICONS: Record<CommunityCategorySlug, typeof Home> = {
   "help-ideas": Lightbulb,
 };
 
+const RULES = [
+  { ko: "내 곡 홍보는 ‘창작 노트’에서, 24시간에 1번", en: "Promote your own track in Creative Notes, once every 24 hours" },
+  { ko: "같은 곡 재홍보는 7일 뒤에", en: "Wait 7 days before promoting the same track again" },
+  { ko: "투표 품앗이·맞투표 모집 금지. 적발된 표는 집계에서 빠집니다", en: "No vote swaps or vote-for-vote. Detected votes are removed from the count" },
+  { ko: "피드백은 구체적으로: 좋았던 점 하나, 바꿀 점 하나", en: "Make feedback specific: one thing that works, one thing to change" },
+  { ko: "욕설·비하·도배·외부 광고 링크 금지", en: "No abuse, spam or outside ad links" },
+];
+
+function CommunityRules({ isKorean, compact = false }: { isKorean: boolean; compact?: boolean }) {
+  return (
+    <div className="rounded-xl border border-[hsl(var(--nex-wow-ember)/0.45)] bg-[hsl(var(--nex-wow-ember)/0.08)] p-4" data-testid="community-rules">
+      <p className="text-base font-bold text-white">{isKorean ? "커뮤니티 규칙" : "Community rules"}</p>
+      <ol className={`mt-2 list-decimal space-y-1.5 pl-5 ${compact ? "text-sm" : "text-[15px]"} leading-snug text-zinc-200`}>
+        {RULES.map((r) => (
+          <li key={r.en}>{isKorean ? r.ko : r.en}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function Community() {
   const { i18n } = useTranslation();
   const isKorean = Boolean(i18n.language?.startsWith("ko"));
@@ -166,6 +187,14 @@ export default function Community() {
   }, [posts, newOnly]);
 
   const recentVisiblePosts = useMemo(() => visiblePosts.slice(0, 20), [visiblePosts]);
+  const hotPosts = useMemo(
+    () =>
+      (posts ?? [])
+        .slice()
+        .sort((x, y) => y.likeCount + y.commentCount * 2 - (x.likeCount + x.commentCount * 2))
+        .slice(0, 5),
+    [posts],
+  );
 
   const shell = {
     bg: COMMUNITY_REDDIT_BG,
@@ -213,7 +242,7 @@ export default function Community() {
               <button
                 type="button"
                 onClick={() => setComposeOpen(true)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-neutral-800"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-arena px-4 py-2.5 text-sm font-bold text-[hsl(var(--nex-on-wow))] transition hover:brightness-110"
               >
                 <PenLine className="h-4 w-4" />
                 {isKorean ? "만들기" : "Create"}
@@ -270,6 +299,15 @@ export default function Community() {
             })}
           </div>
 
+          <details className="lg:hidden rounded-xl border border-[hsl(var(--nex-wow-ember)/0.45)] bg-[hsl(var(--nex-wow-ember)/0.08)] px-4 py-3">
+            <summary className="cursor-pointer text-sm font-bold text-white">{isKorean ? "커뮤니티 규칙 5가지" : "5 community rules"}</summary>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-200">
+              {RULES.map((r) => (
+                <li key={r.en}>{isKorean ? r.ko : r.en}</li>
+              ))}
+            </ol>
+          </details>
+
           <div
             className="flex flex-wrap items-center gap-2 rounded-xl border px-3 py-2"
             style={{ backgroundColor: shell.card, borderColor: shell.border }}
@@ -280,7 +318,7 @@ export default function Community() {
             <button
               type="button"
               onClick={() => setSort(sort === "latest" ? "popular" : "latest")}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold transition hover:bg-black/[0.04]"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold transition hover:bg-white/5"
               style={{ color: shell.ink }}
             >
               {sort === "latest"
@@ -335,7 +373,7 @@ export default function Community() {
               <button
                 type="button"
                 onClick={() => setComposeOpen(true)}
-                className="mt-4 rounded-full bg-neutral-900 px-4 py-2 text-xs font-bold text-white"
+                className="mt-4 rounded-full bg-arena px-4 py-2 text-xs font-bold text-[hsl(var(--nex-on-wow))]"
               >
                 {isKorean ? "만들기" : "Create"}
               </button>
@@ -379,40 +417,31 @@ export default function Community() {
         {/* Right sidebar — fixed; Recent posts scrolls inside its own panel */}
         <aside className="hidden min-h-0 lg:block">
           <div className="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
-            <div
-              className="shrink-0 overflow-hidden rounded-xl border"
-              style={{ backgroundColor: shell.card, borderColor: shell.border }}
+            <button
+              type="button"
+              onClick={() => setComposeOpen(true)}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-arena py-3 text-sm font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110"
             >
-              <div className="bg-neutral-800 px-4 py-3 text-sm font-bold text-white">
-                {isKorean ? "커뮤니티 정보" : "About community"}
-              </div>
-              <div className="space-y-3 px-4 py-4 text-sm">
-                <p className="font-bold">{aboutTitle}</p>
-                <p style={{ color: shell.muted }}>{aboutBody}</p>
-                <div className="grid grid-cols-2 gap-3 border-t pt-3" style={{ borderColor: shell.border }}>
-                  <div>
-                    <p className="text-lg font-bold tabular-nums">{posts?.length ?? "—"}</p>
-                    <p className="text-xs" style={{ color: shell.muted }}>
-                      {isKorean ? "피드 글" : "In feed"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-lg font-bold">{COMMUNITY_CATEGORIES.length}</p>
-                    <p className="text-xs" style={{ color: shell.muted }}>
-                      {isKorean ? "주제" : "Topics"}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setComposeOpen(true)}
-                  className="w-full rounded-full bg-neutral-900 py-2 text-sm font-bold text-white hover:bg-neutral-800"
-                >
-                  {isKorean ? "가입하고 글쓰기" : "Write a post"}
-                </button>
-              </div>
+              <PenLine className="h-4 w-4" />
+              {isAuthenticated ? (isKorean ? "글쓰기" : "Write a post") : isKorean ? "로그인하고 글쓰기" : "Sign in to post"}
+            </button>
+            <div className="shrink-0">
+              <CommunityRules isKorean={isKorean} compact />
             </div>
-
+            <div className="shrink-0 rounded-xl border p-4" style={{ backgroundColor: shell.card, borderColor: shell.border }}>
+              <p className="text-sm font-bold">{isKorean ? "지금 인기" : "Hot right now"}</p>
+              <ol className="mt-2 space-y-2">
+                {hotPosts.map((post, i) => (
+                  <li key={post.id}>
+                    <button type="button" onClick={() => setLocation(`/community/${post.id}`)} className="flex w-full gap-2 text-left hover:text-arena">
+                      <span className="w-4 shrink-0 font-bold text-arena">{i + 1}</span>
+                      <span className="line-clamp-1 text-sm">{resolveCommunityPostDisplay(post, isKorean).title}</span>
+                      <span className="ml-auto shrink-0 text-xs" style={{ color: shell.muted }}>{post.commentCount}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
             <div
               className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border"
               style={{ backgroundColor: shell.card, borderColor: shell.border }}
@@ -442,7 +471,7 @@ export default function Community() {
                         <button
                           type="button"
                           onClick={() => setLocation(`/community/${post.id}`)}
-                          className="w-full px-4 py-3 text-left transition hover:bg-black/[0.02]"
+                          className="w-full px-4 py-3 text-left transition hover:bg-white/5"
                           style={{
                             borderTop: idx === 0 ? undefined : `1px solid ${shell.border}`,
                           }}
@@ -450,7 +479,7 @@ export default function Community() {
                           <p className="line-clamp-2 text-sm font-semibold leading-snug">
                             {isCommunityPostNew(post.createdAt) ? (
                               <span
-                                className="mr-1.5 inline-block rounded px-1 py-0.5 align-middle text-[9px] font-black uppercase tracking-wide text-white"
+                                className="mr-1.5 inline-block rounded px-1 py-0.5 align-middle text-[11px] font-black uppercase tracking-wide text-white"
                                 style={{ backgroundColor: COMMUNITY_NEW_BADGE }}
                               >
                                 NEW

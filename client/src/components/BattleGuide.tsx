@@ -92,7 +92,7 @@ export function BattleGuide() {
     >
       <div className="mb-6 md:mb-8 text-center space-y-2">
         <p
-          className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.35em]"
+          className="text-[11px] sm:text-xs font-black uppercase tracking-[0.35em]"
           style={{ color: cobalt.textMuted }}
         >
           {t("battleGuide.eyebrow")}
@@ -104,7 +104,7 @@ export function BattleGuide() {
           </span>{" "}
           <span className="text-white">{t("battleGuide.titleAfter")}</span>
         </h2>
-        <p className="text-[11px] sm:text-xs text-zinc-500 max-w-lg mx-auto leading-relaxed normal-case font-light">
+        <p className="text-xs sm:text-xs text-zinc-400 max-w-lg mx-auto leading-relaxed normal-case font-light">
           {t("battleGuide.subtitle")}
         </p>
       </div>
@@ -132,7 +132,7 @@ export function BattleGuide() {
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
                 <div className="min-w-0 text-left pt-0.5">
-                  <p className="text-[8px] font-black uppercase tracking-[0.28em] text-zinc-500 mb-1">
+                  <p className="text-[11px] font-black uppercase tracking-[0.28em] text-zinc-400 mb-1">
                     {card.badge}
                   </p>
                   <h3 className="text-sm font-display font-bold text-white leading-snug tracking-wide uppercase">
@@ -151,7 +151,7 @@ export function BattleGuide() {
               {"weights" in card && card.weights ? (
                 <div className="mb-4 space-y-2">
                   <WeightBar segments={card.weights} />
-                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-zinc-500">
+                  <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                     {card.weights.map((w) => (
                       <span key={`${w.label}-${w.pct}`} className="tabular-nums">
                         {w.label}{" "}
@@ -166,7 +166,7 @@ export function BattleGuide() {
                 {card.points.map((line, pi) => (
                   <li
                     key={pi}
-                    className="flex gap-2 text-[11px] sm:text-[12px] text-zinc-400 leading-relaxed normal-case"
+                    className="flex gap-2 text-xs sm:text-[12px] text-zinc-400 leading-relaxed normal-case"
                   >
                     <Sparkles
                       className="h-3.5 w-3.5 shrink-0 mt-0.5 opacity-60"

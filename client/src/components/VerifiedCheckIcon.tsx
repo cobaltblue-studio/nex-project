@@ -53,7 +53,7 @@ export function VerifiedCheckIcon({
       </TooltipTrigger>
       <TooltipContent
         side="top"
-        className="text-[10px] font-medium normal-case tracking-normal border-primary/20 bg-zinc-950 text-primary"
+        className="text-xs font-medium normal-case tracking-normal border-primary/20 bg-zinc-950 text-primary"
       >
         {t("provenance.verifiedCreatorTooltip")}
       </TooltipContent>

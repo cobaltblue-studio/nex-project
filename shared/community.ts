@@ -87,13 +87,13 @@ export const COMMUNITY_IVORY = "#F7F1E3";
 export const COMMUNITY_IVORY_INK = "#1C1917";
 
 /** Reddit-style community shell (Founder: option A). */
-export const COMMUNITY_REDDIT_BG = "#DAE0E6";
-export const COMMUNITY_REDDIT_CARD = "#FFFFFF";
-export const COMMUNITY_REDDIT_INK = "#1A1A1B";
-export const COMMUNITY_REDDIT_MUTED = "#787C7E";
-export const COMMUNITY_REDDIT_BORDER = "#EDEFF1";
-export const COMMUNITY_REDDIT_HOVER = "#F6F7F8";
-export const COMMUNITY_REDDIT_UPVOTE = "#D93A00";
+export const COMMUNITY_REDDIT_BG = "#0A0B10";
+export const COMMUNITY_REDDIT_CARD = "#13151C";
+export const COMMUNITY_REDDIT_INK = "#F1F3F7";
+export const COMMUNITY_REDDIT_MUTED = "#A3ABB8";
+export const COMMUNITY_REDDIT_BORDER = "#262A35";
+export const COMMUNITY_REDDIT_HOVER = "#1C1F29";
+export const COMMUNITY_REDDIT_UPVOTE = "#FE9135";
 /** Ember — NEW badge on Reddit-light community cards. */
 export const COMMUNITY_NEW_BADGE = "#FE9135";
 /** Posts newer than this window show a NEW badge. */

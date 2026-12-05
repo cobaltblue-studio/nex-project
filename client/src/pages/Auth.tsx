@@ -37,11 +37,11 @@ export default function Auth() {
       className="max-w-md mx-auto py-20 px-4 text-center space-y-8"
     >
       <div className="space-y-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-primary">NEX</p>
+        <p className="text-xs font-bold uppercase tracking-[0.35em] text-primary">NEX</p>
         <h1 className="text-2xl md:text-3xl font-display font-bold text-white uppercase tracking-tight">
           Start with Google
         </h1>
-        <p className="text-sm text-zinc-500 leading-relaxed">
+        <p className="text-sm text-zinc-400 leading-relaxed">
           One tap to create or sign in to your NEX account. You&apos;ll return to the page you were viewing.
         </p>
       </div>
@@ -52,7 +52,7 @@ export default function Auth() {
         >
           <div className="flex items-center gap-2 text-amber-300">
             <AlertTriangle className="w-4 h-4" />
-            <p className="text-[11px] font-bold uppercase tracking-widest">
+            <p className="text-xs font-bold uppercase tracking-widest">
               In-app browser detected{appLabel ? ` · ${appLabel}` : ""}
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function Auth() {
           <button
             type="button"
             onClick={() => void copyCurrentUrl()}
-            className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest border border-amber-300/40 text-amber-200 px-3 py-2 rounded-sm hover:bg-amber-500/10 transition-all"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest border border-amber-300/40 text-amber-200 px-3 py-2 rounded-sm hover:bg-amber-500/10 transition-all"
             data-testid="button-copy-auth-url"
           >
             <Copy className="w-3.5 h-3.5" />
@@ -74,12 +74,12 @@ export default function Auth() {
       <a
         href={oauthHref}
         data-testid="button-auth-continue"
-        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-w-[200px] bg-primary text-black font-bold uppercase tracking-widest text-[11px] px-8 py-4 rounded-sm hover:brightness-110 transition-all"
+        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-w-[200px] bg-primary text-black font-bold uppercase tracking-widest text-xs px-8 py-4 rounded-sm hover:brightness-110 transition-all"
       >
         <UserPlus className="w-4 h-4" />
         Continue with Google
       </a>
-      <p className="text-[11px] text-zinc-500 leading-relaxed px-2">
+      <p className="text-xs text-zinc-400 leading-relaxed px-2">
         {ko ? (
           <>
             로그인 시{" "}
@@ -98,8 +98,8 @@ export default function Auth() {
           </>
         )}
       </p>
-      <p className="text-[10px] text-zinc-600 uppercase tracking-widest">
-        <Link href="/" className="text-zinc-500 hover:text-primary transition-colors">
+      <p className="text-xs text-zinc-400 uppercase tracking-widest">
+        <Link href="/" className="text-zinc-400 hover:text-primary transition-colors">
           Back to home
         </Link>
       </p>

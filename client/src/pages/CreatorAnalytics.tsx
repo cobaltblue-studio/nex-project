@@ -63,12 +63,12 @@ function StatCard({
 }) {
   return (
     <div className="bg-[#080808] border border-white/5 rounded-sm p-4 space-y-2">
-      <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+      <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
         <Icon className="w-3.5 h-3.5 text-primary/70" />
         {label}
       </div>
       <p className="font-display text-2xl text-white tabular-nums">{value}</p>
-      {sub ? <p className="text-[10px] text-zinc-600 leading-snug">{sub}</p> : null}
+      {sub ? <p className="text-xs text-zinc-400 leading-snug">{sub}</p> : null}
     </div>
   );
 }
@@ -107,7 +107,7 @@ export function CreatorAnalytics() {
     return (
       <div className="flex flex-col items-center justify-center py-40 space-y-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">{t("creatorAnalytics.loading")}</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">{t("creatorAnalytics.loading")}</p>
       </div>
     );
   }
@@ -115,10 +115,10 @@ export function CreatorAnalytics() {
   if (!isAuthenticated) {
     return (
       <div className="py-40 text-center space-y-6">
-        <p className="font-display text-2xl uppercase tracking-widest text-zinc-500">{t("creatorAnalytics.loginRequired")}</p>
+        <p className="font-display text-2xl uppercase tracking-widest text-zinc-400">{t("creatorAnalytics.loginRequired")}</p>
         <a
           href={`/auth?returnTo=${encodeURIComponent("/profile/me/analytics")}`}
-          className="inline-block border border-primary/30 text-primary px-6 py-3 text-[10px] font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all"
+          className="inline-block border border-primary/30 text-primary px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all"
         >
           {t("layout.login")}
         </a>
@@ -130,8 +130,8 @@ export function CreatorAnalytics() {
     return (
       <div className="py-40 text-center space-y-6">
         <div className="border border-white/5 border-dashed p-16 rounded-sm max-w-md mx-auto space-y-4">
-          <BarChart3 className="w-12 h-12 text-zinc-700 mx-auto" />
-          <p className="font-display text-xl uppercase tracking-widest text-zinc-500">{t("creatorAnalytics.creatorOnly")}</p>
+          <BarChart3 className="w-12 h-12 text-zinc-500 mx-auto" />
+          <p className="font-display text-xl uppercase tracking-widest text-zinc-400">{t("creatorAnalytics.creatorOnly")}</p>
         </div>
       </div>
     );
@@ -141,7 +141,7 @@ export function CreatorAnalytics() {
     return (
       <div className="flex flex-col items-center justify-center py-40 space-y-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">{t("creatorAnalytics.loading")}</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">{t("creatorAnalytics.loading")}</p>
       </div>
     );
   }
@@ -149,11 +149,11 @@ export function CreatorAnalytics() {
   if (error || !analytics) {
     return (
       <div className="py-40 text-center space-y-4 max-w-md mx-auto">
-        <p className="text-zinc-500 text-sm">{error instanceof Error ? error.message : t("creatorAnalytics.loadFailed")}</p>
+        <p className="text-zinc-400 text-sm">{error instanceof Error ? error.message : t("creatorAnalytics.loadFailed")}</p>
         <button
           type="button"
           onClick={() => navigate("/profile/me")}
-          className="text-primary text-[10px] font-bold uppercase tracking-widest hover:underline"
+          className="text-primary text-xs font-bold uppercase tracking-widest hover:underline"
         >
           {t("creatorAnalytics.backProfile")}
         </button>
@@ -170,7 +170,7 @@ export function CreatorAnalytics() {
         <div className="space-y-2">
           <Link
             href="/profile/me"
-            className="inline-flex items-center gap-2 text-zinc-500 hover:text-primary transition-colors text-[10px] font-bold uppercase tracking-[0.2em]"
+            className="inline-flex items-center gap-2 text-zinc-400 hover:text-primary transition-colors text-xs font-bold uppercase tracking-[0.2em]"
           >
             <ArrowLeft className="w-4 h-4" /> {t("creatorAnalytics.backProfile")}
           </Link>
@@ -178,7 +178,7 @@ export function CreatorAnalytics() {
             <BarChart3 className="w-8 h-8 text-primary/80" />
             {t("creatorAnalytics.title")}
           </h1>
-          <p className="text-zinc-600 text-[10px] font-mono uppercase tracking-widest">
+          <p className="text-zinc-400 text-xs font-mono uppercase tracking-widest">
             @{analytics.username} · {t("creatorAnalytics.snapshotNote", { time: gen })}
           </p>
         </div>
@@ -216,13 +216,13 @@ export function CreatorAnalytics() {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-[10px] font-black uppercase tracking-[0.25em] text-zinc-500">{t("creatorAnalytics.perTrack")}</h2>
+        <h2 className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">{t("creatorAnalytics.perTrack")}</h2>
         {analytics.tracks.length === 0 ? (
-          <div className="border border-white/5 border-dashed rounded-sm p-12 text-center text-zinc-600 text-sm">{t("creatorAnalytics.noTracks")}</div>
+          <div className="border border-white/5 border-dashed rounded-sm p-12 text-center text-zinc-400 text-sm">{t("creatorAnalytics.noTracks")}</div>
         ) : (
           <div className="overflow-x-auto rounded-sm border border-white/5">
-            <table className="w-full text-left text-[11px]">
-              <thead className="bg-black/50 text-[9px] font-bold uppercase tracking-widest text-zinc-500">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-black/50 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
                 <tr>
                   <th className="px-3 py-2">{t("creatorAnalytics.colTitle")}</th>
                   <th className="px-3 py-2 hidden md:table-cell">{t("creatorAnalytics.colStatus")}</th>
@@ -240,18 +240,18 @@ export function CreatorAnalytics() {
                       <Link href={`/track/${tr.id}`} className="text-white font-semibold hover:text-primary transition-colors line-clamp-2">
                         {tr.title}
                       </Link>
-                      <p className="text-[9px] text-zinc-600 mt-0.5">
+                      <p className="text-[11px] text-zinc-400 mt-0.5">
                         {tr.genre} · {tr.trackType}
                       </p>
                     </td>
-                    <td className="px-3 py-2 hidden md:table-cell text-zinc-500">{tr.status}</td>
+                    <td className="px-3 py-2 hidden md:table-cell text-zinc-400">{tr.status}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-zinc-300">{tr.chartPlayCount}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-zinc-300 hidden sm:table-cell">{tr.metrics?.likesCount ?? "—"}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-zinc-300">{tr.listenerVotes}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-zinc-400 hidden lg:table-cell">
                       {tr.battleStats.wins}/{tr.battleStats.totalBattles} ({tr.battleStats.winRate}%)
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-zinc-500 hidden xl:table-cell">{Number(tr.rankingScore).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-zinc-400 hidden xl:table-cell">{Number(tr.rankingScore).toFixed(1)}</td>
                   </tr>
                 ))}
               </tbody>

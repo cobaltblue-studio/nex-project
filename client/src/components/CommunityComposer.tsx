@@ -144,11 +144,11 @@ export function CommunityComposer({
         </DialogHeader>
 
         {needLogin ? (
-          <p className="text-sm text-stone-700">
+          <p className="text-sm text-zinc-300">
             {isKorean ? "글을 쓰려면 로그인해 주세요." : "Log in to post."}
           </p>
         ) : needProfile ? (
-          <p className="text-sm text-stone-700">
+          <p className="text-sm text-zinc-300">
             {isKorean ? "프로필을 만든 뒤 글을 쓸 수 있습니다." : "Create a profile before posting."}
           </p>
         ) : (
@@ -161,8 +161,8 @@ export function CommunityComposer({
                   onClick={() => setKind(chip.id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
                     kind === chip.id
-                      ? "bg-stone-900 text-[#F7F1E3]"
-                      : "bg-stone-200/80 text-stone-700 hover:bg-stone-300/80"
+                      ? "bg-arena text-[hsl(var(--nex-on-wow))]"
+                      : "bg-white/10 text-zinc-200 hover:bg-white/15"
                   }`}
                 >
                   {isKorean ? chip.ko : chip.en}
@@ -175,7 +175,7 @@ export function CommunityComposer({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={isKorean ? "제목" : "Title"}
-                className="w-full rounded-xl border border-stone-300 bg-white/70 px-3 py-2 text-sm text-stone-900 outline-none focus:border-stone-500"
+                className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-[hsl(var(--nex-wow-ember))]"
               />
             ) : null}
 
@@ -192,15 +192,15 @@ export function CommunityComposer({
                     ? "Talk about your track (attachment optional)"
                     : "What's on your mind?"
               }
-              className="w-full rounded-xl border border-stone-300 bg-white/70 px-3 py-2 text-sm leading-6 text-stone-900 outline-none focus:border-stone-500"
+              className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm leading-6 text-white outline-none focus:border-[hsl(var(--nex-wow-ember))]"
             />
 
-            <label className="block text-xs font-semibold text-stone-600">
+            <label className="block text-xs font-semibold text-zinc-400">
               {isKorean ? "태그" : "Tag"}
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as CommunityCategorySlug)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white/70 px-3 py-2 text-sm text-stone-900"
+                className="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
               >
                 {COMMUNITY_CATEGORIES.map((c) => (
                   <option key={c.slug} value={c.slug}>
@@ -211,8 +211,8 @@ export function CommunityComposer({
             </label>
 
             {kind === "track" ? (
-              <div className="space-y-2 rounded-xl border border-dashed border-stone-400/70 bg-white/40 p-3">
-                <p className="text-xs font-semibold text-stone-700">
+              <div className="space-y-2 rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-3">
+                <p className="text-xs font-semibold text-zinc-300">
                   {isKorean
                     ? "트랙을 붙이면 더 잘 보여요 (필수는 아님)"
                     : "Attach a track to stand out (optional)"}
@@ -221,12 +221,12 @@ export function CommunityComposer({
                   value={trackSearch}
                   onChange={(e) => setTrackSearch(e.target.value)}
                   placeholder={isKorean ? "트랙 검색" : "Search tracks"}
-                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm"
                 />
                 <select
                   value={trackId}
                   onChange={(e) => setTrackId(e.target.value ? Number(e.target.value) : "")}
-                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm"
                 >
                   <option value="">{isKorean ? "트랙 없이 올리기" : "Post without track"}</option>
                   {(picksQuery.data ?? []).map((t) => (
@@ -242,7 +242,7 @@ export function CommunityComposer({
               type="button"
               disabled={!canSubmit}
               onClick={() => createMutation.mutate()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-3 text-sm font-bold text-[#F7F1E3] transition hover:bg-stone-800 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-arena px-4 py-3 text-sm font-bold text-[hsl(var(--nex-on-wow))] transition hover:brightness-110 disabled:opacity-50"
             >
               {createMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {isKorean ? "게시" : "Post"}

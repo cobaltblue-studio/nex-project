@@ -36,7 +36,7 @@ export function MyTracks() {
     return (
       <div className="flex flex-col items-center justify-center py-40 space-y-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-primary/60">Loading...</p>
+        <p className="text-xs font-mono uppercase tracking-[0.16em] text-primary/60">Loading...</p>
       </div>
     );
   }
@@ -44,8 +44,8 @@ export function MyTracks() {
   if (!isAuthenticated) {
     return (
       <div className="py-40 text-center space-y-6">
-        <p className="font-display text-2xl uppercase tracking-widest text-zinc-500">Authentication Required</p>
-        <a href={`/auth?returnTo=${encodeURIComponent("/my-tracks")}`} className="inline-block border border-primary/30 text-primary px-6 py-3 text-[10px] font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all">
+        <p className="font-display text-2xl uppercase tracking-widest text-zinc-400">Authentication Required</p>
+        <a href={`/auth?returnTo=${encodeURIComponent("/my-tracks")}`} className="inline-block border border-primary/30 text-primary px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-sm hover:bg-primary/10 transition-all">
           Start with Google
         </a>
       </div>
@@ -56,8 +56,8 @@ export function MyTracks() {
     return (
       <div className="py-40 text-center space-y-6">
         <div className="border border-white/5 border-dashed p-16 rounded-sm max-w-md mx-auto space-y-4">
-          <Music className="w-12 h-12 text-zinc-700 mx-auto" />
-          <p className="font-display text-xl uppercase tracking-widest text-zinc-500">Creator Access Only</p>
+          <Music className="w-12 h-12 text-zinc-500 mx-auto" />
+          <p className="font-display text-xl uppercase tracking-widest text-zinc-400">Creator Access Only</p>
         </div>
       </div>
     );
@@ -74,7 +74,7 @@ export function MyTracks() {
       <div className="flex items-end justify-between">
         <div className="space-y-1">
           <h1 className="font-display text-4xl font-bold uppercase tracking-tighter text-white neon-text-green">My Tracks</h1>
-          <p className="text-zinc-600 text-[10px] font-mono uppercase tracking-widest">
+          <p className="text-zinc-400 text-xs font-mono uppercase tracking-widest">
             {tracks?.length || 0} track{tracks?.length !== 1 ? "s" : ""} uploaded
           </p>
         </div>
@@ -83,7 +83,7 @@ export function MyTracks() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             data-testid="button-upload-new"
-            className="flex items-center gap-2 border border-primary/30 text-primary px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest rounded-sm bg-primary/5 hover:bg-primary/20 transition-all"
+            className="flex items-center gap-2 border border-primary/30 text-primary px-5 py-2.5 text-xs font-bold uppercase tracking-widest rounded-sm bg-primary/5 hover:bg-primary/20 transition-all"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Track
@@ -100,13 +100,13 @@ export function MyTracks() {
         <div className="bg-[#080808] border border-white/5 border-dashed rounded-sm p-20 text-center space-y-6">
           <Music className="w-16 h-16 text-zinc-800 mx-auto" />
           <div className="space-y-2">
-            <p className="font-display text-xl uppercase tracking-widest text-zinc-600">No Tracks Yet</p>
-            <p className="text-zinc-700 text-sm">Upload your first AI-generated track to appear in the charts.</p>
+            <p className="font-display text-xl uppercase tracking-widest text-zinc-400">No Tracks Yet</p>
+            <p className="text-zinc-500 text-sm">Upload your first AI-generated track to appear in the charts.</p>
           </div>
           <Link href="/upload">
             <button
               data-testid="button-upload-first"
-              className="inline-flex items-center gap-2 bg-primary text-black px-6 py-3 text-[10px] font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-2 bg-primary text-black px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all"
             >
               <Upload className="w-3.5 h-3.5" /> Upload First Track
             </button>
@@ -129,7 +129,7 @@ export function MyTracks() {
                   <img src={track.coverImageUrl} alt={track.title} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <Music className="w-5 h-5 text-zinc-700" />
+                    <Music className="w-5 h-5 text-zinc-500" />
                   </div>
                 )}
               </div>
@@ -141,12 +141,12 @@ export function MyTracks() {
                     {track.title}
                   </p>
                   {track.musicVideoUrl && (
-                    <span className="flex-shrink-0 text-[8px] text-primary/70 border border-primary/20 px-1.5 py-0.5 rounded-sm uppercase tracking-widest font-bold">
+                    <span className="flex-shrink-0 text-[11px] text-primary/70 border border-primary/20 px-1.5 py-0.5 rounded-sm uppercase tracking-widest font-bold">
                       MV
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-3 text-[10px] font-mono text-zinc-600 flex-wrap">
+                <div className="flex items-center gap-3 text-xs font-mono text-zinc-400 flex-wrap">
                   <span className="uppercase tracking-widest">{track.aiTool}</span>
                   <span className="text-zinc-800">·</span>
                   <span className="uppercase tracking-widest">{track.genre}</span>
@@ -181,15 +181,15 @@ export function MyTracks() {
               {/* Stats */}
               <div className="flex-shrink-0 flex items-center gap-6 text-right">
                 <div className="space-y-0.5 text-center">
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-zinc-500">
+                  <div className="flex items-center gap-1 text-xs font-mono text-zinc-400">
                     <ChevronUp className="w-3 h-3 text-primary/60" />
                     <span className="text-white font-bold">{track.votes}</span>
                   </div>
-                  <p className="text-[8px] text-zinc-700 uppercase tracking-widest">Votes</p>
+                  <p className="text-[11px] text-zinc-500 uppercase tracking-widest">Votes</p>
                 </div>
                 <div className="space-y-0.5 text-center">
-                  <p className="text-[10px] font-mono text-white font-bold">{track.neoScore?.toFixed(1)}</p>
-                  <p className="text-[8px] text-zinc-700 uppercase tracking-widest">NEX Score</p>
+                  <p className="text-xs font-mono text-white font-bold">{track.neoScore?.toFixed(1)}</p>
+                  <p className="text-[11px] text-zinc-500 uppercase tracking-widest">NEX Score</p>
                 </div>
               </div>
 
@@ -199,7 +199,7 @@ export function MyTracks() {
                   data-testid={`button-play-track-${track.id}`}
                   className="w-9 h-9 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/10 hover:border-primary/30 transition-all cursor-pointer"
                 >
-                  <Play className="w-4 h-4 text-zinc-500 group-hover:text-primary" />
+                  <Play className="w-4 h-4 text-zinc-400 group-hover:text-primary" />
                 </div>
               </Link>
             </motion.div>

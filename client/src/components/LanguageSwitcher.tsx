@@ -20,26 +20,26 @@ export function LanguageSwitcher() {
         type="button"
         onClick={() => setLang("ko")}
         className={clsx(
-          "px-2 py-1 text-[9px] font-black uppercase tracking-widest transition-all rounded-sm min-w-[2.25rem]",
+          "px-2 py-1 text-[11px] font-black uppercase tracking-widest transition-all rounded-sm min-w-[2.25rem]",
           current === "ko"
             ? "bg-[hsla(220,88%,48%,0.35)] text-white border border-[hsla(220,88%,55%,0.45)]"
-            : "text-zinc-500 hover:text-zinc-300 border border-transparent",
+            : "text-zinc-400 hover:text-zinc-300 border border-transparent",
         )}
         aria-pressed={current === "ko"}
       >
         {t("lang.ko")}
       </button>
-      <span className="text-zinc-600 text-[8px] px-0.5 select-none" aria-hidden>
+      <span className="text-zinc-400 text-[11px] px-0.5 select-none" aria-hidden>
         |
       </span>
       <button
         type="button"
         onClick={() => setLang("en")}
         className={clsx(
-          "px-2 py-1 text-[9px] font-black uppercase tracking-widest transition-all rounded-sm min-w-[2.25rem]",
+          "px-2 py-1 text-[11px] font-black uppercase tracking-widest transition-all rounded-sm min-w-[2.25rem]",
           current === "en"
             ? "bg-[hsla(220,88%,48%,0.35)] text-white border border-[hsla(220,88%,55%,0.45)]"
-            : "text-zinc-500 hover:text-zinc-300 border border-transparent",
+            : "text-zinc-400 hover:text-zinc-300 border border-transparent",
         )}
         aria-pressed={current === "en"}
       >

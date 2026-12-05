@@ -100,7 +100,7 @@ export function MusicVideo() {
         <div className="flex items-center gap-3 mb-2">
           <Video className="w-5 h-5 text-primary" />
           <h1
-            className="text-[11px] font-bold tracking-[0.4em] uppercase text-primary"
+            className="text-xs font-bold tracking-[0.16em] uppercase text-primary"
             data-testid="text-mv-chart-label"
           >
             {t("musicVideo.label")}
@@ -112,22 +112,22 @@ export function MusicVideo() {
         >
           {t("musicVideo.title")}
         </h2>
-        <p className="text-zinc-500 text-sm mt-2">{t("musicVideo.subtitle")}</p>
+        <p className="text-zinc-400 text-sm mt-2">{t("musicVideo.subtitle")}</p>
         {!isSearching && chartTracks.length > 0 && chartTracks.length < 100 && (
-          <p className="text-[11px] text-zinc-600 mt-1">{t("chart.showingTop", { count: chartTracks.length })}</p>
+          <p className="text-xs text-zinc-400 mt-1">{t("chart.showingTop", { count: chartTracks.length })}</p>
         )}
         <div className="mt-4 relative max-w-md">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("common.searchPlaceholder")}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-primary/40"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-black/40 border border-white/10 rounded-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-primary/40"
             data-testid="input-search-mv"
           />
         </div>
         {isSearching && (
-          <p className="text-[10px] text-zinc-600 mt-2">
+          <p className="text-xs text-zinc-400 mt-2">
             {t("common.searchHintVideo")}
           </p>
         )}
@@ -136,16 +136,16 @@ export function MusicVideo() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <Loader2 className="w-8 h-8 text-primary animate-spin" />
-          <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">{t("common.loadingChart")}</p>
+          <p className="text-xs font-bold tracking-[0.14em] uppercase text-zinc-400">{t("common.loadingChart")}</p>
         </div>
       ) : isError ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-          <Video className="w-10 h-10 text-zinc-700" />
-          <p className="text-zinc-500 font-bold uppercase tracking-widest text-sm" data-testid="text-mv-chart-error">{t("common.failedLoadChart")}</p>
+          <Video className="w-10 h-10 text-zinc-500" />
+          <p className="text-zinc-400 font-bold uppercase tracking-widest text-sm" data-testid="text-mv-chart-error">{t("common.failedLoadChart")}</p>
         </div>
       ) : chartTracks.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
-          {isSearching ? <Search className="w-8 h-8 text-zinc-700" /> : <Video className="w-10 h-10 text-zinc-700" />}
+          {isSearching ? <Search className="w-8 h-8 text-zinc-500" /> : <Video className="w-10 h-10 text-zinc-500" />}
           <p className="text-sm font-bold uppercase tracking-widest text-zinc-400">
             {isSearching ? t("common.noSearchResults", { q: search.trim() }) : t("common.mvLoadingEmpty")}
           </p>
@@ -162,7 +162,7 @@ export function MusicVideo() {
                 data-testid={`row-mv-chart-${track.id}`}
               >
                 <div className="w-8 sm:w-10 text-center shrink-0">
-                  <span className="text-xs sm:text-sm font-mono font-bold text-zinc-500">
+                  <span className="text-xs sm:text-sm font-mono font-bold text-zinc-400">
                     {String(rank).padStart(2, "0")}
                   </span>
                 </div>
@@ -183,7 +183,7 @@ export function MusicVideo() {
                         loading="lazy"
                       />
                     ) : (
-                      <Video className="w-4 h-4 text-zinc-600" strokeWidth={1.75} aria-hidden />
+                      <Video className="w-4 h-4 text-zinc-400" strokeWidth={1.75} aria-hidden />
                     )}
                   </button>
 
@@ -198,7 +198,7 @@ export function MusicVideo() {
                     <CreatorNameWithBadge
                       name={track.creatorName}
                       provenanceStatus={track.provenanceStatus}
-                      nameClassName="text-[9px] font-bold text-primary/70 uppercase tracking-widest"
+                      nameClassName="text-[11px] font-bold text-primary/70 uppercase tracking-widest"
                       testId={`text-mv-creator-${track.id}`}
                     />
                     {track.winStreak > 0 && (

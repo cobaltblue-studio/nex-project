@@ -7,7 +7,7 @@ export default function DataPolicy() {
 
   return (
     <div className="max-w-2xl mx-auto py-8 px-4">
-      <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-primary/60 mb-2">NEX Platform</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-2">NEX Platform</p>
       <h1 className="text-2xl font-black uppercase tracking-[0.15em] text-white mb-6 neon-text-green">
         {ko ? "데이터·개인정보 정책" : "Data & Privacy Policy"}
       </h1>
@@ -264,7 +264,7 @@ export default function DataPolicy() {
           </>
         )}
 
-        <p className="text-[11px] text-zinc-600">
+        <p className="text-xs text-zinc-400">
           <Link href="/about" className="text-primary hover:underline">
             {ko ? "NEX 소개" : "About NEX"}
           </Link>

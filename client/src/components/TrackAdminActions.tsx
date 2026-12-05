@@ -229,8 +229,8 @@ function TrackSocialActions({
   const iconBtn =
     "font-bold uppercase tracking-widest transition-all border rounded-sm flex items-center justify-center gap-1 disabled:opacity-40";
   const size = compact
-    ? `${iconBtn} text-[8px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30`
-    : `${iconBtn} text-[9px] px-3 py-2 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/20`;
+    ? `${iconBtn} text-[11px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30`
+    : `${iconBtn} text-[11px] px-3 py-2 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/20`;
   const likeCount = likesCount ?? 0;
   const heartTitle = viewerHasLikedToday
     ? t("likes.heartTitleYoursToday")
@@ -301,7 +301,7 @@ function TrackSocialActions({
             <button
               type="button"
               onClick={() => setCommentOpen(false)}
-              className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
+              className="text-xs font-bold uppercase tracking-widest text-zinc-400 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
             >
               Cancel
             </button>
@@ -309,7 +309,7 @@ function TrackSocialActions({
               type="button"
               disabled={commentMutation.isPending || !commentText.trim()}
               onClick={() => commentMutation.mutate()}
-              className="text-[10px] font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
+              className="text-xs font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
               data-testid={`submit-track-comment-${trackId}`}
             >
               {commentMutation.isPending ? "Sending…" : "Post"}
@@ -499,8 +499,8 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
   const btnBase =
     "font-bold uppercase tracking-widest transition-all border rounded-sm flex items-center justify-center gap-1.5 disabled:opacity-40";
   const compactCls = compact
-    ? `${btnBase} text-[8px] px-2 py-1 border-white/15 text-zinc-500 hover:text-primary hover:border-primary/40 bg-black/30`
-    : `${btnBase} text-[9px] px-3 py-2 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/20`;
+    ? `${btnBase} text-[11px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30`
+    : `${btnBase} text-[11px] px-3 py-2 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/20`;
 
   return (
     <>
@@ -528,8 +528,8 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
               onClick={() => setDeleteOpen(true)}
               className={
                 compact
-                  ? `${btnBase} text-[8px] px-2 py-1 border-red-500/25 text-red-400/90 hover:bg-red-500/10 hover:border-red-500/40 bg-black/30`
-                  : `${btnBase} text-[9px] px-3 py-2 border-red-500/25 text-red-400/90 hover:bg-red-500/10 hover:border-red-500/40 bg-black/20`
+                  ? `${btnBase} text-[11px] px-2 py-1 border-red-500/25 text-red-400/90 hover:bg-red-500/10 hover:border-red-500/40 bg-black/30`
+                  : `${btnBase} text-[11px] px-3 py-2 border-red-500/25 text-red-400/90 hover:bg-red-500/10 hover:border-red-500/40 bg-black/20`
               }
               data-testid={`button-track-delete-${track.id}`}
             >
@@ -603,7 +603,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 <button
                   type="button"
                   onClick={() => setEditRequestOpen(false)}
-                  className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
+                  className="text-xs font-bold uppercase tracking-widest text-zinc-400 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
                 >
                   Cancel
                 </button>
@@ -616,7 +616,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                       ...(editRequestLink.trim() ? { proposedLink: editRequestLink.trim() } : {}),
                     })
                   }
-                  className="text-[10px] font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
+                  className="text-xs font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
                   data-testid={`button-send-edit-request-${track.id}`}
                 >
                   {editRequestMutation.isPending ? "Sending…" : "Send request"}
@@ -636,24 +636,24 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-3 pt-2">
-              <p className="text-[10px] text-zinc-500 leading-relaxed normal-case">
+              <p className="text-xs text-zinc-400 leading-relaxed normal-case">
                 {t("trackAdmin.intentDialogPolicy", {
                   max: MAX_CREATOR_AI_PROMPT_EDITS,
                   hours: HOURS_BETWEEN_CREATOR_AI_PROMPT_EDITS,
                 })}
               </p>
-              <p className="text-[9px] font-bold uppercase tracking-widest text-zinc-600">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">
                 {t("trackAdmin.intentRemainingLabel", { count: intentRemaining })}
               </p>
               <Textarea
                 value={intentDraft}
                 onChange={(e) => setIntentDraft(e.target.value)}
                 placeholder={t("submitTrack.aiPromptPlaceholder", { min: MIN_TRACK_ARTISTIC_INTENT_CHARS })}
-                className="min-h-[140px] bg-black/40 border border-white/10 text-sm text-white placeholder:text-zinc-600"
+                className="min-h-[140px] bg-black/40 border border-white/10 text-sm text-white placeholder:text-zinc-400"
                 data-testid={`dialog-textarea-intent-${track.id}`}
               />
               <p
-                className={`text-[9px] font-mono ${intentDraft.trim().length >= MIN_TRACK_ARTISTIC_INTENT_CHARS ? "text-primary/80" : "text-zinc-500"}`}
+                className={`text-[11px] font-mono ${intentDraft.trim().length >= MIN_TRACK_ARTISTIC_INTENT_CHARS ? "text-primary/80" : "text-zinc-400"}`}
               >
                 {intentDraft.trim().length} / {MIN_TRACK_ARTISTIC_INTENT_CHARS}+
               </p>
@@ -662,7 +662,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
               <button
                 type="button"
                 onClick={() => setIntentEditOpen(false)}
-                className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
+                className="text-xs font-bold uppercase tracking-widest text-zinc-400 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
               >
                 {t("trackAdmin.intentCancel")}
               </button>
@@ -672,7 +672,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                   intentPatchMutation.isPending || intentDraft.trim().length < MIN_TRACK_ARTISTIC_INTENT_CHARS
                 }
                 onClick={() => intentPatchMutation.mutate(intentDraft.trim())}
-                className="text-[10px] font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
+                className="text-xs font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
                 data-testid={`dialog-save-intent-${track.id}`}
               >
                 {intentPatchMutation.isPending ? t("trackAdmin.intentSaving") : t("trackAdmin.intentSave")}
@@ -692,7 +692,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
           </DialogHeader>
           <form onSubmit={form.handleSubmit(onSave)} className="space-y-4 pt-2">
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <Music className="inline w-3 h-3 mr-1 -mt-0.5" />
                 Title
               </label>
@@ -702,11 +702,11 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 data-testid={`dialog-input-title-${track.id}`}
               />
               {form.formState.errors.title && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.title.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.title.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <User className="inline w-3 h-3 mr-1 -mt-0.5" />
                 Creator name
               </label>
@@ -716,11 +716,11 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 data-testid={`dialog-input-artist-${track.id}`}
               />
               {form.formState.errors.artistName && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.artistName.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.artistName.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <Tag className="inline w-3 h-3 mr-1 -mt-0.5" />
                 Genre
               </label>
@@ -736,14 +736,14 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
               </div>
               {form.formState.errors.genre && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.genre.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.genre.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <Link2 className="inline w-3 h-3 mr-1 -mt-0.5" />
                 Stream / track link
               </label>
@@ -755,18 +755,18 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
                 data-testid={`dialog-input-audio-${track.id}`}
               />
-              <p className="text-[9px] text-zinc-600 mt-1.5 leading-relaxed normal-case">
+              <p className="text-[11px] text-zinc-400 mt-1.5 leading-relaxed normal-case">
                 {t("trackAdmin.streamHint")}
               </p>
               {form.formState.errors.audioUrl && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.audioUrl.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.audioUrl.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <Link2 className="inline w-3 h-3 mr-1 -mt-0.5 opacity-70" />
                 Music video URL
-                <span className="normal-case text-zinc-600 font-normal tracking-normal ml-1">(optional)</span>
+                <span className="normal-case text-zinc-400 font-normal tracking-normal ml-1">(optional)</span>
               </label>
               <input
                 {...form.register("mvUrl")}
@@ -777,11 +777,11 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 data-testid={`dialog-input-mv-${track.id}`}
               />
               {form.formState.errors.mvUrl && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.mvUrl.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.mvUrl.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <ImageIcon className="inline w-3 h-3 mr-1 -mt-0.5" />
                 Cover image URL
               </label>
@@ -793,15 +793,15 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
                 data-testid={`dialog-input-cover-${track.id}`}
               />
-              <p className="text-[9px] text-zinc-600 uppercase tracking-widest mt-1.5">
+              <p className="text-[11px] text-zinc-400 uppercase tracking-widest mt-1.5">
                 Replace a broken image link or clear the field to remove cover art.
               </p>
               {form.formState.errors.coverImageUrl && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.coverImageUrl.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.coverImageUrl.message}</p>
               )}
             </div>
             <div>
-              <label className="block text-[9px] font-bold uppercase tracking-[0.3em] text-zinc-500 mb-2">
+              <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2">
                 <Sparkles className="inline w-3 h-3 mr-1 -mt-0.5" />
                 {t("trackAdmin.intentFieldLabel")}
               </label>
@@ -812,25 +812,25 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
                 className="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50 resize-y min-h-[100px]"
                 data-testid={`dialog-input-aiprompt-${track.id}`}
               />
-              <p className="text-[9px] text-zinc-600 mt-1.5 normal-case leading-relaxed">
+              <p className="text-[11px] text-zinc-400 mt-1.5 normal-case leading-relaxed">
                 {t("trackAdmin.intentAdminHint")}
               </p>
               {form.formState.errors.aiPrompt && (
-                <p className="text-[10px] text-red-400 mt-1">{form.formState.errors.aiPrompt.message}</p>
+                <p className="text-xs text-red-400 mt-1">{form.formState.errors.aiPrompt.message}</p>
               )}
             </div>
             <DialogFooter className="gap-2 sm:gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setEditOpen(false)}
-                className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
+                className="text-xs font-bold uppercase tracking-widest text-zinc-400 px-4 py-2 border border-white/10 rounded-sm hover:bg-white/5"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={patchMutation.isPending}
-                className="text-[10px] font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
+                className="text-xs font-bold uppercase tracking-widest bg-primary/15 border border-primary/40 text-primary px-4 py-2 rounded-sm hover:bg-primary/25 disabled:opacity-40"
                 data-testid={`dialog-save-track-${track.id}`}
               >
                 {patchMutation.isPending ? "Saving…" : "Save"}
@@ -860,7 +860,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
               type="button"
               onClick={() => deleteMutation.mutate()}
               disabled={deleteMutation.isPending}
-              className="text-[10px] font-bold uppercase tracking-widest rounded-sm px-4 py-2 bg-red-600 hover:bg-red-700 text-white disabled:opacity-40"
+              className="text-xs font-bold uppercase tracking-widest rounded-sm px-4 py-2 bg-red-600 hover:bg-red-700 text-white disabled:opacity-40"
               data-testid={`confirm-delete-track-${track.id}`}
             >
               {deleteMutation.isPending ? "Deleting..." : "Delete"}

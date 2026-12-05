@@ -106,12 +106,12 @@ export function CountrySelectModal() {
           </div>
 
           <div className="p-8 space-y-6">
-            <p className="text-zinc-500 text-[11px] font-bold uppercase tracking-widest text-center">
+            <p className="text-zinc-400 text-xs font-bold uppercase tracking-widest text-center">
               Tell us where you're from to complete your profile
             </p>
 
             <div className="space-y-2">
-              <label className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+              <label className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-400">
                 <Globe className="w-3 h-3" />
                 COUNTRY *
               </label>
@@ -136,7 +136,7 @@ export function CountrySelectModal() {
               onClick={handleSubmit}
               disabled={updateMutation.isPending || !selectedCountry}
               data-testid="button-save-country"
-              className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-black text-[10px] font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-black text-xs font-bold uppercase tracking-widest rounded-sm hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {updateMutation.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

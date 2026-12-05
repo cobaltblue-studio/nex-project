@@ -16,7 +16,7 @@ export function TrackPlaysStat({ playCount, className = "", testId }: Props) {
       <p className="text-xs sm:text-sm font-bold text-zinc-300" data-testid={testId}>
         {Number(playCount).toLocaleString()}
       </p>
-      <p className="text-[8px] uppercase tracking-widest text-zinc-600 mt-0.5">{t("common.plays")}</p>
+      <p className="text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">{t("common.plays")}</p>
     </div>
   );
 }

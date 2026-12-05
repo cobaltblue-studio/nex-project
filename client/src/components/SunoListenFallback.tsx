@@ -61,8 +61,8 @@ export function SunoListenFallback({
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/40" />
       <div className="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center gap-3 px-4 py-6 text-center">
-        {!showCover ? <Music className="h-10 w-10 text-zinc-600" /> : null}
-        <p className="max-w-sm text-[10px] leading-relaxed text-zinc-300 sm:text-[11px]">
+        {!showCover ? <Music className="h-10 w-10 text-zinc-400" /> : null}
+        <p className="max-w-sm text-xs leading-relaxed text-zinc-300 sm:text-xs">
           {t(messageKey)}
         </p>
         {openUrl ? (
@@ -71,7 +71,7 @@ export function SunoListenFallback({
             target="_blank"
             rel="noopener noreferrer"
             data-testid="link-open-on-suno"
-            className="inline-flex items-center gap-2 rounded-sm border border-primary/40 bg-primary/15 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-primary transition-premium hover:bg-primary/25"
+            className="inline-flex items-center gap-2 rounded-sm border border-primary/40 bg-primary/15 px-3 py-2 text-xs font-bold uppercase tracking-[0.22em] text-primary transition-premium hover:bg-primary/25"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             {t("suno.openOnSuno")}

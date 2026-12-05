@@ -152,12 +152,12 @@ export function BattleStoryCardButton({
   };
 
   const cls = compact
-    ? "font-bold uppercase tracking-widest border rounded-sm transition-all text-[8px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30 disabled:opacity-40"
-    : "font-bold uppercase tracking-widest border rounded-sm transition-all text-[9px] px-3 py-2 border-primary/35 text-primary hover:bg-primary/15 bg-primary/10 disabled:opacity-40";
+    ? "font-bold uppercase tracking-widest border rounded-sm transition-all text-[11px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30 disabled:opacity-40"
+    : "font-bold uppercase tracking-widest border rounded-sm transition-all text-[11px] px-3 py-2 border-primary/35 text-primary hover:bg-primary/15 bg-primary/10 disabled:opacity-40";
 
   const clsSecondary = compact
-    ? "font-bold uppercase tracking-widest border rounded-sm transition-all text-[8px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30"
-    : "font-bold uppercase tracking-widest border rounded-sm transition-all text-[9px] px-3 py-2 border-white/15 text-zinc-300 hover:text-primary hover:border-primary/40 bg-black/20";
+    ? "font-bold uppercase tracking-widest border rounded-sm transition-all text-[11px] px-2 py-1 border-white/15 text-zinc-400 hover:text-primary hover:border-primary/40 bg-black/30"
+    : "font-bold uppercase tracking-widest border rounded-sm transition-all text-[11px] px-3 py-2 border-white/15 text-zinc-300 hover:text-primary hover:border-primary/40 bg-black/20";
 
   const saveHandle = () => {
     const next = normalizeHandle(draftHandle);
@@ -181,7 +181,7 @@ export function BattleStoryCardButton({
 
   return (
     <div className="relative flex flex-col items-center gap-2">
-      <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-primary/80 text-center">
+      <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-primary/80 text-center">
         Share your pick — brag on Story
       </p>
       <div className="flex items-center justify-center gap-2 flex-wrap">
@@ -220,8 +220,8 @@ export function BattleStoryCardButton({
       </div>
       {showHandleEditor ? (
         <div className="w-[min(92vw,320px)] rounded-xl border border-primary/30 bg-black/95 p-3 shadow-2xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Instagram Handle</p>
-          <p className="text-[10px] text-zinc-500 mt-1">스토리 카드에 태그 문구로 들어갑니다. (@ 없이 입력)</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Instagram Handle</p>
+          <p className="text-xs text-zinc-400 mt-1">스토리 카드에 태그 문구로 들어갑니다. (@ 없이 입력)</p>
           <input
             value={draftHandle}
             onChange={(e) => setDraftHandle(e.target.value)}
@@ -239,14 +239,14 @@ export function BattleStoryCardButton({
             <button
               type="button"
               onClick={() => setShowHandleEditor(false)}
-              className="text-[10px] font-bold uppercase tracking-widest border rounded-sm px-2.5 py-1.5 border-white/15 text-zinc-400 hover:text-zinc-200"
+              className="text-xs font-bold uppercase tracking-widest border rounded-sm px-2.5 py-1.5 border-white/15 text-zinc-400 hover:text-zinc-200"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={saveHandle}
-              className="text-[10px] font-bold uppercase tracking-widest border rounded-sm px-2.5 py-1.5 border-primary/35 text-primary hover:bg-primary/10"
+              className="text-xs font-bold uppercase tracking-widest border rounded-sm px-2.5 py-1.5 border-primary/35 text-primary hover:bg-primary/10"
             >
               Save
             </button>

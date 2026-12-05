@@ -86,13 +86,13 @@ export function MVCard({ track, index }: MVCardProps) {
                   [AI_DNA]
                 </span>
               </TooltipTrigger>
-              <TooltipContent side="top" className="font-mono text-[10px] text-white" style={{ background: "rgba(0,0,0,0.9)", border: "1px solid rgba(0,255,128,0.4)" }}>
+              <TooltipContent side="top" className="font-mono text-xs text-white" style={{ background: "rgba(0,0,0,0.9)", border: "1px solid rgba(0,255,128,0.4)" }}>
                 {track.aiPrompt || "[RAW_DATA_SYNCED | SEED: 7721]"}
               </TooltipContent>
             </Tooltip>
             <Youtube className="w-8 h-8 text-red-600/40 group-hover:text-red-600 group-hover:scale-110 transition-all z-20" />
             <div className="absolute bottom-2 left-2 right-2 z-20">
-              <h3 className="text-[10px] font-bold text-white uppercase tracking-wider truncate">
+              <h3 className="text-xs font-bold text-white uppercase tracking-wider truncate">
                 {track.title}
               </h3>
             </div>
@@ -100,8 +100,8 @@ export function MVCard({ track, index }: MVCardProps) {
 
           <div className="p-2 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-[8px] font-mono text-zinc-600 font-bold mb-0.5">NEX #{String(index + 1).padStart(3, "0")}</div>
-              <div className="flex items-center gap-2 text-[8px] font-bold uppercase tracking-widest text-zinc-500">
+              <div className="text-[11px] font-mono text-zinc-400 font-bold mb-0.5">NEX #{String(index + 1).padStart(3, "0")}</div>
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
                 <span className="text-primary/70">{track.creatorName || "unknown"}</span>
                 {track.winStreak > 0 && (
                   <span className="px-1 py-0.5 bg-orange-500/10 text-orange-400 rounded-xs text-[7px] border border-orange-500/20" data-testid={`text-streak-mv-${track.id}`}>
@@ -116,7 +116,7 @@ export function MVCard({ track, index }: MVCardProps) {
               onClick={handleVote}
               disabled={hasVoted || voteMutation.isPending}
               data-testid={`button-vote-mv-${track.id}`}
-              className={`flex items-center gap-1 px-2 py-1 rounded-sm border text-[9px] font-bold uppercase tracking-wider transition-all ${
+              className={`flex items-center gap-1 px-2 py-1 rounded-sm border text-[11px] font-bold uppercase tracking-wider transition-all ${
                 hasVoted
                   ? "border-primary/40 bg-primary/10 text-primary cursor-default"
                   : "border-white/10 bg-white/5 text-zinc-400 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"

@@ -78,7 +78,7 @@ export function CommunityFeedCard({
           <button
             type="button"
             onClick={onLike}
-            className="rounded p-0.5 transition hover:bg-black/5"
+            className="rounded p-0.5 transition hover:bg-white/10"
             aria-label={isKorean ? "좋아요" : "Upvote"}
             style={{ color: post.viewerHasLiked ? COMMUNITY_REDDIT_UPVOTE : COMMUNITY_REDDIT_MUTED }}
           >
@@ -105,7 +105,7 @@ export function CommunityFeedCard({
             <span>{formatTime(post.createdAt, isKorean)}</span>
             {isCommunityPostNew(post.createdAt) ? (
               <span
-                className="rounded px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white"
+                className="rounded px-1.5 py-0.5 text-xs font-black uppercase tracking-wide text-white"
                 style={{ backgroundColor: COMMUNITY_NEW_BADGE }}
               >
                 NEW
@@ -113,7 +113,7 @@ export function CommunityFeedCard({
             ) : null}
             {post.pinnedAt ? (
               <span
-                className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold"
+                className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-xs font-bold"
                 style={{ backgroundColor: "#FFF7E6", color: "#B45309" }}
               >
                 <Pin className="h-3 w-3" />
@@ -121,7 +121,7 @@ export function CommunityFeedCard({
               </span>
             ) : null}
             <span
-              className="rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+              className="rounded px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide"
               style={{ backgroundColor: COMMUNITY_REDDIT_HOVER, color: COMMUNITY_REDDIT_MUTED }}
             >
               {kindLabel}
@@ -132,7 +132,7 @@ export function CommunityFeedCard({
             <h3 className="text-[17px] font-semibold leading-snug md:text-lg" style={{ color: COMMUNITY_REDDIT_INK }}>
               {title}
             </h3>
-            <p className="mt-1.5 text-sm leading-6" style={{ color: "#3C3C3C" }}>
+            <p className="mt-1.5 text-sm leading-6" style={{ color: "#C9CED8" }}>
               {excerpt(body)}
             </p>
           </button>
@@ -140,10 +140,10 @@ export function CommunityFeedCard({
           {post.attachedTrack && trackHref ? (
             <Link
               href={trackHref}
-              className="mt-3 flex items-center gap-3 rounded-lg border px-3 py-2 text-sm transition hover:bg-black/[0.02]"
+              className="mt-3 flex items-center gap-3 rounded-lg border px-3 py-2 text-sm transition hover:bg-white/5"
               style={{ borderColor: COMMUNITY_REDDIT_BORDER, color: COMMUNITY_REDDIT_INK }}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-neutral-900 text-xs font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-arena text-xs font-bold text-[hsl(var(--nex-on-wow))]">
                 ▶
               </span>
               <span className="min-w-0 flex-1 truncate font-medium">{post.attachedTrack.title}</span>
@@ -154,7 +154,7 @@ export function CommunityFeedCard({
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition hover:bg-black/[0.04]"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition hover:bg-white/5"
               style={{ color: COMMUNITY_REDDIT_MUTED }}
             >
               <MessageSquare className="h-3.5 w-3.5" />
@@ -163,7 +163,7 @@ export function CommunityFeedCard({
             <button
               type="button"
               onClick={onShare}
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition hover:bg-black/[0.04]"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold transition hover:bg-white/5"
               style={{ color: COMMUNITY_REDDIT_MUTED }}
             >
               <Share2 className="h-3.5 w-3.5" />

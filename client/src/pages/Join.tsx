@@ -25,7 +25,7 @@ export function Join() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-12 pb-12">
       <section className="text-center space-y-6 pt-8">
-        <div className="inline-block px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-[0.2em]">
+        <div className="inline-block px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-bold uppercase tracking-[0.2em]">
           Creator entry
         </div>
         <h1 className="text-4xl md:text-7xl font-display font-bold text-white tracking-tighter leading-tight">
@@ -48,7 +48,7 @@ export function Join() {
         {steps.map((step, index) => (
           <motion.article key={step.title} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }} className="p-7 border border-white/10 bg-white/[0.03] rounded-sm">
             <step.icon className="w-7 h-7 text-primary mb-5" />
-            <p className="text-[10px] text-zinc-600 font-bold tracking-[0.3em] mb-2">0{index + 1}</p>
+            <p className="text-xs text-zinc-400 font-bold tracking-[0.14em] mb-2">0{index + 1}</p>
             <h2 className="text-lg text-white font-bold mb-3">{step.title}</h2>
             <p className="text-sm text-zinc-400 leading-7">{step.body}</p>
           </motion.article>
@@ -63,7 +63,7 @@ export function Join() {
           <li>Describe the creator and AI tool accurately.</li>
           <li>Playback can depend on the external provider.</li>
         </ul>
-        <p className="text-xs text-zinc-500">NEX may review, hold or decline a submission under its current service and integrity rules.</p>
+        <p className="text-xs text-zinc-400">NEX may review, hold or decline a submission under its current service and integrity rules.</p>
       </section>
     </motion.div>
   );
