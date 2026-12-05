@@ -405,16 +405,16 @@ export function Layout({ children }: LayoutProps) {
       </footer>
       ) : null}
 
-      <nav className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 h-20 border-t border-white/5 bg-black/80 backdrop-blur-2xl z-50 flex items-center justify-around px-4">
+      <nav className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 h-20 border-t border-white/5 bg-black/80 backdrop-blur-2xl z-50 flex items-center overflow-x-auto px-1 [scrollbar-width:none]">
         {navItems.map((item) => {
           const isActive = location === item.path;
           return (
             <Link key={item.path} href={item.path} className={clsx(
-              "flex flex-col items-center gap-1.5 transition-all",
+              "flex w-[70px] shrink-0 flex-col items-center gap-1.5 transition-all",
               isActive ? "text-primary" : "text-zinc-400"
             )}>
               <item.icon className="w-5 h-5" />
-              <span className="text-[11px] font-bold uppercase tracking-widest">{item.label}</span>
+              <span className="whitespace-nowrap text-center text-[11px] font-semibold">{item.label}</span>
             </Link>
           );
         })}

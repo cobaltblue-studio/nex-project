@@ -319,7 +319,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
             ) : null}
           </div>
 
-          <h1 className={`mt-2 font-bold tracking-tight ${layout === "modal" ? "text-xl md:text-2xl" : "text-3xl"}`} style={{ color: COMMUNITY_REDDIT_INK }}>
+          <h1 className={`mt-2 font-bold normal-case tracking-tight ${layout === "modal" ? "text-xl md:text-2xl" : "text-3xl"}`} style={{ color: COMMUNITY_REDDIT_INK }}>
             {displayTitle}
           </h1>
 
@@ -406,7 +406,7 @@ export function CommunityPostPanel({ postId, layout = "modal", onClose }: Commun
         className={layout === "modal" ? "border-t px-5 py-5 md:px-6 md:py-6" : "rounded-xl border p-6 md:p-8"}
         style={{ backgroundColor: COMMUNITY_REDDIT_CARD, borderColor: COMMUNITY_REDDIT_BORDER }}
       >
-        <h2 className="text-sm font-bold" style={{ color: COMMUNITY_REDDIT_INK }}>{copy.comments}</h2>
+        <h2 className="text-sm font-bold normal-case tracking-normal" style={{ color: COMMUNITY_REDDIT_INK }}>{copy.comments}</h2>
         {!isAuthenticated ? (
           <div
             className="mt-4 rounded-xl border p-4 text-sm"

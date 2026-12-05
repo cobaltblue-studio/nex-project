@@ -129,7 +129,7 @@ export function CommunityFeedCard({
           </div>
 
           <button type="button" onClick={onOpen} className="mt-1.5 w-full text-left">
-            <h3 className="text-[17px] font-semibold leading-snug md:text-lg" style={{ color: COMMUNITY_REDDIT_INK }}>
+            <h3 className="text-[17px] font-semibold normal-case tracking-normal leading-snug md:text-lg" style={{ color: COMMUNITY_REDDIT_INK }}>
               {title}
             </h3>
             <p className="mt-1.5 text-sm leading-6" style={{ color: "#C9CED8" }}>

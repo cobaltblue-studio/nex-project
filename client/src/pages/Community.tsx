@@ -260,7 +260,7 @@ export default function Community() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 className="text-xl font-bold tracking-tight md:text-2xl">{aboutTitle}</h1>
+                <h1 className="text-xl font-bold normal-case tracking-tight md:text-2xl">{aboutTitle}</h1>
                 <p className="mt-0.5 text-sm" style={{ color: shell.muted }}>
                   {isKorean ? "피드 · 토론 · 트랙 공유" : "Feed · discussion · track share"}
                 </p>
@@ -288,8 +288,8 @@ export default function Community() {
                   onClick={() => setFilter(item.id)}
                   className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold"
                   style={{
-                    backgroundColor: active ? shell.ink : shell.card,
-                    color: active ? "#fff" : shell.ink,
+                    backgroundColor: active ? "#FE9135" : shell.card,
+                    color: active ? "#0A0B10" : shell.ink,
                     border: `1px solid ${shell.border}`,
                   }}
                 >
