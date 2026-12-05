@@ -60,9 +60,9 @@ export function ChampionRow({ e, rank }: { e: ChampionEntry; rank?: number }) {
         <p className="truncate text-[15px] font-semibold text-white">{e.track.title}</p>
         <p className="truncate text-sm text-zinc-400">{e.track.creatorName}</p>
       </div>
-      <span className="shrink-0 text-right text-sm text-zinc-300">
-        <b className="text-white">{e.wins}</b>
-        {ko ? "승" : "W"} · {winRate(e)}%
+      <span className="shrink-0 text-right leading-tight">
+        <b className="block text-sm text-white">{e.wins}{ko ? "승" : "W"}</b>
+        <span className="text-xs text-zinc-400">{winRate(e)}%</span>
       </span>
     </Link>
   );
