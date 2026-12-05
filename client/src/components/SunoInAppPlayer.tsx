@@ -6,10 +6,12 @@ import {
   sunoCoverUrlFromSongUuid,
 } from "@shared/trackThumbnail";
 import {
+  buildSunoEmbedFromCanonicalUuid,
   extractSunoSongIdFromUrl,
   isSunoSongUuid,
 } from "@/lib/streamingEmbed";
 import { SunoListenFallback } from "@/components/SunoListenFallback";
+import { SunoEmbedOutboundShield } from "@/components/SunoEmbedOutboundShield";
 
 type AudioApiOk = {
   songUuid: string;
@@ -239,6 +241,28 @@ export function SunoInAppPlayer({
   }
 
   if (error || !meta) {
+    // 2026-12: Suno 403s its public MP3/MP4 for new songs and only ships ciphertext m4a,
+    // but its official /embed player works again (no Clerk loop). Public songs play there.
+    const embedSrc =
+      failReason !== "SUNO_PRIVATE" && uuid && isSunoSongUuid(uuid)
+        ? buildSunoEmbedFromCanonicalUuid(uuid, autoplay)
+        : null;
+    if (embedSrc) {
+      return (
+        <div
+          className={`relative h-full w-full bg-black ${compact ? "min-h-[120px]" : "min-h-[200px]"}`}
+          data-testid="suno-embed-player"
+        >
+          <iframe
+            src={embedSrc}
+            title={title || "Suno"}
+            className="absolute inset-0 h-full w-full border-0"
+            allow="autoplay; encrypted-media"
+          />
+          <SunoEmbedOutboundShield />
+        </div>
+      );
+    }
     return (
       <SunoListenFallback
         shareUrl={shareUrl}

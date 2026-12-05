@@ -1021,8 +1021,9 @@ export async function registerRoutes(
           failCode === "SUNO_PRIVATE"
             ? "This Suno song is Private. Make it Public on Suno so it can play on NEX."
             : "Suno has no public MP3/MP4 for this track — cannot play inside NEX.";
-        // Fire-and-forget: email + in-app alert to the track owner(s).
-        void (async () => {
+        // Fire-and-forget: email + in-app alert to the track owner(s). Only for Private songs:
+        // NO_PUBLIC_STREAM public songs still play through Suno's embed on the client.
+        if (failCode === "SUNO_PRIVATE") void (async () => {
           try {
             const ids = await storage.findPublicTrackIdsByPlaybackUrl(input);
             for (const id of ids) {
