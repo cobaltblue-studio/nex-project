@@ -29,6 +29,7 @@ import {
   sanitizePublicTrack,
 } from "./public-response";
 import { apiMsg } from "./api-i18n";
+import { registerChampionRoutes } from "./champions";
 import { readClashNightPreviewFlag, resolveClashNight } from "./clashNight";
 import { publicTrackProvenanceExtras } from "./trackProvenance";
 import { adminCreatorTrackExportCsv, adminCreatorTrackExportFilename } from "./adminExport";
@@ -2559,6 +2560,8 @@ export async function registerRoutes(
   });
 
   // Live stats for today
+  registerChampionRoutes(app);
+
   app.get("/api/stats/today", async (_req, res) => {
     const stats = await storage.getTodayStats();
     res.json(stats);

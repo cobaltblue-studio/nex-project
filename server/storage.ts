@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "crypto";
+import { battleListenTimingOk } from "@shared/battleTiming";
 import {
   users,
   profiles,
@@ -3381,7 +3382,7 @@ export class DatabaseStorage implements IStorage {
 
   private async assertBothBattleTracksListened(battle: Battle, userId: string): Promise<void> {
     const rows = await db
-      .select({ trackId: battleListenCompletions.trackId })
+      .select({ trackId: battleListenCompletions.trackId, completedAt: battleListenCompletions.completedAt })
       .from(battleListenCompletions)
       .where(
         and(
@@ -3392,6 +3393,11 @@ export class DatabaseStorage implements IStorage {
       );
     const heard = new Set(rows.map((r) => r.trackId));
     if (!heard.has(battle.trackAId) || !heard.has(battle.trackBId)) {
+      throw new Error("BATTLE_LISTEN_INCOMPLETE");
+    }
+    // Server-side timing: each 20s preview must actually take time, so a script cannot
+    // post both completions and vote instantly. 15s floor leaves room for clock/latency.
+    if (!battleListenTimingOk(battle.createdAt, rows.map((r) => r.completedAt))) {
       throw new Error("BATTLE_LISTEN_INCOMPLETE");
     }
   }
@@ -5100,3 +5106,4 @@ export class DatabaseStorage implements IStorage {
 }
 
 export const storage = new DatabaseStorage();
+
