@@ -155,7 +155,8 @@
       "creators": "CREATORS",
       "radio": "RADIO",
       "submitTrack": "SUBMIT",
-      "adminPanel": "ADMIN"
+      "adminPanel": "ADMIN",
+      "hallOfFame": "Hall of Fame"
     },
     "login": "LOGIN",
     "myPage": "MY PAGE",
@@ -174,7 +175,9 @@
     "footerMethodology": "Chart Methodology",
     "footerSubmit": "Submit Track",
     "footerContact": "Contact",
-    "footerDataPolicy": "Data Policy"
+    "footerDataPolicy": "Data Policy",
+    "footerGuide": "Creator guide",
+    "footerPricing": "Creator Pool & plans"
   },
   "adminPanel": {
     "insightsTitle": "Channel insights",
@@ -652,6 +655,10 @@
     "step3Body": "After 10+ battles with a win rate above 55%, it enters the official chart.",
     "creatorTitle": "One link. A worldwide audience. A fair fight.",
     "creatorBody": "No pay-to-play, no follower gates. A brand-new creator can reach #1 on the song alone.",
-    "streak": "{{n}} win streak"
+    "streak": "{{n}} win streak",
+    "guideLink": "New here? Read the creator guide"
+  },
+  "trackDetail": {
+    "battleReport": "This week's battle report"
   }
 }

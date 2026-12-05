@@ -252,3 +252,12 @@ export function resolveCommunityPostDisplay(
   };
 }
 
+
+/** Shown on the community board and in the creator guide. */
+export const COMMUNITY_RULES = [
+  { ko: "내 곡 홍보는 ‘창작 노트’에서, 24시간에 1번", en: "Promote your own track in Creative Notes, once every 24 hours" },
+  { ko: "같은 곡 재홍보는 7일 뒤에", en: "Wait 7 days before promoting the same track again" },
+  { ko: "투표 품앗이·맞투표 모집 금지. 적발된 표는 집계에서 빠집니다", en: "No vote swaps or vote-for-vote. Detected votes are removed from the count" },
+  { ko: "피드백은 구체적으로: 좋았던 점 하나, 바꿀 점 하나", en: "Make feedback specific: one thing that works, one thing to change" },
+  { ko: "욕설·비하·도배·외부 광고 링크 금지", en: "No abuse, spam or outside ad links" },
+];

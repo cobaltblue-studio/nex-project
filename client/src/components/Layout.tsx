@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare } from "lucide-react";
+import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare, Trophy } from "lucide-react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -117,6 +117,7 @@ export function Layout({ children }: LayoutProps) {
       { path: "/music", icon: Music, label: t("layout.nav.music") },
       { path: "/music-video", icon: Video, label: t("layout.nav.musicVideo") },
       { path: "/battle", icon: Swords, label: t("layout.nav.battle") },
+      { path: "/hall-of-fame", icon: Trophy, label: t("layout.nav.hallOfFame") },
       { path: "/community", icon: MessageSquare, label: t("layout.nav.community") },
       { path: "/rising", icon: TrendingUp, label: t("layout.nav.rising") },
       { path: "/creators", icon: Users, label: t("layout.nav.creators") },
@@ -376,6 +377,9 @@ export function Layout({ children }: LayoutProps) {
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {[
+              { href: "/guide", label: t("layout.footerGuide") },
+              { href: "/pricing", label: t("layout.footerPricing") },
+              { href: "/live", label: "LIVE MIX" },
               { href: "/about", label: t("layout.footerAbout") },
               { href: "/data-policy", label: t("layout.footerDataPolicy") },
               { href: "/chart-methodology", label: t("layout.footerMethodology") },

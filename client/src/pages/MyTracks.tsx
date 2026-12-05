@@ -1,3 +1,4 @@
+import { CreatorNewsBanner } from "@/components/ChampionBits";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
@@ -70,6 +71,7 @@ export function MyTracks() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-4xl mx-auto pb-20 space-y-10">
+      <CreatorNewsBanner />
       {/* Header */}
       <div className="flex items-end justify-between">
         <div className="space-y-1">

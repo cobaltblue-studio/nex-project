@@ -163,6 +163,33 @@ const ROUTES: Route[] = [
     priority: 0.6,
   },
   {
+    path: "/guide",
+    title: "NEX Creator Guide — How AI Tracks Rise, Rewards and Trust Rules",
+    description:
+      "Everything an AI music creator needs on NEX: how to submit up to 5 tracks, how blind 1:1 battles rank songs, weekly champions, the Creator Pool roadmap and our anti-manipulation rules.",
+    summary:
+      "The NEX creator guide explains submission, blind head-to-head battles with server-verified 20-second previews, weekly champions and seasons, the Creator Pool roadmap and plans, and the community rules.",
+    priority: 0.7,
+  },
+  {
+    path: "/hall-of-fame",
+    title: "NEX Hall of Fame — Weekly AI Music Battle Champions",
+    description:
+      "Every weekly and season champion of the NEX AI music battle chart. Champions are the tracks with the most head-to-head wins, counted one person, one vote.",
+    summary:
+      "The NEX Hall of Fame lists weekly and 4-week season champions: the AI tracks that won the most blind head-to-head battles, with NEX Studio tracks excluded from titles.",
+    priority: 0.7,
+  },
+  {
+    path: "/live",
+    title: "NEX LIVE MIX — Weekly AI Music Chart Mix",
+    description:
+      "The weekly NEX chart mix built from the top AI music tracks, plus official NEX videos and upcoming live streamed sessions.",
+    summary:
+      "NEX LIVE MIX turns the top chart tracks into a weekly mix on YouTube and, next, live streamed sessions in a real venue so creators can watch their track play.",
+    priority: 0.6,
+  },
+  {
     path: "/data-policy",
     title: "Data & Ranking Integrity Policy | NEX",
     description:

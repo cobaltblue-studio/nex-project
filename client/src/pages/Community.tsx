@@ -1,5 +1,8 @@
+import { COMMUNITY_RULES } from "@shared/community";
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useRoute } from "wouter";
+import { Link, useLocation, useRoute } from "wouter";
+import { ChampionRow } from "@/components/ChampionBits";
+import { useChampions } from "@/lib/champions";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   ChevronDown,
@@ -46,13 +49,23 @@ const CATEGORY_ICONS: Record<CommunityCategorySlug, typeof Home> = {
   "help-ideas": Lightbulb,
 };
 
-const RULES = [
-  { ko: "내 곡 홍보는 ‘창작 노트’에서, 24시간에 1번", en: "Promote your own track in Creative Notes, once every 24 hours" },
-  { ko: "같은 곡 재홍보는 7일 뒤에", en: "Wait 7 days before promoting the same track again" },
-  { ko: "투표 품앗이·맞투표 모집 금지. 적발된 표는 집계에서 빠집니다", en: "No vote swaps or vote-for-vote. Detected votes are removed from the count" },
-  { ko: "피드백은 구체적으로: 좋았던 점 하나, 바꿀 점 하나", en: "Make feedback specific: one thing that works, one thing to change" },
-  { ko: "욕설·비하·도배·외부 광고 링크 금지", en: "No abuse, spam or outside ad links" },
-];
+const RULES = COMMUNITY_RULES;
+
+function CommunityBattleRace({ isKorean }: { isKorean: boolean }) {
+  const { data } = useChampions();
+  const week = data?.weeks.find((w) => w.isCurrent);
+  return (
+    <div className="shrink-0 rounded-xl border border-white/10 bg-[#13151C] p-3">
+      <div className="flex items-center justify-between px-1">
+        <p className="text-sm font-bold text-white">{isKorean ? "이번 주 배틀 레이스" : "This week's battle race"}</p>
+        <Link href="/hall-of-fame" className="text-xs text-zinc-300 hover:text-arena">{isKorean ? "명예의 전당" : "Hall of Fame"}</Link>
+      </div>
+      {week?.top.length ? week.top.slice(0, 3).map((e, i) => <ChampionRow key={e.trackId} e={e} rank={i + 1} />) : (
+        <p className="px-1 py-2 text-sm text-zinc-400">{isKorean ? "이번 주 첫 승리를 기다리는 중" : "Waiting for the first win"}</p>
+      )}
+    </div>
+  );
+}
 
 function CommunityRules({ isKorean, compact = false }: { isKorean: boolean; compact?: boolean }) {
   return (
@@ -63,6 +76,9 @@ function CommunityRules({ isKorean, compact = false }: { isKorean: boolean; comp
           <li key={r.en}>{isKorean ? r.ko : r.en}</li>
         ))}
       </ol>
+      <Link href="/guide" className="mt-3 inline-block text-sm font-semibold text-arena hover:underline">
+        {isKorean ? "크리에이터 가이드 전체 보기" : "Read the full creator guide"}
+      </Link>
     </div>
   );
 }
@@ -186,7 +202,6 @@ export default function Community() {
     return list.filter((post) => isCommunityPostNew(post.createdAt));
   }, [posts, newOnly]);
 
-  const recentVisiblePosts = useMemo(() => visiblePosts.slice(0, 20), [visiblePosts]);
   const hotPosts = useMemo(
     () =>
       (posts ?? [])
@@ -306,6 +321,7 @@ export default function Community() {
                 <li key={r.en}>{isKorean ? r.ko : r.en}</li>
               ))}
             </ol>
+            <Link href="/guide" className="mt-2 inline-block text-sm font-semibold text-arena">{isKorean ? "크리에이터 가이드 보기" : "Creator guide"}</Link>
           </details>
 
           <div
@@ -442,62 +458,7 @@ export default function Community() {
                 ))}
               </ol>
             </div>
-            <div
-              className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border"
-              style={{ backgroundColor: shell.card, borderColor: shell.border }}
-            >
-              <div
-                className="flex shrink-0 items-center justify-between border-b px-4 py-3"
-                style={{ borderColor: shell.border }}
-              >
-                <p className="text-sm font-bold">{isKorean ? "최근 게시물" : "Recent posts"}</p>
-              </div>
-              <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
-                {recentVisiblePosts.length === 0 ? (
-                  <li className="px-4 py-6 text-sm" style={{ color: shell.muted }}>
-                    {newOnly
-                      ? isKorean
-                        ? "새 글이 없습니다."
-                        : "No new posts."
-                      : isKorean
-                        ? "아직 없습니다."
-                        : "Nothing yet."}
-                  </li>
-                ) : (
-                  recentVisiblePosts.map((post, idx) => {
-                    const { title } = resolveCommunityPostDisplay(post, isKorean);
-                    return (
-                      <li key={post.id}>
-                        <button
-                          type="button"
-                          onClick={() => setLocation(`/community/${post.id}`)}
-                          className="w-full px-4 py-3 text-left transition hover:bg-white/5"
-                          style={{
-                            borderTop: idx === 0 ? undefined : `1px solid ${shell.border}`,
-                          }}
-                        >
-                          <p className="line-clamp-2 text-sm font-semibold leading-snug">
-                            {isCommunityPostNew(post.createdAt) ? (
-                              <span
-                                className="mr-1.5 inline-block rounded px-1 py-0.5 align-middle text-[11px] font-black uppercase tracking-wide text-white"
-                                style={{ backgroundColor: COMMUNITY_NEW_BADGE }}
-                              >
-                                NEW
-                              </span>
-                            ) : null}
-                            {title}
-                          </p>
-                          <p className="mt-1 text-xs" style={{ color: shell.muted }}>
-                            {post.likeCount} {isKorean ? "좋아요" : "likes"} · {post.commentCount}{" "}
-                            {isKorean ? "댓글" : "comments"}
-                          </p>
-                        </button>
-                      </li>
-                    );
-                  })
-                )}
-              </ul>
-            </div>
+            <CommunityBattleRace isKorean={isKorean} />
           </div>
         </aside>
       </div>

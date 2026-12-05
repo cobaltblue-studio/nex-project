@@ -1,6 +1,17 @@
-import { Trophy, Heart, Headphones, Users, Sparkles, Clock } from "lucide-react";
+import { Trophy, Heart, Headphones, Users, Sparkles, Clock, ShieldCheck } from "lucide-react";
+import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
+
+const TRUST = [
+  { ko: "Google 로그인 1인 1표. 로그인하지 않은 표는 순위에 들어가지 않습니다.", en: "One Google sign-in, one vote. Signed-out picks never reach the ranking." },
+  { ko: "두 곡을 각각 20초 이상 들었는지 서버가 시간까지 확인한 표만 집계합니다.", en: "A vote counts only after the server confirms both 20-second previews actually took that long." },
+  { ko: "하루 배틀 수에 한도가 있고, 투표 품앗이·맞투표가 적발되면 해당 표를 뺍니다.", en: "Daily battles are capped, and detected vote swaps are removed." },
+  { ko: "운영진(NEX Studio) 곡은 다른 곡과 똑같이 배틀로 순위가 매겨지고, 표시가 붙으며, 주간 챔피언·상금 대상에서는 제외됩니다.", en: "NEX Studio (team) tracks are ranked by battles like any other, carry a label, and are excluded from champion titles and prizes." },
+  { ko: "돈으로 표·순위·배틀 대진을 살 수 없습니다. 유료 기능이 생겨도 1인 1표는 그대로입니다.", en: "Money never buys votes, rank or match-ups. Paid features will not change one person, one vote." },
+];
 
 export default function ChartMethodology() {
+  const ko = Boolean(useTranslation().i18n.language?.startsWith("ko"));
   const factors = [
     {
       icon: Trophy,
@@ -115,6 +126,19 @@ export default function ChartMethodology() {
           at least 10 battles and a win rate of 55% or higher. Promotion does not guarantee a Top 100
           position, continued placement, reach or earnings.
         </p>
+      </div>
+
+      <div id="trust" className="scroll-mt-20 rounded-2xl border border-[hsl(var(--nex-wow-teal)/0.35)] bg-[hsl(var(--nex-wow-teal)/0.08)] p-6">
+        <h2 className="flex items-center gap-2 text-lg font-bold normal-case tracking-normal text-white">
+          <ShieldCheck className="h-5 w-5 text-verdict" aria-hidden /> {ko ? "신뢰 원칙: 조작은 구조로 막습니다" : "Integrity: manipulation is blocked by design"}
+        </h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-200">
+          {TRUST.map((x) => <li key={x.en} className="break-keep">{ko ? x.ko : x.en}</li>)}
+        </ul>
+        <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+          <Link href="/hall-of-fame#rules" className="text-verdict hover:underline">{ko ? "챔피언 선정 기준" : "How champions are picked"}</Link>
+          <Link href="/guide" className="text-zinc-200 hover:text-white">{ko ? "크리에이터 가이드" : "Creator guide"}</Link>
+        </div>
       </div>
 
       <div className="border border-primary/20 bg-primary/5 rounded-sm p-8 text-center">

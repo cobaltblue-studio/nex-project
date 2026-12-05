@@ -13,6 +13,7 @@ import { CreatorNameWithBadge } from "@/components/CreatorNameWithBadge";
 import { CreatorCrest } from "@/components/CreatorCrest";
 import { crestInputsFromChartTrack } from "@/lib/creatorCrest";
 import { TrackNewBadge } from "@/components/TrackNewBadge";
+import { StudioBadge } from "@/components/ChampionBits";
 import { useTranslation } from "react-i18next";
 
 interface ChartTrack {
@@ -238,7 +239,7 @@ export function Music() {
 
                       <div className="min-w-0 flex-1">
                         <p
-                          className="text-[0.66rem] sm:text-[0.72rem] font-bold text-white tracking-wide line-clamp-2 leading-tight break-words"
+                          className="text-sm sm:text-[15px] font-bold text-white line-clamp-2 leading-snug break-words"
                           data-testid={`text-chart-title-${track.id}`}
                         >
                           <TrackNewBadge createdAt={track.createdAt} testId={`badge-new-${track.id}`} className="mr-1.5 align-middle" />
@@ -248,7 +249,7 @@ export function Music() {
                           <CreatorNameWithBadge
                             name={track.creatorName}
                             provenanceStatus={track.provenanceStatus}
-                            nameClassName="text-[11px] font-bold text-primary/70 uppercase tracking-widest"
+                            nameClassName="text-xs font-bold text-primary/80 uppercase tracking-wide"
                             testId={`text-chart-creator-${track.id}`}
                           />
                           <CreatorCrest
@@ -260,6 +261,7 @@ export function Music() {
                             })}
                             testId={`crest-chart-${track.id}`}
                           />
+                          <StudioBadge creatorId={track.creatorId} />
                         </div>
                         <div className="flex items-center gap-2 mt-1 flex-wrap md:hidden">
                           <span className="text-[7px] text-zinc-500 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">

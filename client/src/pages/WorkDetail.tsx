@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { YoutubePlayer, extractYoutubeId } from "@/components/YoutubePlayer";
 import { TrackAdminActions } from "@/components/TrackAdminActions";
 import { useTranslation } from "react-i18next";
+import { ChampionBadge, StudioBadge } from "@/components/ChampionBits";
 import { api } from "@shared/routes";
 import { buildStreamingIframeSrc, classifyStreamingSource, urlLooksLikeSunoShare } from "@/lib/streamingEmbed";
 import { usePlayableStreamingSrc } from "@/hooks/use-playable-streaming-src";
@@ -588,6 +589,13 @@ export function TrackDetail() {
                     BY {track.creatorName}
                   </p>
                 </Link>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  <ChampionBadge trackId={track.id} />
+                  <StudioBadge creatorId={(track as { creatorId?: number }).creatorId} />
+                  <Link href={`/track/${track.id}/report`} className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs font-bold text-zinc-200 hover:border-arena hover:text-white">
+                    {t("trackDetail.battleReport", { defaultValue: "Battle report" })}
+                  </Link>
+                </div>
               </motion.div>
             </AnimatePresence>
 

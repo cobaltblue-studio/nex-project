@@ -34,7 +34,8 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
       p === "/api/stats/today" ||
       p === "/api/arena/clash-night" ||
       p === "/api/battles/recent" ||
-      p === "/api/battles/genres"
+      p === "/api/battles/genres" ||
+      p === "/api/champions"
     ) {
       return true;
     }
@@ -44,6 +45,7 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
     if (/^\/api\/profiles\/\d+\/tracks$/.test(p)) return true;
     if (/^\/api\/tracks\/\d+$/.test(p)) return true;
     if (/^\/api\/tracks\/\d+\/comments$/.test(p)) return true;
+    if (/^\/api\/tracks\/\d+\/battle-report$/.test(p)) return true;
     if (/^\/api\/community\/posts\/\d+$/.test(p)) return true;
     if (/^\/api\/community\/posts\/\d+\/comments$/.test(p)) return true;
     if (

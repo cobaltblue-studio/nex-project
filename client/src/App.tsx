@@ -40,6 +40,10 @@ const About = lazy(() => import("@/pages/About"));
 const DataPolicy = lazy(() => import("@/pages/DataPolicy"));
 const ChartMethodology = lazy(() => import("@/pages/ChartMethodology"));
 const Auth = lazy(() => import("@/pages/Auth"));
+const HallOfFame = lazyNamed(() => import("@/pages/HallOfFame"), "HallOfFame");
+const BattleReport = lazyNamed(() => import("@/pages/BattleReport"), "BattleReport");
+const Guide = lazyNamed(() => import("@/pages/Guide"), "Guide");
+const Live = lazyNamed(() => import("@/pages/Live"), "Live");
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
@@ -72,7 +76,12 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/data-policy" component={DataPolicy} />
         <Route path="/chart-methodology" component={ChartMethodology} />
+        <Route path="/track/:id/report" component={BattleReport} />
         <Route path="/track/:id" component={TrackDetail} />
+        <Route path="/hall-of-fame" component={HallOfFame} />
+        <Route path="/guide" component={Guide} />
+        <Route path="/pricing" component={Guide} />
+        <Route path="/live" component={Live} />
         <Route path="/mv/:id" component={MVDetail} />
         <Route component={NotFound} />
        </Switch>

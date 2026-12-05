@@ -9,10 +9,12 @@ import { hasPublicCount } from "@/lib/displayStats";
 import { trackCoverUrl } from "@/lib/trackCover";
 import { HomeWeekBackgroundLayer } from "@/components/HomeWeekBackgroundLayer";
 import { LatestBattleCard } from "@/components/LatestBattleCard";
+import { StudioBadge, WeeklyChampionCard } from "@/components/ChampionBits";
 
 type HomeTrack = {
   id: number;
   title: string;
+  creatorId?: number | null;
   creatorName?: string | null;
   artistName?: string | null;
   genre?: string | null;
@@ -48,7 +50,7 @@ function TrackLine({ track, rank }: { track: HomeTrack; rank?: number }) {
       ) : null}
       <Cover track={track} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[15px] font-semibold text-white">{track.title}</p>
+        <p className="flex items-center gap-1.5 text-[15px] font-semibold text-white"><span className="truncate">{track.title}</span><StudioBadge creatorId={track.creatorId} /></p>
         <p className="truncate text-sm text-zinc-400">
           {track.creatorName || track.artistName}
           {track.genre ? <span className="text-zinc-400"> · {track.genre}</span> : null}
@@ -169,6 +171,10 @@ export function Home() {
               </button>
             </div>
 
+            <Link href="/guide" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-zinc-300 hover:text-arena">
+              {t("homeV2.guideLink")} <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+
             {stats.length > 0 ? (
               <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3" data-testid="widget-live-voting">
                 {stats.map((s) => (
@@ -183,6 +189,8 @@ export function Home() {
 
           <LatestBattleCard />
         </section>
+
+        <WeeklyChampionCard />
 
         {/* 2. Chart + fresh entries */}
         <section className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">

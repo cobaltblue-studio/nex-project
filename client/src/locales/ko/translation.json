@@ -155,7 +155,8 @@
       "creators": "크리에이터",
       "radio": "라디오",
       "submitTrack": "트랙 제출",
-      "adminPanel": "관리자"
+      "adminPanel": "관리자",
+      "hallOfFame": "명예의 전당"
     },
     "login": "로그인",
     "myPage": "마이페이지",
@@ -174,7 +175,9 @@
     "footerMethodology": "차트 방식",
     "footerSubmit": "트랙 제출",
     "footerContact": "문의",
-    "footerDataPolicy": "데이터 정책"
+    "footerDataPolicy": "데이터 정책",
+    "footerGuide": "크리에이터 가이드",
+    "footerPricing": "크리에이터 풀·요금제"
   },
   "adminPanel": {
     "insightsTitle": "채널 인사이트",
@@ -652,6 +655,10 @@
     "step3Body": "10번 이상 대결하고 승률 55%를 넘으면 정식 차트에 오릅니다.",
     "creatorTitle": "링크 하나로, 전 세계 리스너 앞에서 대결하세요",
     "creatorBody": "유료 노출도, 팔로워 문턱도 없습니다. 신인도 곡의 힘만으로 1위에 오를 수 있습니다.",
-    "streak": "{{n}}연승"
+    "streak": "{{n}}연승",
+    "guideLink": "처음이세요? 크리에이터 가이드 보기"
+  },
+  "trackDetail": {
+    "battleReport": "이번 주 배틀 리포트"
   }
 }

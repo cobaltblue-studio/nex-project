@@ -1,3 +1,4 @@
+import { CreatorNewsBanner } from "@/components/ChampionBits";
 import { useState, useEffect, useCallback, useMemo, Component, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -316,6 +317,7 @@ function SubmitTrackForm() {
 
   return (
     <div className="max-w-3xl mx-auto submit-track-form">
+      <div className="mb-6"><CreatorNewsBanner /></div>
       {/* Header */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-2">

@@ -132,7 +132,7 @@ export function CommunityFeedCard({
             <h3 className="text-[17px] font-semibold normal-case tracking-normal leading-snug md:text-lg" style={{ color: COMMUNITY_REDDIT_INK }}>
               {title}
             </h3>
-            <p className="mt-1.5 text-sm leading-6" style={{ color: "#C9CED8" }}>
+            <p className="mt-1.5 line-clamp-3 text-sm leading-6 md:line-clamp-4" style={{ color: "#C9CED8" }}>
               {excerpt(body)}
             </p>
           </button>
