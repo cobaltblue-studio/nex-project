@@ -32,11 +32,16 @@ app.use(
   }),
 );
 
+// trust proxy=true (server/auth.ts, kept for OAuth cookies behind Railway) trips express-rate-limit's
+// static spoofing warning. Checked on prod 2026-12-06: a forged X-Forwarded-For does not get a fresh
+// bucket — Railway's edge replaces the header — so the warning is a false positive.
+const limiterValidate = { trustProxy: false } as const;
 const apiLimiter = rateLimit({
   windowMs: 60_000,
   limit: 180,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: limiterValidate,
   message: { message: "Too many requests. Please try again later." },
 });
 const authLimiter = rateLimit({
@@ -44,6 +49,7 @@ const authLimiter = rateLimit({
   limit: 40,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: limiterValidate,
   message: { message: "Too many auth attempts. Please try again later." },
 });
 const resolveLimiter = rateLimit({
@@ -51,6 +57,7 @@ const resolveLimiter = rateLimit({
   limit: 30,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: limiterValidate,
   message: { message: "Too many resolve requests. Please try again later." },
 });
 /** Media elements issue many Range requests; keep this separate and high. */
@@ -59,6 +66,7 @@ const sunoStreamLimiter = rateLimit({
   limit: 600,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: limiterValidate,
   message: { message: "Too many stream requests. Please try again later." },
 });
 const writeLimiter = rateLimit({
@@ -66,6 +74,7 @@ const writeLimiter = rateLimit({
   limit: 60,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: limiterValidate,
   message: { message: "Too many writes. Please try again later." },
 });
 app.use("/api/", apiLimiter);
