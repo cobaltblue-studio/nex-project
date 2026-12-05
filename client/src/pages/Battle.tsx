@@ -38,6 +38,7 @@ import { prefetchPlayableStreamingEmbed, warmStreamingEmbedOrigins } from "@/lib
 import { SunoInAppPlayer } from "@/components/SunoInAppPlayer";
 import { NexiCompanion, type NexiAnchor, type NexiCue, type NexiCueType } from "@/components/NexiCompanion";
 import { useTranslation } from "react-i18next";
+import { LatestBattleCard } from "@/components/LatestBattleCard";
 import { trackShareUrl } from "@/lib/siteUrl";
 import { hasPublicCount } from "@/lib/displayStats";
 
@@ -1009,12 +1010,15 @@ export function Battle() {
           >
             {limitReached ? (
               <p className="text-lg font-bold text-zinc-300 uppercase tracking-wider" data-testid="text-daily-limit-reached">
-                Daily limit of {dailyMax} reached. Come back tomorrow.
+                {t("battle.dailyLimit", { max: dailyMax })}
               </p>
             ) : !isAuthenticated ? (
-              <div className="flex flex-col items-center gap-4 max-w-md text-center">
-                <p className="text-sm text-zinc-400">
-                  Start with Google to battle and vote. We&apos;ll return you here right after.
+              <div className="flex flex-col items-center gap-4 w-full max-w-xl text-center">
+                <div className="w-full text-left">
+                  <LatestBattleCard showJudgeButton={false} />
+                </div>
+                <p className="text-sm text-zinc-300">
+                  {t("battle.guestPrompt")}
                 </p>
                 <a
                   href={battleLoginHref}
@@ -1025,7 +1029,7 @@ export function Battle() {
                       : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.3em] rounded-xl transition-premium hover:scale-105 inline-block"
                   }
                 >
-                  START WITH GOOGLE
+                  {t("battle.guestCta")}
                 </a>
               </div>
             ) : (
@@ -1038,7 +1042,7 @@ export function Battle() {
                     : "px-10 py-5 glass-button text-primary text-sm font-bold uppercase tracking-[0.3em] rounded-xl transition-premium hover:scale-105"
                 }
               >
-                {clashNight ? t("battle.clashNightEnter") : "⚡ NOW START BATTLE ⚡"}
+                {clashNight ? t("battle.clashNightEnter") : t("battle.startNow")}
               </button>
             )}
           </motion.div>
@@ -1054,7 +1058,7 @@ export function Battle() {
           >
             <Zap className="w-8 h-8 text-primary animate-pulse" />
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-zinc-500">
-              Loading Battle…
+              {t("battle.loading")}
             </p>
           </motion.div>
         )}

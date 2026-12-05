@@ -543,7 +543,12 @@
     "clashNightPoolBadge": "Hot streak · win-streak weighted",
     "clashNightBonusBadge": "Friday win bonus +25",
     "clashNightWinBonus": "Friday bonus +{{bonus}}",
-    "clashNightEnter": "Enter Friday Clash"
+    "clashNightEnter": "Enter Friday Clash",
+    "guestPrompt": "You can listen right now. Start with Google to vote — we'll bring you right back here.",
+    "guestCta": "Start with Google to vote",
+    "startNow": "⚡ Start battle ⚡",
+    "dailyLimit": "Daily limit of {{max}} reached. Come back tomorrow.",
+    "loading": "Loading battle…"
   },
   "radio": {
     "platform": "NEX Platform",
@@ -617,5 +622,36 @@
     "confirm": "Confirm",
     "composeKoHint": "Write in Korean only — English is auto-translated before send. Use Check recipient count to preview.",
     "englishPreview": "Auto-translated English preview"
+  },
+  "homeV2": {
+    "eyebrow": "The global AI music battle chart",
+    "title": "Pick the better track.\nYour pick becomes the chart.",
+    "body": "An AI music chart ranked by head-to-head picks, not play counts. Tracks from creators worldwide face off every day.",
+    "ctaBattle": "Start a battle",
+    "ctaSubmit": "Submit your track",
+    "statPool": "Tracks in battle",
+    "battleEyebrow": "Latest face-off",
+    "battleHint": "Listen to both, then make the call",
+    "listen": "Listen",
+    "judge": "Judge this battle",
+    "guestNote": "Listening is open to everyone. Voting needs a Google sign-in.",
+    "noBattle": "No battles yet. Open the first one.",
+    "top10Title": "NEX TOP 10",
+    "top10Sub": "Today's ranking from battle wins, likes, plays and followers",
+    "viewAll": "See all",
+    "newTitle": "Fresh entries",
+    "whyTitle": "Why a battle chart?",
+    "whyBody": "Play counts can be inflated by looping. A pick between two tracks is much harder to fake. NEX weighs battle results most (50%) and publishes the full formula.",
+    "methodology": "How the ranking works",
+    "stepsTitle": "How a track climbs NEX",
+    "step1Title": "Submit",
+    "step1Body": "Share a track made with Suno, Udio and others via a YouTube or SoundCloud link.",
+    "step2Title": "Face off",
+    "step2Body": "It meets other tracks in the battle pool; listeners hear both and pick one.",
+    "step3Title": "Chart in",
+    "step3Body": "After 10+ battles with a win rate above 55%, it enters the official chart.",
+    "creatorTitle": "One link. A worldwide audience. A fair fight.",
+    "creatorBody": "No pay-to-play, no follower gates. A brand-new creator can reach #1 on the song alone.",
+    "streak": "{{n}} win streak"
   }
 }

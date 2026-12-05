@@ -1,202 +1,91 @@
-import { motion } from "framer-motion";
-import { useWorks } from "@/hooks/use-works";
-import { MusicRow } from "@/components/MusicRow";
-import { Radio, Swords, Zap, Music2, Users, TrendingUp, BarChart3, Shield, Target, ArrowRight, ChevronDown } from "lucide-react";
-import { useLocation } from "wouter";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
-import { useAuth } from "@/hooks/use-auth";
-import { BattleGuide } from "@/components/BattleGuide";
+import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { hasPublicCount } from "@/lib/displayStats";
+import { ArrowRight, Flame, ListMusic, Scale, Sparkles, Swords, Upload } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 import { useClashNight } from "@/hooks/use-clash-night";
+import { hasPublicCount } from "@/lib/displayStats";
+import { trackCoverUrl } from "@/lib/trackCover";
 import { HomeWeekBackgroundLayer } from "@/components/HomeWeekBackgroundLayer";
+import { LatestBattleCard } from "@/components/LatestBattleCard";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-50px" },
-  transition: { duration: 0.6, ease: "easeOut" },
+type HomeTrack = {
+  id: number;
+  title: string;
+  creatorName?: string | null;
+  artistName?: string | null;
+  genre?: string | null;
+  winStreak?: number | null;
+  createdAt?: string;
+  coverImageUrl?: string | null;
+  audioUrl?: string | null;
+  mvUrl?: string | null;
 };
 
-const grainySvg = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E")`;
-
-function HeroVisualizer() {
-  const svgRef = useRef<SVGSVGElement>(null);
-  const animRef = useRef<number>(0);
-  const timeRef = useRef(0);
-  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return;
-
-    const layers = [
-      { amplitude: 14, frequency: 0.008, speed: 0.012, yOffset: 0.72 },
-      { amplitude: 10, frequency: 0.012, speed: 0.018, yOffset: 0.68 },
-      { amplitude: 8, frequency: 0.018, speed: 0.024, yOffset: 0.75 },
-    ];
-
-    const draw = () => {
-      const w = svg.clientWidth || 1200;
-      const h = svg.clientHeight || 600;
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      timeRef.current += 1;
-
-      layers.forEach((layer, li) => {
-        const path = pathRefs.current[li];
-        if (!path) return;
-        const points: string[] = [];
-        const steps = Math.max(80, Math.floor(w / 8));
-        for (let i = 0; i <= steps; i++) {
-          const x = (i / steps) * w;
-          const y =
-            h * layer.yOffset +
-            Math.sin(x * layer.frequency + timeRef.current * layer.speed) * layer.amplitude +
-            Math.sin(x * layer.frequency * 1.8 + timeRef.current * layer.speed * 0.7) * layer.amplitude * 0.4;
-          points.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
-        }
-        const d = `${points.join(" ")} L${w},${h} L0,${h} Z`;
-        path.setAttribute("d", d);
-      });
-
-      animRef.current = requestAnimationFrame(draw);
-    };
-
-    animRef.current = requestAnimationFrame(draw);
-
-    return () => {
-      cancelAnimationFrame(animRef.current);
-    };
-  }, []);
-
-  return (
-    <svg
-      ref={svgRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
-      preserveAspectRatio="none"
-      data-testid="svg-hero-visualizer"
-    >
-      <defs>
-        <linearGradient id="waveGrad0" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FE9135" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#FE9135" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="waveGrad1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FE9135" stopOpacity="0.05" />
-          <stop offset="100%" stopColor="#FE9135" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="waveGrad2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FE9135" stopOpacity="0.03" />
-          <stop offset="100%" stopColor="#FE9135" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[0, 1, 2].map((i) => (
-        <path
-          key={i}
-          ref={(el) => { pathRefs.current[i] = el; }}
-          fill={`url(#waveGrad${i})`}
-          style={{ filter: "blur(1px)" }}
-        />
-      ))}
-    </svg>
+function Cover({ track, size = "h-12 w-12" }: { track: HomeTrack; size?: string }) {
+  const [broken, setBroken] = useState(false);
+  const src = trackCoverUrl(track);
+  return src && !broken ? (
+    <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} className={`${size} shrink-0 rounded-lg object-cover bg-zinc-900`} />
+  ) : (
+    <div className={`${size} shrink-0 rounded-lg bg-gradient-to-br from-[hsl(var(--nex-wow-teal)/0.35)] to-[hsl(var(--nex-wow-violet)/0.35)]`} />
   );
 }
 
-function LiveVotingWidget({
-  todayStats,
-}: {
-  todayStats?: {
-    totalVotesToday?: number;
-    battlesPlayedToday?: number;
-    tracksInPool?: number;
-    newTracksToday?: number;
-  };
-}) {
+function TrackLine({ track, rank }: { track: HomeTrack; rank?: number }) {
   const { t } = useTranslation();
-
-  const statVal = (n?: number) => (hasPublicCount(n) ? String(n) : "—");
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.35, duration: 0.5 }}
-      className="relative z-10 mx-auto mt-5 md:mt-6 w-full max-w-2xl px-4"
-      data-testid="widget-live-voting"
-      data-arena-pulse="ember"
+    <Link
+      href={`/track/${track.id}`}
+      className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-white/5"
+      data-testid={`home-track-${track.id}`}
     >
-      <div
-        className="nex-arena-pulse-card rounded-xl p-5 md:p-6 border"
-        style={{
-          background: "rgba(0, 0, 0, 0.55)",
-          backdropFilter: "blur(14px)",
-        }}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.3em] text-zinc-300">
-            {t("home.liveVotingTrends")}
-          </span>
-          <span
-            className="flex items-center gap-1.5"
-            data-testid="badge-live"
-            aria-label={t("home.arenaPulseLive")}
-          >
-            <span className="nex-arena-pulse-dot" aria-hidden />
-            <span className="nex-arena-pulse-live text-[9px] md:text-[10px] font-black uppercase tracking-widest">
-              {t("home.live")}
-            </span>
-          </span>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-          <div className="rounded-lg border border-white/10 bg-black/40 py-3 px-2">
-            <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-zinc-500 mb-1">{t("home.votesToday")}</p>
-            <p className="text-lg md:text-xl font-display font-bold text-white">{statVal(todayStats?.totalVotesToday)}</p>
-          </div>
-          <div className="rounded-lg border border-white/10 bg-black/40 py-3 px-2">
-            <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-zinc-500 mb-1">{t("home.battlesToday")}</p>
-            <p className="text-lg md:text-xl font-display font-bold text-white">{statVal(todayStats?.battlesPlayedToday)}</p>
-          </div>
-          <div className="rounded-lg border border-white/10 bg-black/40 py-3 px-2">
-            <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-zinc-500 mb-1">{t("home.poolTracks")}</p>
-            <p className="text-lg md:text-xl font-display font-bold text-white">{statVal(todayStats?.tracksInPool)}</p>
-          </div>
-          <div className="rounded-lg border border-white/10 bg-black/40 py-3 px-2">
-            <p className="text-[9px] md:text-[10px] uppercase tracking-widest text-zinc-500 mb-1">{t("home.newToday")}</p>
-            <p className="text-lg md:text-xl font-display font-bold text-white">{statVal(todayStats?.newTracksToday)}</p>
-          </div>
-        </div>
+      {rank !== undefined ? (
+        <span className={`w-7 shrink-0 text-center font-display text-lg font-bold ${rank <= 3 ? "text-arena" : "text-zinc-300"}`}>
+          {rank}
+        </span>
+      ) : null}
+      <Cover track={track} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[15px] font-semibold text-white">{track.title}</p>
+        <p className="truncate text-sm text-zinc-400">
+          {track.creatorName || track.artistName}
+          {track.genre ? <span className="text-zinc-500"> · {track.genre}</span> : null}
+        </p>
       </div>
-    </motion.div>
+      {track.winStreak && track.winStreak >= 2 ? (
+        <span className="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-full bg-[hsl(var(--nex-wow-ember)/0.15)] px-2 py-0.5 text-xs font-semibold text-arena">
+          <Flame className="h-3 w-3" aria-hidden /> {t("homeV2.streak", { n: track.winStreak })}
+        </span>
+      ) : null}
+    </Link>
+  );
+}
+
+function SectionHead({ icon, title, sub, href, linkLabel }: { icon: React.ReactNode; title: string; sub?: string; href?: string; linkLabel?: string }) {
+  return (
+    <div className="mb-3 flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <h2 className="flex items-center gap-2 text-xl font-bold normal-case tracking-normal text-white">
+          {icon} {title}
+        </h2>
+        {sub ? <p className="mt-1 text-sm text-zinc-400">{sub}</p> : null}
+      </div>
+      {href ? (
+        <Link href={href} className="mt-1 inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-zinc-300 hover:text-arena">
+          {linkLabel} <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      ) : null}
+    </div>
   );
 }
 
 export function Home() {
   const { t } = useTranslation();
-  const { active: clashNight } = useClashNight();
-  const { data: tracks, isLoading } = useWorks();
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
-  const [scrollY, setScrollY] = useState(0);
-  const heroVisualizerRef = useRef<HTMLDivElement>(null);
-
-  const goSubmitTrack = () => {
-    if (!isAuthenticated) {
-      setLocation(`/auth?returnTo=${encodeURIComponent("/submit-track")}`);
-      return;
-    }
-    setLocation("/submit-track");
-  };
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const { data: recentBattle } = useQuery<any>({
-    queryKey: ["/api/battles/recent"],
-  });
+  const { active: clashNight } = useClashNight();
 
   const { data: todayStats } = useQuery<any>({
     queryKey: ["/api/stats/today"],
@@ -204,389 +93,174 @@ export function Home() {
     staleTime: 15_000,
   });
 
-  const trending = (tracks || [])
+  // Same source as /music so the home TOP 10 always matches the full chart.
+  const { data: chart } = useQuery<HomeTrack[]>({
+    queryKey: ["/api/tracks", "v3", "rankingScore", 100, "audio", "status-CHART", ""],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const res = await fetch("/api/tracks?sortBy=rankingScore&limit=100&trackType=audio&status=CHART");
+      if (!res.ok) throw new Error("Failed to fetch chart");
+      return res.json();
+    },
+  });
+
+  const { data: fresh } = useQuery<HomeTrack[]>({
+    queryKey: ["/api/tracks/new", "v5", ""],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const res = await fetch("/api/tracks/new");
+      if (!res.ok) throw new Error("Failed to fetch new tracks");
+      return res.json();
+    },
+  });
+
+  const top10 = (chart ?? []).slice(0, 10);
+  const freshest = (fresh ?? [])
     .slice()
-    .sort((a: any, b: any) => (b.rankingScore || 0) - (a.rankingScore || 0))
+    .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
     .slice(0, 5);
 
+  const goSubmit = () =>
+    setLocation(isAuthenticated ? "/submit-track" : `/auth?returnTo=${encodeURIComponent("/submit-track")}`);
+
+  const stats = [
+    { key: "votes", label: t("home.votesToday"), value: todayStats?.totalVotesToday },
+    { key: "battles", label: t("home.battlesToday"), value: todayStats?.battlesPlayedToday },
+    { key: "pool", label: t("homeV2.statPool"), value: todayStats?.tracksInPool },
+  ].filter((s) => hasPublicCount(s.value));
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="relative space-y-24 md:space-y-32 pb-24 md:pb-32"
-      data-testid="home-page"
-    >
+    <div className="relative pb-20" data-testid="home-page">
       <HomeWeekBackgroundLayer />
+      {/* Scrim: keeps the week artwork as atmosphere while every line of text stays readable. */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-[1] bg-[linear-gradient(180deg,rgba(6,7,12,0.55)_0%,rgba(6,7,12,0.88)_45%,rgba(6,7,12,0.96)_100%)]"
+      />
 
-      <div className="relative z-10 px-6 md:px-12 max-w-7xl mx-auto">
-      <section
-        className="relative text-center overflow-hidden flex flex-col hero-section-responsive"
-        style={{ minHeight: "auto", height: "auto", paddingTop: "2rem", paddingBottom: "1.25rem", gap: "0.5rem" }}
-        data-testid="section-hero"
-      >
-        <div
-          className="absolute inset-0 pointer-events-none opacity-20"
-          style={{ backgroundImage: grainySvg, backgroundRepeat: "repeat", backgroundSize: "256px 256px" }}
-        />
-        {/* W4 — one ink Arena glow layer (not site-wide neon) */}
-        <div
-          className="nex-home-arena-glow absolute inset-0 pointer-events-none"
-          data-testid="home-arena-glow"
-          aria-hidden
-        />
+      <div className="relative z-10 mx-auto max-w-6xl space-y-14 px-4 pt-6 md:px-8 md:pt-10">
+        {/* 1. Hero: promise + the live product side by side */}
+        <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr]" data-testid="section-hero">
+          <div>
+            <p className="text-sm font-bold tracking-wide text-arena">{t("homeV2.eyebrow")}</p>
+            <h1 className="mt-3 whitespace-pre-line break-keep text-[1.85rem] sm:text-4xl font-black normal-case leading-tight tracking-tight text-white md:text-5xl">
+              {t("homeV2.title")}
+            </h1>
+            <p className="mt-4 max-w-xl break-keep text-base leading-relaxed text-zinc-300 md:text-lg">{t("homeV2.body")}</p>
 
-        <div
-          ref={heroVisualizerRef}
-          style={{ transform: `translateY(${scrollY * 0.08}px)` }}
-          className="absolute inset-0 pointer-events-none opacity-20"
-          aria-hidden
-        >
-          <div className="absolute inset-0" style={{ clipPath: "inset(52% 0 0 0)" }}>
-            <HeroVisualizer />
-          </div>
-        </div>
-
-        <motion.div {...fadeUp} className="relative z-10">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.5em] text-arena/70 mb-3">
-            {t("home.heroEyebrow")}
-          </p>
-          <h1 className="nex-hero-wordmark" data-testid="home-hero-wordmark">
-            NEX
-          </h1>
-          <p className="text-arena font-bold tracking-[0.4em] text-sm uppercase mt-2 md:mt-6">
-            {t("home.heroSubtitle")}
-          </p>
-          <p className="hidden md:block text-zinc-400 text-base md:text-lg max-w-2xl mx-auto mt-8 leading-relaxed normal-case font-light">
-            {t("home.heroBody")}
-          </p>
-        </motion.div>
-
-        <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.2 }} className="relative z-10">
-          <div className="flex flex-nowrap justify-center gap-3 pt-2 md:pt-6">
-            <button
-              onClick={() => setLocation("/battle")}
-              data-testid="button-start-battle"
-              className={
-                clashNight
-                  ? "px-5 py-2.5 bg-arena text-[hsl(var(--nex-on-wow))] cta-arena-glow font-bold text-xs uppercase tracking-widest transition-premium rounded-full border border-[hsl(var(--nex-wow-ember)/0.45)]"
-                  : "px-5 py-2.5 glass-button text-arena font-bold text-xs uppercase tracking-widest transition-premium rounded-xl hover:shadow-[0_0_25px_hsla(28,99%,60%,0.35)]"
-              }
-              style={clashNight ? undefined : { animation: "cta-breathe 4s ease-in-out infinite" }}
-            >
-              {clashNight ? t("home.clashNightEnter") : t("home.startBattle")}
-            </button>
-            <button
-              onClick={goSubmitTrack}
-              data-testid="button-submit-track"
-              className="px-5 py-2.5 glass-button-outline text-white text-xs uppercase tracking-widest transition-premium rounded-xl hover:text-arena hover:scale-[1.02] hover:shadow-[0_0_25px_hsla(28,99%,60%,0.35)]"
-            >
-              {t("home.submitTrack")}
-            </button>
-            <button
-              onClick={() => setLocation("/radio")}
-              data-testid="button-radio"
-              className="px-5 py-2.5 glass-button-outline text-white flex items-center gap-1.5 text-xs uppercase tracking-widest transition-premium rounded-xl hover:text-arena hover:scale-[1.02] hover:shadow-[0_0_25px_hsla(28,99%,60%,0.35)]"
-            >
-              <Radio size={13} />
-              {t("home.radio")}
-            </button>
-          </div>
-          {clashNight ? (
-            <div className="flex justify-center mt-3" data-testid="home-clash-night-chip">
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setLocation("/battle")}
-                className="nex-home-clash-night-chip"
+                className="inline-flex items-center gap-2 rounded-xl bg-arena px-6 py-3 text-base font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110"
+                data-testid="button-start-battle"
               >
-                <span className="nex-home-clash-night-chip-dot" aria-hidden />
-                {t("home.clashNightChip")}
+                <Swords className="h-5 w-5" aria-hidden />
+                {clashNight ? t("home.clashNightEnter") : t("homeV2.ctaBattle")}
+              </button>
+              <button
+                type="button"
+                onClick={goSubmit}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-base font-semibold text-white hover:bg-white/10"
+                data-testid="button-submit-track"
+              >
+                <Upload className="h-5 w-5" aria-hidden />
+                {t("homeV2.ctaSubmit")}
               </button>
             </div>
-          ) : null}
-        </motion.div>
 
-        <LiveVotingWidget todayStats={todayStats} />
+            {stats.length > 0 ? (
+              <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3" data-testid="widget-live-voting">
+                {stats.map((s) => (
+                  <div key={s.key}>
+                    <dt className="text-xs text-zinc-400">{s.label}</dt>
+                    <dd className="font-display text-2xl font-bold text-white">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.6 }}
-          className="relative z-10 flex flex-col items-center justify-center w-full hero-bottom-row mt-5 pb-2"
-          data-testid="scroll-guide"
+          <LatestBattleCard />
+        </section>
+
+        {/* 2. Chart + fresh entries */}
+        <section className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <div className="rounded-2xl border border-white/10 bg-zinc-950/70 p-4 md:p-5" data-testid="section-trending-today">
+            <SectionHead
+              icon={<ListMusic className="h-5 w-5 text-arena" aria-hidden />}
+              title={t("homeV2.top10Title")}
+              sub={t("homeV2.top10Sub")}
+              href="/music"
+              linkLabel={t("homeV2.viewAll")}
+            />
+            <div>
+              {top10.map((track, i) => (
+                <TrackLine key={track.id} track={track} rank={i + 1} />
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <div className="rounded-2xl border border-white/10 bg-zinc-950/70 p-4 md:p-5">
+              <SectionHead
+                icon={<Sparkles className="h-5 w-5 text-verdict" aria-hidden />}
+                title={t("homeV2.newTitle")}
+                href="/new"
+                linkLabel={t("homeV2.viewAll")}
+              />
+              {freshest.map((track) => (
+                <TrackLine key={track.id} track={track} />
+              ))}
+            </div>
+
+            <div className="rounded-2xl border border-[hsl(var(--nex-wow-teal)/0.35)] bg-[hsl(var(--nex-wow-teal)/0.08)] p-5" data-testid="section-why-battle">
+              <h2 className="flex items-center gap-2 text-lg font-bold normal-case tracking-normal text-white">
+                <Scale className="h-5 w-5 text-verdict" aria-hidden /> {t("homeV2.whyTitle")}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{t("homeV2.whyBody")}</p>
+              <Link href="/chart-methodology" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-verdict hover:underline">
+                {t("homeV2.methodology")} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. How a track climbs */}
+        <section data-testid="section-battle-system">
+          <h2 className="mb-5 text-xl font-bold normal-case tracking-normal text-white">{t("homeV2.stepsTitle")}</h2>
+          <ol className="grid gap-4 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="rounded-2xl border border-white/10 bg-zinc-950/70 p-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[hsl(var(--nex-wow-ember)/0.15)] font-display text-lg font-bold text-arena">
+                  {n}
+                </span>
+                <p className="mt-3 text-base font-semibold text-white">{t(`homeV2.step${n}Title`)}</p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-400">{t(`homeV2.step${n}Body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* 4. Creator call */}
+        <section
+          className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-[hsl(var(--nex-wow-ember)/0.35)] bg-[linear-gradient(120deg,hsl(var(--nex-wow-ember)/0.14),hsl(var(--nex-wow-violet)/0.12))] p-6 md:flex-row md:items-center md:p-8"
+          data-testid="section-cta"
         >
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold normal-case tracking-normal text-white">{t("homeV2.creatorTitle")}</h2>
+            <p className="mt-2 text-base text-zinc-300">{t("homeV2.creatorBody")}</p>
+          </div>
           <button
             type="button"
-            onClick={() => {
-              document
-                .querySelector('[data-testid="section-platform-concept"]')
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-            className="nex-home-discover-more"
-            aria-label={t("home.discoverMore")}
-          >
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              className="inline-flex items-center justify-center gap-2"
-            >
-              <span>{t("home.discoverMore")}</span>
-              <ChevronDown className="w-5 h-5 shrink-0" aria-hidden />
-            </motion.span>
-          </button>
-        </motion.div>
-      </section>
-
-      <BattleGuide />
-
-      <motion.section className="max-w-4xl mx-auto px-6" data-testid="section-platform-concept" {...fadeUp}>
-        <div className="text-center space-y-5 mb-16">
-          <p className="text-[9px] font-bold uppercase tracking-[0.5em] text-arena/70">{t("home.whatIsNexEyebrow")}</p>
-          <h2 className="nex-ember-lead-title text-xl md:text-5xl">
-            {t("home.billboardTitle")}
-          </h2>
-          <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto normal-case font-light">
-            {t("home.billboardBody")}
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="premium-card p-8 space-y-4 transition-premium" data-testid="card-concept-credibility">
-            <Shield className="w-7 h-7 text-verdict" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.credibilityTitle")}</h3>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.credibilityBody")}
-            </p>
-          </div>
-          <div className="premium-card p-8 space-y-4 transition-premium" data-testid="card-concept-discovery">
-            <Target className="w-7 h-7 text-verdict" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.discoveryTitle")}</h3>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.discoveryBody")}
-            </p>
-          </div>
-          <div className="premium-card p-8 space-y-4 transition-premium" data-testid="card-concept-transparency">
-            <BarChart3 className="w-7 h-7 text-verdict" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.transparencyTitle")}</h3>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.transparencyBody")}
-            </p>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section className="max-w-4xl mx-auto px-6" data-testid="section-battle-system" {...fadeUp}>
-        <div className="text-center space-y-5 mb-16">
-          <p className="text-[9px] font-bold uppercase tracking-[0.5em] text-arena/70">{t("home.engineEyebrow")}</p>
-          <h2 className="nex-ember-lead-title text-xl md:text-5xl">
-            {t("home.battleRankingsTitle")}
-          </h2>
-          <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto normal-case font-light">
-            {t("home.battleRankingsBody")}
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-4 gap-8 text-center">
-          <div className="premium-card p-7 space-y-4 transition-premium">
-            <div className="w-12 h-12 rounded-xl bg-verdict/10 border border-verdict/30 flex items-center justify-center text-verdict text-lg font-display font-bold mx-auto">1</div>
-            <p className="text-[10px] font-bold text-white uppercase tracking-widest">{t("home.stepSubmitTitle")}</p>
-            <p className="text-[9px] text-zinc-600 normal-case leading-relaxed">
-              {t("home.stepSubmitBody")}
-            </p>
-          </div>
-          <div className="premium-card p-7 space-y-4 transition-premium">
-            <div className="w-12 h-12 rounded-xl bg-verdict/10 border border-verdict/30 flex items-center justify-center text-verdict text-lg font-display font-bold mx-auto">2</div>
-            <p className="text-[10px] font-bold text-white uppercase tracking-widest">{t("home.stepBattleTitle")}</p>
-            <p className="text-[9px] text-zinc-600 normal-case leading-relaxed">
-              {t("home.stepBattleBody")}
-            </p>
-          </div>
-          <div className="premium-card p-7 space-y-4 transition-premium">
-            <div className="w-12 h-12 rounded-xl bg-verdict/10 border border-verdict/30 flex items-center justify-center text-verdict text-lg font-display font-bold mx-auto">3</div>
-            <p className="text-[10px] font-bold text-white uppercase tracking-widest">{t("home.stepRiseTitle")}</p>
-            <p className="text-[9px] text-zinc-600 normal-case leading-relaxed">
-              {t("home.stepRiseBody")}
-            </p>
-          </div>
-          <div className="premium-card p-7 space-y-4 transition-premium">
-            <div className="w-12 h-12 rounded-xl bg-verdict/10 border border-verdict/30 flex items-center justify-center text-verdict text-lg font-display font-bold mx-auto">4</div>
-            <p className="text-[10px] font-bold text-white uppercase tracking-widest">{t("home.stepChartTitle")}</p>
-            <p className="text-[9px] text-zinc-600 normal-case leading-relaxed">
-              {t("home.stepChartBody")}
-            </p>
-          </div>
-        </div>
-
-        {recentBattle ? (
-          <div className="premium-card p-10 mt-12" data-testid="section-live-battle-arena">
-            <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-arena/70 text-center mb-8">
-              {t("home.liveBattleEyebrow")}
-            </p>
-            <div className="flex md:flex-row flex-col items-center justify-center gap-4 md:gap-8">
-              <div className="flex-1 md:text-right text-center">
-                <p className="text-[0.7rem] font-bold text-white uppercase tracking-wider break-words whitespace-normal leading-tight" data-testid="text-battle-arena-track-a">
-                  {recentBattle.trackA?.title || t("home.trackAFallback")}
-                </p>
-                <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">
-                  {recentBattle.trackA?.creatorName || t("home.creatorFallback")}
-                </p>
-              </div>
-              <div className="shrink-0 self-center">
-                <span className="text-3xl font-display font-black italic text-verdict neon-text" data-testid="text-battle-vs">VS</span>
-              </div>
-              <div className="flex-1 md:text-left text-center">
-                <p className="text-[0.7rem] font-bold text-white uppercase tracking-wider break-words whitespace-normal leading-tight" data-testid="text-battle-arena-track-b">
-                  {recentBattle.trackB?.title || t("home.trackBFallback")}
-                </p>
-                <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">
-                  {recentBattle.trackB?.creatorName || t("home.creatorFallback")}
-                </p>
-              </div>
-            </div>
-            <div className="text-center mt-8">
-              <button
-                onClick={() => setLocation("/battle")}
-                data-testid="button-vote-now"
-                className="px-10 py-4 glass-button text-arena font-bold text-sm uppercase tracking-widest transition-premium rounded-xl"
-              >
-                <Zap className="w-4 h-4 inline mr-2" />
-                {t("home.voteNow")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="premium-card border-dashed p-10 text-center mt-12" data-testid="section-live-battle-arena">
-            <p className="text-zinc-500 text-sm mb-6">{t("home.noActiveBattles")}</p>
-            <button
-              onClick={() => setLocation("/battle")}
-              data-testid="button-start-first-battle"
-              className="px-8 py-4 glass-button text-arena font-bold text-sm uppercase tracking-widest transition-premium rounded-xl"
-            >
-              {t("home.startABattle")}
-            </button>
-          </div>
-        )}
-      </motion.section>
-
-      <motion.section className="max-w-4xl mx-auto px-6" data-testid="section-creator-ecosystem" {...fadeUp}>
-        <div className="text-center space-y-5 mb-16">
-          <p className="text-[9px] font-bold uppercase tracking-[0.5em] text-arena/70">{t("home.forCreatorsEyebrow")}</p>
-          <h2 className="nex-ember-lead-title text-xl md:text-5xl">
-            {t("home.ecosystemTitle")}
-          </h2>
-          <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto normal-case font-light">
-            {t("home.ecosystemBody")}
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="premium-card p-8 space-y-5 transition-premium">
-            <div className="flex items-center gap-3">
-              <TrendingUp className="w-6 h-6 text-verdict" />
-              <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.meritTitle")}</h3>
-            </div>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.meritBody")}
-            </p>
-          </div>
-          <div className="premium-card p-8 space-y-5 transition-premium">
-            <div className="flex items-center gap-3">
-              <Users className="w-6 h-6 text-verdict" />
-              <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.audienceTitle")}</h3>
-            </div>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.audienceBody")}
-            </p>
-          </div>
-          <div className="premium-card p-8 space-y-5 transition-premium">
-            <div className="flex items-center gap-3">
-              <Music2 className="w-6 h-6 text-verdict" />
-              <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.profilesTitle")}</h3>
-            </div>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.profilesBody")}
-            </p>
-          </div>
-          <div className="premium-card p-8 space-y-5 transition-premium">
-            <div className="flex items-center gap-3">
-              <Swords className="w-6 h-6 text-verdict" />
-              <h3 className="text-sm font-bold text-white uppercase tracking-widest">{t("home.streaksTitle")}</h3>
-            </div>
-            <p className="text-[11px] text-zinc-500 leading-relaxed normal-case">
-              {t("home.streaksBody")}
-            </p>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section className="max-w-4xl mx-auto px-6" data-testid="section-trending-today" {...fadeUp}>
-        <div className="text-center space-y-5 mb-16">
-          <p className="text-[9px] font-bold uppercase tracking-[0.5em] text-arena/70">{t("home.trendingEyebrow")}</p>
-          <h2 className="nex-ember-lead-title text-base md:text-5xl">
-            {t("home.trendingTitle")}
-          </h2>
-          <p className="text-zinc-500 text-xs uppercase tracking-[0.3em]">
-            {t("home.trendingSub")}
-          </p>
-        </div>
-
-        <div className="space-y-3">
-          {!isLoading &&
-            trending.map((track: any, idx: number) => (
-              <MusicRow key={track.id} track={track} rank={idx + 1} />
-            ))}
-        </div>
-
-        {trending.length > 0 && (
-          <div className="text-center mt-10">
-            <button
-              onClick={() => setLocation("/music")}
-              data-testid="button-view-full-chart"
-              className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 hover:text-arena transition-premium glass-button-outline px-8 py-3 rounded-xl"
-            >
-              {t("home.viewFullChart")} <ArrowRight className="w-3 h-3 inline ml-1" />
-            </button>
-          </div>
-        )}
-      </motion.section>
-
-      <motion.section className="text-center space-y-10 pt-12 px-6" data-testid="section-cta" {...fadeUp}>
-        <div className="space-y-5">
-          <p className="text-[9px] font-bold uppercase tracking-[0.5em] text-arena/70">{t("home.joinEyebrow")}</p>
-          <h2 className="nex-ember-lead-title text-xl md:text-5xl">
-            {t("home.ctaTitle")}
-          </h2>
-          <p className="text-zinc-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed normal-case font-light">
-            {t("home.ctaBody")}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-9">
-          <button
-            onClick={goSubmitTrack}
+            onClick={goSubmit}
+            className="shrink-0 rounded-xl bg-white px-6 py-3 text-base font-bold text-zinc-950 hover:bg-zinc-200"
             data-testid="button-submit-your-track"
-            className="px-10 py-5 glass-button text-arena font-bold text-sm uppercase tracking-widest transition-premium rounded-xl"
           >
-            {t("home.submitYourTrack")}
+            {t("homeV2.ctaSubmit")}
           </button>
-          <button
-            onClick={() => setLocation("/battle")}
-            data-testid="button-cta-battle"
-            className="px-10 py-5 glass-button text-arena font-bold text-sm uppercase tracking-widest transition-premium rounded-xl"
-            style={{ borderColor: "hsla(282, 100%, 50%, 0.3)", background: "hsla(282, 100%, 50%, 0.08)" }}
-          >
-            {t("home.enterBattleArena")}
-          </button>
-          <button
-            onClick={() => setLocation("/about")}
-            data-testid="button-learn-how-nex-works"
-            className="px-10 py-5 glass-button-outline text-white font-bold text-sm uppercase tracking-widest transition-premium rounded-xl hover:text-arena"
-          >
-            {t("home.learnMore")}
-          </button>
-        </div>
-      </motion.section>
-
+        </section>
       </div>
-    </motion.div>
+    </div>
   );
 }

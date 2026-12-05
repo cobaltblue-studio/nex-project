@@ -543,7 +543,12 @@
     "clashNightPoolBadge": "급등·연승 가중 매치",
     "clashNightBonusBadge": "금요 승 보너스 +25",
     "clashNightWinBonus": "금요 보너스 +{{bonus}}",
-    "clashNightEnter": "금요일 클래시 입장"
+    "clashNightEnter": "금요일 클래시 입장",
+    "guestPrompt": "지금 바로 들어볼 수 있어요. 투표는 Google로 시작한 뒤에 할 수 있고, 끝나면 이 화면으로 돌아옵니다.",
+    "guestCta": "Google로 시작하고 투표하기",
+    "startNow": "⚡ 배틀 시작 ⚡",
+    "dailyLimit": "오늘 배틀 {{max}}회를 모두 했어요. 내일 다시 만나요.",
+    "loading": "배틀 불러오는 중…"
   },
   "radio": {
     "platform": "NEX 플랫폼",
@@ -617,5 +622,36 @@
     "confirm": "확인",
     "composeKoHint": "한국어만 작성하면 영어는 발송 전 자동 번역됩니다. 「수신자 수 확인」으로 영문 미리보기를 볼 수 있습니다.",
     "englishPreview": "자동 번역된 영문 미리보기"
+  },
+  "homeV2": {
+    "eyebrow": "글로벌 AI 음악 배틀 차트",
+    "title": "둘 중 더 좋은 곡을 고르세요.\n그 선택이 차트가 됩니다.",
+    "body": "재생 수 대신 1:1 대결로 순위를 매기는 AI 음악 차트. 전 세계 크리에이터의 곡이 매일 맞붙습니다.",
+    "ctaBattle": "지금 배틀하기",
+    "ctaSubmit": "내 곡 올리기",
+    "statPool": "대결 중인 곡",
+    "battleEyebrow": "최근 대결",
+    "battleHint": "두 곡을 들어보고 직접 판정하세요",
+    "listen": "듣기",
+    "judge": "내가 판정하기",
+    "guestNote": "듣기는 로그인 없이, 투표는 Google로 시작한 뒤에 할 수 있어요",
+    "noBattle": "아직 대결이 없습니다. 첫 대결을 열어 보세요.",
+    "top10Title": "NEX TOP 10",
+    "top10Sub": "배틀 승률·좋아요·재생·팔로워로 매긴 오늘의 순위",
+    "viewAll": "전체 보기",
+    "newTitle": "새로 올라온 곡",
+    "whyTitle": "왜 배틀 차트인가요?",
+    "whyBody": "재생 수는 반복 재생으로 부풀릴 수 있습니다. 하지만 두 곡 중 하나를 고르는 선택은 부풀리기 어렵습니다. NEX는 배틀 성과를 가장 큰 신호(50%)로 쓰고, 계산 방식을 모두 공개합니다.",
+    "methodology": "순위 계산 방식 보기",
+    "stepsTitle": "NEX에서 순위가 만들어지는 법",
+    "step1Title": "곡 올리기",
+    "step1Body": "Suno·Udio 등으로 만든 곡을 YouTube 또는 SoundCloud 링크로 올립니다.",
+    "step2Title": "1:1 대결",
+    "step2Body": "배틀 풀에서 다른 곡과 맞붙고, 리스너가 두 곡을 듣고 한 곡을 고릅니다.",
+    "step3Title": "차트인",
+    "step3Body": "10번 이상 대결하고 승률 55%를 넘으면 정식 차트에 오릅니다.",
+    "creatorTitle": "링크 하나로, 전 세계 리스너 앞에서 대결하세요",
+    "creatorBody": "유료 노출도, 팔로워 문턱도 없습니다. 신인도 곡의 힘만으로 1위에 오를 수 있습니다.",
+    "streak": "{{n}}연승"
   }
 }
