@@ -24,7 +24,7 @@ export function normalizeTrackProvenanceStatus(raw: string | null | undefined): 
 }
 
 /** Max simultaneously active (non-archived) tracks per creator. */
-export const MAX_ACTIVE_TRACKS_PER_CREATOR = 2;
+export const MAX_ACTIVE_TRACKS_PER_CREATOR = 5;
 /** Minimum lifetime before a creator can archive/replace a track. */
 export const MIN_ACTIVE_HOURS = 48;
 /** Cooldown after archiving before submitting a new active track. */

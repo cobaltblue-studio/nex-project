@@ -260,8 +260,8 @@ async function assertCreatorCanPublishAnotherTrack(req: any, res: any, creatorPr
     res.status(409).json({
       code: "ACTIVE_TRACK_LIMIT",
       message: apiMsg(
-        "1인당 최대 제출곡은 2곡입니다. 건투를 빕니다",
-        "You can have at most 2 active tracks. Good luck out there!",
+        `1인당 최대 제출곡은 ${MAX_ACTIVE_TRACKS_PER_CREATOR}곡입니다. 건투를 빕니다`,
+        `You can have at most ${MAX_ACTIVE_TRACKS_PER_CREATOR} active tracks. Good luck out there!`,
       ),
     });
     return false;
