@@ -146,7 +146,18 @@ export function Home() {
           <div>
             <p className="text-sm font-bold tracking-wide text-arena">{t("homeV2.eyebrow")}</p>
             <h1 className="mt-3 whitespace-pre-line break-keep text-[1.85rem] sm:text-4xl font-black normal-case leading-tight tracking-tight text-white md:text-5xl">
-              {t("homeV2.title")}
+              {/* Brand rule (founder, 2026-12-06): the hero headline's final period is always orange. */}
+              {(() => {
+                const title = t("homeV2.title");
+                return title.endsWith(".") ? (
+                  <>
+                    {title.slice(0, -1)}
+                    <span className="text-arena">.</span>
+                  </>
+                ) : (
+                  title
+                );
+              })()}
             </h1>
             <p className="mt-4 max-w-xl break-keep text-base leading-relaxed text-zinc-300 md:text-lg">{t("homeV2.body")}</p>
 
