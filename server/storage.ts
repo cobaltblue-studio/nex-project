@@ -2448,17 +2448,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getRisingTracks(q?: string): Promise<any[]> {
-    const eligibleSql = inArray(tracks.status, [...BATTLE_AND_NEW_AUDIO_STATUSES]);
-
-    const top100Rows = await db
-      .select({ id: tracks.id })
-      .from(tracks)
-      .where(
-        and(eligibleSql, eq(tracks.trackType, "audio"), eq(tracks.isDeleted, false)),
-      )
-      .orderBy(desc(tracks.rankingScore))
-      .limit(100);
-    const top100Ids = top100Rows.map((t) => t.id);
+    // Rising = eligible audio tracks that have not reached the chart yet, ordered by plays.
+    const eligibleSql = and(
+      inArray(tracks.status, BATTLE_AND_NEW_AUDIO_STATUSES.filter((st) => st !== "CHART")),
+      eq(tracks.isDeleted, false),
+    )!;
 
     const conds = [eligibleSql, eq(tracks.trackType, "audio")];
     const qNorm = typeof q === "string" ? q.trim().toLowerCase() : "";
@@ -2473,10 +2467,6 @@ export class DatabaseStorage implements IStorage {
         )`,
       );
     }
-    if (top100Ids.length > 0) {
-      conds.push(notInArray(tracks.id, top100Ids));
-    }
-
     const rows = await db
       .select({ track: tracks, creator: profiles, metrics: trackMetrics })
       .from(tracks)

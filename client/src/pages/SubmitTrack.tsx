@@ -333,8 +333,11 @@ function SubmitTrackForm() {
         <h1 className="text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-white neon-text-strong neon-text-green">
           SUBMIT TRACK
         </h1>
-        <p className="text-zinc-400 text-sm mt-2">
-          AI-generated music · Verified through Battle
+        <p
+          className="mt-3 rounded-sm border border-[hsl(var(--nex-wow-teal)/0.45)] bg-[hsl(var(--nex-wow-teal)/0.1)] p-3 text-sm font-bold leading-relaxed text-zinc-100 normal-case break-keep"
+          data-testid="text-submit-ai-only"
+        >
+          {t("submitTrack.aiOnlyNotice")}
         </p>
         <p className="text-xs text-zinc-400 mt-3 leading-relaxed normal-case">
           {t("submitTrack.adminBlurb")}

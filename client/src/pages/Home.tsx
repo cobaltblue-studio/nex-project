@@ -160,6 +160,10 @@ export function Home() {
               })()}
             </h1>
             <p className="mt-4 max-w-xl break-keep text-base leading-relaxed text-zinc-300 md:text-lg">{t("homeV2.body")}</p>
+            <p className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-[hsl(var(--nex-wow-teal)/0.45)] bg-[hsl(var(--nex-wow-teal)/0.1)] px-4 py-1.5 text-sm text-zinc-100" data-testid="text-home-ai-only">
+              <span className="font-black text-verdict">{t("homeV2.aiOnlyBadge")}</span>
+              <span className="break-keep">{t("homeV2.aiOnlyLine")}</span>
+            </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button

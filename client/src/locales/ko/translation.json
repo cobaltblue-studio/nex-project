@@ -60,6 +60,7 @@
     "playingInNex": "NEX에서 재생 중"
   },
   "submitTrack": {
+    "aiOnlyNotice": "AI로 만든 곡만 올릴 수 있습니다. NEX는 100% AI 음악만 오르는 차트입니다.",
     "listenerSubmitNotice": "리스너 계정으로 제출하면 크리에이터 등록 요청과 함께 처리됩니다. 관리자 승인 전까지는 프로필에만 보이고, 승인 후에 뉴·차트·배틀에 노출됩니다.",
     "adminBlurb": "Admin 승인 후 24시간 이내에 정식 등록되며, 승인 시 크리에이터 권한이 부여됩니다",
     "linkPlaceholder": "YouTube · SoundCloud · Suno (공유 링크)",
@@ -408,14 +409,14 @@
   "rising": {
     "label": "아레나 급등",
     "title": "RISING",
-    "subtitle": "TOP 100 밖 — 재생 모멘텀으로 올라오는 트랙. 아레나를 향한 길.",
+    "subtitle": "아직 차트에 오르지 못한 곡을 재생 수 순으로 보여 줍니다. 배틀 10회·승률 55%를 넘으면 차트로 올라갑니다.",
     "badgeAudioOnly": "오디오만",
-    "badgeNotTop100": "TOP 100 밖",
-    "badgePlaysSort": "모멘텀 재생순",
+    "badgeNotTop100": "차트 진입 전",
+    "badgePlaysSort": "재생 수 순",
     "loading": "라이징 트랙 불러오는 중…",
     "failedLoad": "불러오기 실패",
-    "empty": "아직 급등 트랙이 없습니다",
-    "emptyHint": "TOP 100 밖에서 재생이 붙은 오디오가 여기에 올라옵니다. 배틀로 모멘텀을 만드세요.",
+    "empty": "차트 밖에서 대기 중인 곡이 없습니다",
+    "emptyHint": "새로 올라온 곡은 배틀을 거쳐 이곳에서 차트를 향해 올라갑니다.",
     "fuelChart": "배틀로 차트에 오르세요",
     "goBattle": "배틀 입장"
   },
@@ -647,6 +648,8 @@
     "englishPreview": "자동 번역된 영문 미리보기"
   },
   "homeV2": {
+    "aiOnlyBadge": "100% AI 음악만",
+    "aiOnlyLine": "NEX에는 AI로 만든 곡만 오를 수 있습니다",
     "eyebrow": "글로벌 AI 음악 배틀 차트",
     "title": "둘 중 더 좋은 곡을 고르세요.\n그 선택이 차트가 됩니다.",
     "body": "재생 수 대신 1:1 대결로 순위를 매기는 AI 음악 차트. 전 세계 크리에이터의 곡이 매일 맞붙습니다.",

@@ -60,6 +60,7 @@
     "playingInNex": "Playing in NEX"
   },
   "submitTrack": {
+    "aiOnlyNotice": "Only AI-made tracks can be submitted. NEX is a 100% AI music chart.",
     "listenerSubmitNotice": "Listener accounts: submitting a track also requests creator registration. The song stays on your profile only until an admin approves it — then it appears on NEW, Music chart lanes, and battles.",
     "adminBlurb": "Official registration within 24 hours after admin approval; creator access is granted on approval.",
     "linkPlaceholder": "YouTube · SoundCloud · Suno (share link)",
@@ -408,14 +409,14 @@
   "rising": {
     "label": "Arena Climb",
     "title": "RISING",
-    "subtitle": "Outside the top 100 — climbing on play momentum toward the arena.",
+    "subtitle": "Tracks not on the chart yet, ranked by plays. 10 battles and a 55% win rate take a track onto the chart.",
     "badgeAudioOnly": "Audio only",
-    "badgeNotTop100": "Outside top 100",
-    "badgePlaysSort": "Momentum · plays",
+    "badgeNotTop100": "Not on the chart yet",
+    "badgePlaysSort": "By plays",
     "loading": "Loading rising tracks…",
     "failedLoad": "Failed to load",
-    "empty": "No climbing tracks yet",
-    "emptyHint": "Audio tracks that pick up plays outside the top 100 rise here. Battle to build momentum.",
+    "empty": "No tracks waiting outside the chart",
+    "emptyHint": "New tracks climb from here toward the chart through battles.",
     "fuelChart": "Climb via Battle",
     "goBattle": "Enter Battle"
   },
@@ -647,6 +648,8 @@
     "englishPreview": "Auto-translated English preview"
   },
   "homeV2": {
+    "aiOnlyBadge": "100% AI music only",
+    "aiOnlyLine": "Only AI-made tracks can enter NEX",
     "eyebrow": "The global AI music battle chart",
     "title": "Pick the better track.\nYour pick becomes the chart.",
     "body": "An AI music chart ranked by head-to-head picks, not play counts. Tracks from creators worldwide face off every day.",
