@@ -29,7 +29,6 @@ const TRUST: L[] = [
   { ko: "두 곡을 각각 20초 이상 들었는지 서버가 직접 확인한 표만 집계합니다", en: "The server confirms both 20-second previews before a vote counts" },
   { ko: "투표 품앗이·맞투표가 적발되면 해당 표를 집계에서 뺍니다", en: "Vote swaps are removed from the count when detected" },
   { ko: "차트 점수 공식은 모두 공개합니다", en: "The full chart formula is public" },
-  { ko: "운영진 곡은 'NEX Studio'로 표시하고 챔피언·상금 대상에서 제외합니다", en: "Team tracks are labelled 'NEX Studio' and never take titles or prizes" },
   { ko: "돈으로 표·순위·배틀 대진을 살 수 없습니다. 유료 회원 표도 1표입니다", en: "Money never buys votes, rank or match-ups. A paid member's vote is still one vote" },
 ];
 
@@ -91,7 +90,7 @@ export function Guide() {
           <Link href="/chart-methodology" className="inline-flex items-center rounded-xl border border-white/20 px-5 py-3 font-semibold text-white hover:bg-white/5">{ko ? "점수 공식 보기" : "Chart formula"}</Link>
         </div>
         <p className="text-sm text-zinc-400">{ko ? "올린 곡은 크레딧과 함께 주간 LIVE MIX·라이브 재생·NEX 공식 숏폼 소개에 쓰일 수 있습니다. 원하지 않으면 언제든 제외를 요청할 수 있습니다." : "Submitted tracks may appear, with credit, in the weekly LIVE MIX, live play and official NEX shorts. You can opt out at any time."}{" "}<Link href="/data-policy" className="text-arena underline">{ko ? "자세히" : "Details"}</Link></p>
-        <p className="text-sm text-zinc-400">{ko ? "Suno 곡이 배틀에서 재생되지 않으면 Suno에서 곡을 '공개(Public)'로 바꿔 주세요." : "If a Suno track won't play in battles, set it to Public on Suno."}</p>
+        <p className="text-sm font-bold text-arena">{ko ? "Suno 곡이 배틀에서 재생되지 않으면 Suno에서 곡을 '공개(Public)'로 바꿔 주세요." : "If a Suno track won't play in battles, set it to Public on Suno."}</p>
       </section>
 
       <section id="reasons" className="space-y-4">

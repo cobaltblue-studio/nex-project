@@ -75,6 +75,7 @@ import {
 } from "./announcementCampaigns";
 import { normalizeSunoCoverImageUrl, resolveTrackThumbnailUrl } from "@shared/trackThumbnail";
 import { resolvePublicPlayCount } from "@shared/publicPlayCount";
+import { isStudioCreator } from "@shared/champions";
 import { normalizeStoredTrackLink } from "@shared/normalizeTrackLink";
 import { isCommunityCategorySlug } from "@shared/community";
 import { rejectArtisticIntent } from "./artisticIntent";
@@ -892,6 +893,12 @@ export async function registerRoutes(
           return Number(b.commentsCount ?? 0) - Number(a.commentsCount ?? 0);
         });
       }
+    }
+
+    // ponytail: while the community is small, NEX Studio (team) tracks sit below every creator track
+    // on the audio chart. Remove this block once there are enough creator tracks.
+    if (requestedSortBy === "rankingScore" && resolvedTrackType !== "video" && !trackFilter.q) {
+      formatted.sort((a, b) => Number(isStudioCreator(a.creatorId as number)) - Number(isStudioCreator(b.creatorId as number)));
     }
 
     res.json(formatted);
