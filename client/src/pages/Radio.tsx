@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiMutationErrorToast, apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/use-auth";
@@ -18,6 +18,7 @@ import { SunoInAppPlayer } from "@/components/SunoInAppPlayer";
 import { publicAudioChartSearchParams } from "@shared/constants";
 import { useRecordPlayAfterListen } from "@/hooks/use-record-play-after-listen";
 import { useRecordLikeAfterListen } from "@/hooks/use-record-like-after-listen";
+import { getOfficialGenreIcon } from "@/lib/officialGenreIcon";
 
 type Track = {
   id: number;
@@ -32,6 +33,13 @@ type Track = {
   rankingScore: number;
   neoScore: number;
   status: string;
+};
+
+/** Official NEX genre order (same as SubmitTrack); unknown genres go last. */
+const GENRE_ORDER = ["Pop", "Dance", "Rock", "Hip-Hop & Rap", "Funk", "Lo-Fi & Chill"];
+const genreRank = (g: string) => {
+  const i = GENRE_ORDER.indexOf(g);
+  return i === -1 ? GENRE_ORDER.length : i;
 };
 
 function shuffle<T>(arr: T[]): T[] {
@@ -55,6 +63,8 @@ export default function NexRadio() {
   const [showQueue, setShowQueue] = useState(false);
   /** True once current YouTube track reaches PLAYING — clears stall skip. */
   const [ytStarted, setYtStarted] = useState(false);
+  /** null = all genres. */
+  const [genre, setGenre] = useState<string | null>(null);
   const playerKey = useRef(0);
 
   const playlistRef = useRef<Track[]>([]);
@@ -76,9 +86,19 @@ export default function NexRadio() {
     refetchInterval: radioStarted ? false : 60 * 1000,
   });
 
+  const genreCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const tr of tracks) m.set(tr.genre, (m.get(tr.genre) ?? 0) + 1);
+    return Array.from(m.entries()).sort((a, b) => genreRank(a[0]) - genreRank(b[0]) || b[1] - a[1]);
+  }, [tracks]);
+  const pool = useMemo(
+    () => (genre ? tracks.filter((tr) => tr.genre === genre) : tracks),
+    [tracks, genre],
+  );
+
   useEffect(() => {
-    if (!tracks?.length) return;
-    const shuffled = shuffle(tracks);
+    if (!pool.length) return;
+    const shuffled = shuffle(pool);
     if (!radioStarted) {
       setPlaylist(shuffled);
       setCurrentIndex(0);
@@ -91,7 +111,7 @@ export default function NexRadio() {
       playerKey.current += 1;
       return shuffled;
     });
-  }, [tracks, radioStarted]);
+  }, [pool, radioStarted]);
 
   const currentTrack = playlist[currentIndex] ?? null;
   useRecordPlayAfterListen(currentTrack?.id ?? null, radioStarted && !!currentTrack);
@@ -168,6 +188,55 @@ export default function NexRadio() {
     isSuno,
   ]);
 
+  /** Switch genre: reshuffle that genre's tracks and restart from the first one (also while on air). */
+  const selectGenre = (g: string | null) => {
+    if (g === genre) return;
+    setGenre(g);
+    setPlaylist(shuffle(g ? tracks.filter((tr) => tr.genre === g) : tracks));
+    setCurrentIndex(0);
+    setYtStarted(false);
+    playerKey.current += 1;
+  };
+
+  /** `scroll`: one swipeable row on mobile (on-air), wraps from sm up. */
+  const genreChips = (scroll = false) => (
+    <div
+      className={clsx(
+        "flex gap-2",
+        scroll
+          ? "flex-nowrap overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible"
+          : "flex-wrap justify-center",
+      )}
+      role="group"
+      aria-label={t("radio.pickGenre")}
+      data-testid="radio-genre-chips"
+    >
+      {([[null, tracks.length] as [string | null, number], ...genreCounts]).map(([g, n]) => {
+        const Icon = g ? getOfficialGenreIcon(g) : Radio;
+        const active = genre === g;
+        return (
+          <button
+            key={g ?? "all"}
+            type="button"
+            onClick={() => selectGenre(g)}
+            aria-pressed={active}
+            data-testid={`button-radio-genre-${g ?? "all"}`}
+            className={clsx(
+              "flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-bold whitespace-nowrap transition-all",
+              active
+                ? "border-primary bg-primary/15 text-primary"
+                : "border-white/10 text-zinc-300 hover:border-primary/40 hover:text-white",
+            )}
+          >
+            <Icon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden />
+            {g ?? t("radio.allGenres")}
+            <span className="text-[11px] opacity-60">{n}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   const startRadio = () => {
     setRadioStarted(true);
     playerKey.current += 1;
@@ -232,14 +301,14 @@ export default function NexRadio() {
               <Radio className="w-7 h-7 text-primary" strokeWidth={1.5} />
             </div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-2">
-              NEX Platform
+              {t("radio.platform")}
             </p>
-            <h2 className="text-sm md:text-xl font-black uppercase tracking-[0.15em] text-white mb-2 neon-text-green">
-              NEX TOP 100 RADIO
+            <h2 className="text-sm md:text-xl font-black uppercase tracking-[0.15em] text-white mb-6 neon-text-green">
+              {t("radio.title")}
             </h2>
-            <p className="text-xs text-zinc-400 uppercase tracking-widest mb-8 max-w-xs">
-              Continuous AI stream from the global chart. Click to start the vibe.
-            </p>
+            <p className="text-sm text-zinc-200 font-bold mb-3">{t("radio.step1")}</p>
+            <div className="mb-6 max-w-xl">{genreChips()}</div>
+            <p className="text-sm text-zinc-200 font-bold mb-1">{t("radio.step2")}</p>
             <button
               onClick={startRadio}
               data-testid="button-start-radio"
@@ -247,7 +316,7 @@ export default function NexRadio() {
               aria-label="Start Radio"
             >
               <Play className="w-4 h-4" />
-              Start Radio
+              {genre ? t("radio.startGenre", { genre }) : t("radio.start")}
             </button>
             <button
               onClick={startRadio}
@@ -256,35 +325,37 @@ export default function NexRadio() {
               aria-label="Start Radio"
             />
             <p className="text-[11px] text-zinc-500 uppercase tracking-widest mt-4">
-              {isLoading ? "Loading tracks..." : `${tracks.length} tracks available`}
+              {isLoading ? t("radio.loadingTracks") : t("radio.tracksAvailable", { count: pool.length })}
             </p>
         </div>
       ) : (
         <div className="flex flex-col flex-1 overflow-hidden gap-2">
           <div className="text-center shrink-0" style={{ minHeight: "10vh" }}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-1">NEX Platform</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-1">{t("radio.platform")}</p>
             <h1 data-testid="heading-radio" className="text-xl md:text-4xl font-black uppercase tracking-[0.15em] text-white neon-text-green">
               <Radio className="w-6 h-6 text-primary inline mr-3" />
-              NEX TOP 100 RADIO
+              {t("radio.title")}
             </h1>
-            <p className="text-xs text-zinc-400 uppercase tracking-widest mt-2">
-              Continuous AI stream from the global chart. Click to start the vibe.
-            </p>
+            <p className="text-xs text-zinc-400 mt-2">{t("radio.onAirHint")}</p>
           </div>
 
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2">
                 <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-primary animate-pulse">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  On Air
+                  {t("radio.onAir")}
                 </span>
-                <span className="text-[11px] text-zinc-500 uppercase tracking-widest">NEX TOP 100</span>
+                <span className="text-xs font-bold text-white" data-testid="text-radio-channel">
+                  {t("radio.channel", { genre: genre ?? t("radio.allGenres") })}
+                </span>
               </div>
               <div className="flex items-center gap-1 text-[11px] text-zinc-500 uppercase tracking-widest">
                 <Shuffle className="w-3 h-3" />
-                Shuffled
+                {t("radio.shuffled")}
               </div>
             </div>
+
+            <div className="shrink-0">{genreChips(true)}</div>
 
             <div className="radio-player-container border border-white/5 rounded-sm overflow-hidden bg-black relative shrink-0" style={{ maxHeight: "45vh" }}>
               {isLoading ? (
@@ -346,12 +417,12 @@ export default function NexRadio() {
                     {iframeError
                       ? iframeError
                       : playlist.length === 0
-                        ? "No tracks available"
-                        : "No playable link for this track"}
+                        ? t("radio.noTracks")
+                        : t("radio.noPlayableLink")}
                   </p>
                   {playlist.length > 0 && !iframeError && (
                     <button onClick={handleNext} className="text-[11px] text-primary/70 hover:text-primary uppercase tracking-widest transition-colors">
-                      Try next track →
+                      {t("radio.tryNext")}
                     </button>
                   )}
                 </div>
@@ -370,6 +441,7 @@ export default function NexRadio() {
                 >
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-bold text-primary mb-1">{t("radio.nowPlaying")}</p>
                       <div className="flex items-center gap-2 mb-1">
                         {musicChartRank ? (
                           <span
@@ -377,10 +449,10 @@ export default function NexRadio() {
                             title="Position on NEX Music Chart (ranking score)"
                             data-testid="text-radio-chart-rank"
                           >
-                            CHART #{musicChartRank}
+                            {t("radio.chartRank", { rank: musicChartRank })}
                           </span>
                         ) : null}
-                        <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-widest border border-white/5 px-1.5 py-0.5 rounded-sm">
+                        <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-widest border border-white/5 px-1.5 py-0.5 rounded-sm whitespace-nowrap">
                           {currentTrack.genre}
                         </span>
                       </div>
@@ -413,7 +485,7 @@ export default function NexRadio() {
                         )}
                       >
                         <Heart className={clsx("w-3.5 h-3.5", liked.has(currentTrack.id) && "fill-current")} />
-                        {liked.has(currentTrack.id) ? "Liked" : "Like"}
+                        {liked.has(currentTrack.id) ? t("radio.liked") : t("radio.like")}
                       </button>
                       <button
                         onClick={handleNext}
@@ -421,23 +493,21 @@ export default function NexRadio() {
                         className="flex items-center gap-1.5 px-3 py-2 border border-white/10 rounded-sm text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all"
                       >
                         <SkipForward className="w-3.5 h-3.5" />
-                        Next
+                        {t("radio.next")}
                       </button>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4 text-[11px] text-zinc-400 uppercase tracking-widest border-t border-white/5 pt-3 mb-4">
-                    <span>{currentTrack.votes.toLocaleString()} votes</span>
-                    <span>NEX {currentTrack.neoScore?.toFixed(1)}</span>
-                    <span>Rank {currentTrack.rankingScore?.toFixed(0)}</span>
-                    <span className="ml-auto">{currentIndex + 1} / {playlist.length}</span>
+                    <span>{t("radio.votes", { count: currentTrack.votes })}</span>
+                    <span className="ml-auto">{t("radio.position", { current: currentIndex + 1, total: playlist.length })}</span>
                   </div>
 
                   {currentTrack.lyrics && (
                     <div>
                       <p className="text-[11px] font-black uppercase tracking-[0.16em] text-zinc-500 mb-3 flex items-center gap-2">
                         <ChevronRight className="w-3 h-3" />
-                        Lyrics
+                        {t("radio.lyrics")}
                       </p>
                       <div className="max-h-48 overflow-y-auto pr-2 scrollbar-thin">
                         <pre
@@ -455,7 +525,7 @@ export default function NexRadio() {
               <div className="border border-white/5 rounded-sm bg-black/10 p-6 text-center">
                 <Music2 className="w-8 h-8 text-zinc-800 mx-auto mb-3" strokeWidth={1} />
                 <p className="text-xs text-zinc-400 uppercase tracking-widest">
-                  No tracks available yet
+                  {t("radio.noTracks")}
                 </p>
               </div>
             ) : null}
@@ -467,7 +537,7 @@ export default function NexRadio() {
                 className="w-full flex items-center justify-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-zinc-400 hover:text-zinc-300 border border-white/5 rounded-sm transition-all shrink-0"
               >
                 <List className="w-3 h-3" />
-                {showQueue ? "Hide Queue" : `Queue · ${playlist.length} tracks`}
+                {showQueue ? t("radio.hideQueue") : t("radio.queue", { count: playlist.length })}
               </button>
             )}
 
@@ -480,11 +550,11 @@ export default function NexRadio() {
                   className="border border-white/5 rounded-sm overflow-hidden bg-black/20 flex-1 min-h-0"
                 >
                   <div className="max-h-48 overflow-y-auto">
-                    {playlist.slice(0, 20).map((t, i) => (
+                    {playlist.slice(0, 20).map((tr, i) => (
                       <button
-                        key={t.id}
-                        onClick={() => { setCurrentIndex(i); playerKey.current += 1; }}
-                        data-testid={`button-queue-item-${t.id}`}
+                        key={tr.id}
+                        onClick={() => { setCurrentIndex(i); setYtStarted(false); playerKey.current += 1; }}
+                        data-testid={`button-queue-item-${tr.id}`}
                         className={clsx(
                           "w-full flex items-center gap-2 px-3 py-2 text-left transition-all border-b border-white/5 last:border-0",
                           i === currentIndex
@@ -494,14 +564,14 @@ export default function NexRadio() {
                       >
                         <span className="text-[11px] font-mono w-4 shrink-0">{i + 1}</span>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-bold uppercase tracking-wider truncate">{t.title}</p>
-                          <p className="text-[11px] opacity-60 truncate">{t.creatorName}</p>
+                          <p className="text-[11px] font-bold uppercase tracking-wider truncate">{tr.title}</p>
+                          <p className="text-[11px] opacity-60 truncate">{tr.genre} · {tr.creatorName}</p>
                         </div>
                       </button>
                     ))}
                     {playlist.length > 20 && (
                       <div className="px-3 py-2 text-[11px] text-zinc-500 uppercase tracking-widest text-center">
-                        +{playlist.length - 20} more tracks
+                        {t("radio.moreTracks", { count: playlist.length - 20 })}
                       </div>
                     )}
                   </div>
