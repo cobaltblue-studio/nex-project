@@ -1,0 +1,49 @@
+/**
+ * Fair battle matchmaking (Swiss-style).
+ * A = the track with the fewest judged battles (equal opportunity: nobody is left unjudged).
+ * B = among other creators' least-judged tracks, one of the closest in score (informative, close matchups).
+ */
+export type FairTrack = { id: number; creatorId: number; rankingScore: number };
+
+export type FairPairOpts = {
+  /** Battles with at least one vote, per track id. */
+  judgedCount: Map<number, number>;
+  /** Tracks shown in the last few battles: wait their turn. */
+  recentIds?: Set<number>;
+  /** Paid boost: counts as fewer judged battles, so it is drawn more often. */
+  boostedIds?: Set<number>;
+  /** The listener's own tracks: avoid when possible. */
+  requesterProfileId?: number | null;
+  rand?: () => number;
+};
+
+const RECENT_PENALTY = 2;
+const OWN_PENALTY = 3;
+const BOOST_DIVISOR = 3;
+const B_NEAREST = 5;
+
+export function pickFairPair<T extends FairTrack>(pool: T[], opts: FairPairOpts): [T, T] {
+  if (pool.length < 2) throw new Error("pickFairPair needs at least 2 tracks");
+  const rand = opts.rand ?? Math.random;
+  const debt = (t: T) =>
+    (opts.judgedCount.get(t.id) ?? 0) / (opts.boostedIds?.has(t.id) ? BOOST_DIVISOR : 1) +
+    (opts.recentIds?.has(t.id) ? RECENT_PENALTY : 0) +
+    (opts.requesterProfileId != null && t.creatorId === opts.requesterProfileId ? OWN_PENALTY : 0);
+  const pickRandom = <U>(xs: U[]) => xs[Math.min(xs.length - 1, Math.floor(rand() * xs.length))];
+
+  const minDebt = Math.min(...pool.map(debt));
+  const a = pickRandom(pool.filter((t) => debt(t) < minDebt + 1));
+
+  const others = pool.filter((t) => t.id !== a.id);
+  const rivals = others.filter((t) => t.creatorId !== a.creatorId);
+  const field = rivals.length ? rivals : others;
+  const minB = Math.min(...field.map(debt));
+  const b = pickRandom(
+    field
+      .filter((t) => debt(t) < minB + 1)
+      .sort((x, y) => Math.abs(x.rankingScore - a.rankingScore) - Math.abs(y.rankingScore - a.rankingScore))
+      .slice(0, B_NEAREST),
+  );
+  // Random side so position (left/right, first play) never favors either track.
+  return rand() < 0.5 ? [a, b] : [b, a];
+}

@@ -1,3 +1,4 @@
+import { pickFairPair } from "./fairMatch";
 import { timingSafeEqual } from "crypto";
 import { battleListenTimingOk } from "@shared/battleTiming";
 import {
@@ -2280,6 +2281,18 @@ export class DatabaseStorage implements IStorage {
     return genres;
   }
 
+  /** Battles that received at least one vote, per track. */
+  private async getJudgedBattleCountByTrackId(): Promise<Map<number, number>> {
+    const rows = await db.execute(sql`
+      SELECT track_id, COUNT(*)::int AS n FROM (
+        SELECT track_a_id AS track_id FROM battles WHERE track_a_votes + track_b_votes > 0
+        UNION ALL
+        SELECT track_b_id FROM battles WHERE track_a_votes + track_b_votes > 0
+      ) j GROUP BY track_id
+    `);
+    return new Map((rows.rows as any[]).map((r) => [Number(r.track_id), Number(r.n)]));
+  }
+
   private async getBoostMultiplierByTrackIds(trackIds: number[]): Promise<Map<number, number>> {
     if (trackIds.length === 0) return new Map();
     let rows: { trackId: number }[] = [];
@@ -2419,10 +2432,16 @@ export class DatabaseStorage implements IStorage {
       fairnessMultiplierByTrackId.set(t.id, m);
     }
 
-    // Random pairing across the full NEW/Radio-eligible audio pool (not only status=BATTLE_POOL).
-    const [trackA, trackB] = weightedPickTwoDifferentCreators(pool, {
-      multiplierByTrackId: fairnessMultiplierByTrackId,
-    });
+    // Fair (Swiss) pairing: least-judged track first, close-score rival from another creator.
+    // Friday Clash Night keeps its excitement-weighted draw.
+    const [trackA, trackB] = clashNightActive
+      ? weightedPickTwoDifferentCreators(pool, { multiplierByTrackId: fairnessMultiplierByTrackId })
+      : pickFairPair(pool, {
+          judgedCount: await this.getJudgedBattleCountByTrackId(),
+          recentIds: recentTrackIds,
+          boostedIds: new Set(boostMultiplierByTrackId.keys()),
+          requesterProfileId,
+        });
 
     const battleGenre = (genre && genre !== "ALL") ? genre : trackA.genre;
 
