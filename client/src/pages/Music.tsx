@@ -13,7 +13,7 @@ import { CreatorNameWithBadge } from "@/components/CreatorNameWithBadge";
 import { CreatorCrest } from "@/components/CreatorCrest";
 import { crestInputsFromChartTrack } from "@/lib/creatorCrest";
 import { TrackNewBadge } from "@/components/TrackNewBadge";
-import { ChampionBadge, StudioBadge } from "@/components/ChampionBits";
+import { ChampionBadge } from "@/components/ChampionBits";
 import { useTranslation } from "react-i18next";
 
 interface ChartTrack {
@@ -109,7 +109,7 @@ export function Music() {
   }, [chartRankSig]);
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-5xl mx-auto">
       <TrackPlayModal
         open={playId != null && !!playing}
         onOpenChange={(o) => !o && setPlayId(null)}
@@ -212,7 +212,7 @@ export function Music() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(rank * 0.02, 1) }}
-                    className="nex-chart-row flex items-center gap-3 sm:gap-4 p-4 border border-white/5 rounded-sm bg-black/20 hover:bg-white/3 transition-all group"
+                    className="nex-chart-row flex flex-wrap items-center gap-3 sm:gap-4 p-4 border border-white/5 rounded-sm bg-black/20 hover:bg-white/3 transition-all group"
                     data-testid={`row-chart-${track.id}`}
                   >
                     <div className="w-8 sm:w-10 text-center shrink-0 flex flex-col items-center gap-0.5">
@@ -222,7 +222,8 @@ export function Music() {
                       <RankSpike delta={rankDeltas[track.id] ?? 0} />
                     </div>
 
-                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                    {/* Title keeps one line; stats/actions wrap below when the row is too narrow. */}
+                    <div className="flex items-center gap-3 min-w-[12rem] sm:min-w-[18rem] flex-1">
                       <button
                         type="button"
                         onClick={() => setPlayId(track.id)}
@@ -239,7 +240,8 @@ export function Music() {
 
                       <div className="min-w-0 flex-1">
                         <p
-                          className="text-sm sm:text-[15px] font-bold text-white line-clamp-2 leading-snug break-words"
+                          className="text-sm sm:text-[15px] font-bold text-white truncate leading-snug"
+                          title={track.title}
                           data-testid={`text-chart-title-${track.id}`}
                         >
                           <TrackNewBadge createdAt={track.createdAt} testId={`badge-new-${track.id}`} className="mr-1.5 align-middle" />
@@ -262,7 +264,6 @@ export function Music() {
                             })}
                             testId={`crest-chart-${track.id}`}
                           />
-                          <StudioBadge creatorId={track.creatorId} />
                         </div>
                         <div className="flex items-center gap-2 mt-1 flex-wrap md:hidden">
                           <span className="text-[7px] text-zinc-500 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
