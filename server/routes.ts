@@ -1474,7 +1474,9 @@ export async function registerRoutes(
     res.json(formatted);
   });
 
-  app.get(api.tracks.get.path, async (req: any, res) => {
+  app.get(api.tracks.get.path, async (req: any, res, next) => {
+    // Non-numeric segments (/api/tracks/rising, /api/tracks/my) belong to routes registered later.
+    if (!/^\d+$/.test(String(req.params.id))) return next();
     const trackId = Number(req.params.id);
     const t = await storage.getTrack(trackId);
     if (!t) return res.status(404).json({ message: apiMsg("트랙을 찾을 수 없습니다", "Track not found") });
