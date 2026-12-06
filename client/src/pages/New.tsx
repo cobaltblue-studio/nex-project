@@ -53,19 +53,14 @@ export function New() {
     },
   });
 
-  /** Played tracks first (by plays, then date); zero-play releases stay visible at the end. */
-  const sortedTracks = useMemo(() => {
-    const list = [...(tracks ?? [])];
-    list.sort((a, b) => {
-      const aPlayed = hasPublicCount(a.playCount) ? 1 : 0;
-      const bPlayed = hasPublicCount(b.playCount) ? 1 : 0;
-      if (bPlayed !== aPlayed) return bPlayed - aPlayed;
-      const playDiff = (b.playCount ?? 0) - (a.playCount ?? 0);
-      if (playDiff !== 0) return playDiff;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-    return list;
-  }, [tracks]);
+  /** Newest registrations first. */
+  const sortedTracks = useMemo(
+    () =>
+      [...(tracks ?? [])].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
+    [tracks],
+  );
 
   const playing = sortedTracks.find((t) => t.id === playId) ?? null;
 
@@ -140,19 +135,8 @@ export function New() {
           {sortedTracks.map((track, idx) => {
             const GenreIcon = getOfficialGenreIcon(track.genre);
             const isZeroPlay = !hasPublicCount(track.playCount);
-            const showAwaitingHeader =
-              isZeroPlay &&
-              (idx === 0 || hasPublicCount(sortedTracks[idx - 1]?.playCount));
             return (
             <div key={track.id} className="space-y-2">
-            {showAwaitingHeader ? (
-              <p
-                className="text-xs font-bold uppercase tracking-[0.35em] text-zinc-400 pt-4 border-t border-white/5"
-                data-testid="text-new-awaiting-header"
-              >
-                {t("new.awaitingPlaysSection")}
-              </p>
-            ) : null}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}

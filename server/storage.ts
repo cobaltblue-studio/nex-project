@@ -1470,7 +1470,7 @@ export class DatabaseStorage implements IStorage {
       .innerJoin(profiles, eq(tracks.creatorId, profiles.id))
       .leftJoin(trackMetrics, eq(trackMetrics.trackId, tracks.id))
       .where(and(...filters))
-      .orderBy(sql`coalesce(${tracks.lastPlayedAt}, ${tracks.createdAt}) desc`)
+      .orderBy(desc(tracks.createdAt))
       .limit(limit);
 
     return results.map((r) => ({

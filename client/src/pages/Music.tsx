@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Music as MusicIcon, Loader2, Crown, Star, TrendingUp, Search } from "lucide-react";
+import { Music as MusicIcon, Loader2, Search } from "lucide-react";
 import { BattleWinsIndicator } from "@/components/BattleWinsIndicator";
 import { RankSpike } from "@/components/RankSpike";
 import { getOfficialGenreIcon } from "@/lib/officialGenreIcon";
@@ -10,8 +10,6 @@ import { TrackPlayModal } from "@/components/TrackPlayModal";
 import { TrackFeedModal, type TrackFeedSnapshot } from "@/components/TrackFeedModal";
 import { TrackPlaysStat } from "@/components/TrackPlaysStat";
 import { CreatorNameWithBadge } from "@/components/CreatorNameWithBadge";
-import { CreatorCrest } from "@/components/CreatorCrest";
-import { crestInputsFromChartTrack } from "@/lib/creatorCrest";
 import { TrackNewBadge } from "@/components/TrackNewBadge";
 import { ChampionBadge } from "@/components/ChampionBits";
 import { useTranslation } from "react-i18next";
@@ -39,16 +37,6 @@ interface ChartTrack {
   musicVideoUrl?: string | null;
   trackType?: string;
   createdAt?: string;
-}
-
-function getZoneForRank(
-  rank: number,
-  zoneLabel: (key: "zoneLegend" | "zoneElite" | "zoneRising") => string,
-): { label: string; icon: typeof Crown; color: string; bgColor: string; borderColor: string } | null {
-  if (rank === 1) return { label: zoneLabel("zoneLegend"), icon: Crown, color: "text-arena", bgColor: "bg-[hsl(var(--nex-wow-ember)/0.12)]", borderColor: "border-[hsl(var(--nex-wow-ember)/0.35)]" };
-  if (rank === 11) return { label: zoneLabel("zoneElite"), icon: Star, color: "text-verdict", bgColor: "bg-[hsl(var(--nex-wow-teal)/0.12)]", borderColor: "border-[hsl(var(--nex-wow-teal)/0.35)]" };
-  if (rank === 51) return { label: zoneLabel("zoneRising"), icon: TrendingUp, color: "text-arena", bgColor: "bg-[hsl(var(--nex-wow-ember)/0.12)]", borderColor: "border-[hsl(var(--nex-wow-ember)/0.35)]" };
-  return null;
 }
 
 export function Music() {
@@ -189,25 +177,9 @@ export function Music() {
       ) : (
         <div className="space-y-2">
           {slots.map(({ rank, track }) => {
-            const zone = getZoneForRank(rank, (key) => t(`musicChart.${key}`));
             const ChartGenreIcon = getOfficialGenreIcon(track.genre);
             return (
               <div key={track.id}>
-                {zone && (
-                  <div
-                    className={`flex items-center gap-3 px-4 py-3 mb-2 mt-4 border ${zone.borderColor} ${zone.bgColor} rounded-sm`}
-                    data-testid={`zone-label-${rank}`}
-                  >
-                    <zone.icon className={`w-4 h-4 ${zone.color}`} />
-                    <span className={`text-xs font-bold uppercase tracking-[0.14em] ${zone.color}`}>
-                      {zone.label}
-                    </span>
-                    <div className={`h-px flex-1 ${zone.borderColor}`} />
-                    <span className="text-[11px] uppercase tracking-widest text-zinc-400">
-                      {rank === 1 ? "#1 – #10" : rank === 11 ? "#11 – #50" : "#51 – #100"}
-                    </span>
-                  </div>
-                )}
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -255,15 +227,6 @@ export function Music() {
                             testId={`text-chart-creator-${track.id}`}
                           />
                           <ChampionBadge trackId={track.id} compact />
-                          <CreatorCrest
-                            mode="compact"
-                            inputs={crestInputsFromChartTrack({
-                              wins: track.wins,
-                              winStreak: track.winStreak,
-                              rank,
-                            })}
-                            testId={`crest-chart-${track.id}`}
-                          />
                         </div>
                         <div className="flex items-center gap-2 mt-1 flex-wrap md:hidden">
                           <span className="text-[7px] text-zinc-500 uppercase tracking-[0.2em] border border-white/5 px-1 py-0.5 rounded-xs">
