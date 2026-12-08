@@ -84,4 +84,16 @@ describe("inspectYoutubeVideoAvailability", () => {
     const out = await inspectYoutubeVideoAvailability(VIDEO_URL);
     assert.deepEqual(out, { status: "blocked", reason: "private_or_removed" });
   });
+  it("does not reject when YouTube serves a bot-check wall to the server", async () => {
+    const botWall =
+      `"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Sign in to confirm you\u2019re not a bot"} "playableInEmbed":false`;
+    mock.method(globalThis, "fetch", async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/oembed")) return jsonResponse({ title: "FOMO", author_name: "x" });
+      return htmlResponse(botWall);
+    });
+
+    const out = await inspectYoutubeVideoAvailability("https://www.youtube.com/watch?v=9CIe1Wmb1sI");
+    assert.deepEqual(out, { status: "unknown" });
+  });
 });

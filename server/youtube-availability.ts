@@ -69,6 +69,11 @@ function textSuggestsPrivateOrRemoved(html: string): boolean {
   ].some((re) => re.test(html));
 }
 
+/** Datacenter IPs get a "confirm you're not a bot" shell (LOGIN_REQUIRED, playableInEmbed:false) — says nothing about the video. */
+function looksLikeBotCheck(html: string): boolean {
+  return /confirm you(?:'|\u2019|\\u2019)?re not a bot/i.test(html);
+}
+
 function textSuggestsEmbedBlocked(html: string): boolean {
   return [
     /playback on other websites has been disabled by the video owner/i,
@@ -158,27 +163,27 @@ export async function inspectYoutubeVideoAvailability(
     return { status: "blocked", reason: "private_or_removed" };
   }
 
-  const playability = parsePlayability(watch.html);
+  // Bot wall on the watch page: skip its verdict and fall through to the embed page.
+  if (!looksLikeBotCheck(watch.html)) {
+    const playability = parsePlayability(watch.html);
 
-  // Embed disable must win over playabilityStatus=OK (common false-OK pattern).
-  if (playability.playableInEmbed === false || textSuggestsEmbedBlocked(watch.html)) {
-    return { status: "blocked", reason: "embed_blocked" };
-  }
-  if (playability.status === "LOGIN_REQUIRED") {
-    return { status: "blocked", reason: "embed_blocked" };
-  }
-  if (playability.status === "ERROR" || playability.status === "UNPLAYABLE") {
+    // Embed disable must win over playabilityStatus=OK (common false-OK pattern).
+    if (playability.playableInEmbed === false || textSuggestsEmbedBlocked(watch.html)) {
+      return { status: "blocked", reason: "embed_blocked" };
+    }
+    if (playability.status === "LOGIN_REQUIRED") {
+      return { status: "blocked", reason: "embed_blocked" };
+    }
+    if (playability.status === "ERROR" || playability.status === "UNPLAYABLE") {
+      return { status: "blocked", reason: "private_or_removed" };
+    }
+    if (playability.status === "OK" || playability.playableInEmbed === true) {
+      return { status: "ok" };
+    }
+
     if (textSuggestsPrivateOrRemoved(watch.html)) {
       return { status: "blocked", reason: "private_or_removed" };
     }
-    return { status: "blocked", reason: "private_or_removed" };
-  }
-  if (playability.status === "OK" || playability.playableInEmbed === true) {
-    return { status: "ok" };
-  }
-
-  if (textSuggestsPrivateOrRemoved(watch.html)) {
-    return { status: "blocked", reason: "private_or_removed" };
   }
 
   const embed = await fetchHtml(embedUrl);
@@ -188,6 +193,8 @@ export async function inspectYoutubeVideoAvailability(
   if (!embed.ok && [403, 404, 410, 451].includes(embed.status)) {
     return { status: "blocked", reason: "private_or_removed" };
   }
+
+  if (looksLikeBotCheck(embed.html)) return { status: "unknown" };
 
   const embedPlayability = parsePlayability(embed.html);
   if (embedPlayability.playableInEmbed === false || textSuggestsEmbedBlocked(embed.html)) {
