@@ -3076,6 +3076,19 @@ export async function registerRoutes(
     });
   });
 
+  /** Admin: email + in-app alert to a track's creator with a hand-written playback issue/fix. */
+  app.post("/api/admin/tracks/:id/notify-playback-issue", isAuthenticated, async (req: any, res) => {
+    if (!(await isAdmin(req))) {
+      return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
+    }
+    const issue = typeof req.body?.issue === "string" ? req.body.issue.trim() : "";
+    if (issue.length < 10 || issue.length > 800) {
+      return res.status(400).json({ message: apiMsg("issue는 10~800자여야 합니다", "issue must be 10-800 characters") });
+    }
+    const result = await storage.notifyTrackPlaybackIssue(Number(req.params.id), issue);
+    res.json(result);
+  });
+
   app.get("/api/admin/creator-applications", isAuthenticated, async (req: any, res) => {
     if (!(await isAdmin(req))) return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
     const rows = await storage.getPendingCreatorApplications();
