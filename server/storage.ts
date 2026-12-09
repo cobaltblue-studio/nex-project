@@ -1,4 +1,4 @@
-import { pickFairPair } from "./fairMatch";
+import { artistKey, pickFairPair, withoutCreators } from "./fairMatch";
 import { timingSafeEqual } from "crypto";
 import { battleListenTimingOk } from "@shared/battleTiming";
 import {
@@ -246,7 +246,7 @@ function weightedPickTwo<T extends { rankingScore: number; id: number }>(
 }
 
 /** Fair matchmaking: two different creators when the pool allows (fallback: same creator). */
-function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: number; creatorId: number }>(
+function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: number; creatorId: number; artistName?: string | null }>(
   items: T[],
   opts?: { multiplierByTrackId?: Map<number, number> },
 ): [T, T] {
@@ -278,9 +278,9 @@ function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: 
   };
 
   const idxA = pickFirstIndex();
-  const creatorA = items[idxA].creatorId;
+  const creatorA = artistKey(items[idxA]);
   const totalDifferentCreator = weights.reduce(
-    (sum, w, i) => sum + (i === idxA || items[i].creatorId === creatorA ? 0 : w),
+    (sum, w, i) => sum + (i === idxA || artistKey(items[i]) === creatorA ? 0 : w),
     0,
   );
   if (totalDifferentCreator <= 1e-9) {
@@ -289,12 +289,12 @@ function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: 
   }
   let rB = Math.random() * totalDifferentCreator;
   for (let i = 0; i < items.length; i++) {
-    if (i === idxA || items[i].creatorId === creatorA) continue;
+    if (i === idxA || artistKey(items[i]) === creatorA) continue;
     rB -= weights[i];
     if (rB <= 0) return [items[idxA], items[i]];
   }
   for (let i = 0; i < items.length; i++) {
-    if (i !== idxA && items[i].creatorId !== creatorA) return [items[idxA], items[i]];
+    if (i !== idxA && artistKey(items[i]) !== creatorA) return [items[idxA], items[i]];
   }
   const idxB = pickIndexExcluding(idxA, weights);
   return [items[idxA], items[idxB]];
@@ -302,6 +302,8 @@ function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: 
 
 /** Last N battles: tracks here get a lower selection weight (rotation). */
 const BATTLE_FAIRNESS_RECENT_BATTLE_COUNT = 32;
+/** A creator who appeared in the last N battles sits out (any number of uploaded songs). */
+const BATTLE_FAIRNESS_CREATOR_COOLDOWN_BATTLES = 8;
 /** Multiplier applied to ranking weight when the track appeared in a recent battle (0–1). */
 const BATTLE_FAIRNESS_RECENT_WEIGHT_MUL = 0.16;
 /** When the user who started the battle owns the track (same profile id), extra down-weight. */
@@ -2392,13 +2394,24 @@ export class DatabaseStorage implements IStorage {
 
     if (pool.length < 2) return null;
 
+    // Track ids → artist keys, looked up across all tracks (an artist may have songs in other genres or accounts).
+    const creatorsOf = async (ids: number[]): Promise<Set<string>> => {
+      if (ids.length === 0) return new Set();
+      const rows = await db
+        .select({ creatorId: tracks.creatorId, artistName: tracks.artistName })
+        .from(tracks)
+        .where(inArray(tracks.id, ids));
+      return new Set(rows.map(artistKey));
+    };
+
     if (requesterUserId) {
       const sessionExcludeIds = await this.getUserTodaysBattleExcludeTrackIds(requesterUserId);
       if (sessionExcludeIds.length > 0) {
         const exclude = new Set(sessionExcludeIds);
         const withoutSession = pool.filter((t) => !exclude.has(t.id));
         if (withoutSession.length < 2) return null;
-        pool = withoutSession;
+        // Same listener, same day: a creator they already met waits (other songs included).
+        pool = withoutCreators(withoutSession, await creatorsOf(sessionExcludeIds));
       }
     }
 
@@ -2412,6 +2425,10 @@ export class DatabaseStorage implements IStorage {
       recentTrackIds.add(row.trackAId);
       recentTrackIds.add(row.trackBId);
     }
+    pool = withoutCreators(
+      pool,
+      await creatorsOf(recentBattleRows.slice(0, BATTLE_FAIRNESS_CREATOR_COOLDOWN_BATTLES).flatMap((r) => [r.trackAId, r.trackBId])),
+    );
 
     const boostMultiplierByTrackId = await this.getBoostMultiplierByTrackIds(pool.map((t) => t.id));
     const fairnessMultiplierByTrackId = new Map<number, number>();

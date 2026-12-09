@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { pickFairPair, type FairTrack } from "./fairMatch";
+import { artistKey, pickFairPair, withoutCreators, type FairTrack } from "./fairMatch";
 
 /** Simulate N judged battles with the old (score-weighted) vs new (fair) picker. */
 function simulate(n: number, picker: (pool: FairTrack[], judged: Map<number, number>) => [FairTrack, FairTrack]) {
@@ -47,5 +47,41 @@ describe("pickFairPair", () => {
         judged.set(t.id, (judged.get(t.id) ?? 0) + 1);
     }
     assert.ok((judged.get(1) ?? 0) > (judged.get(2) ?? 0) * 2);
+  });
+
+  it("a creator who uploads 10 new songs does not take over the battles", () => {
+    const pool: FairTrack[] = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, creatorId: (i % 40) + 1, rankingScore: 10 + (i % 13) }));
+    const judged = new Map(pool.map((t) => [t.id, 20]));
+    for (let k = 0; k < 10; k++) pool.push({ id: 200 + k, creatorId: 99, rankingScore: 10 });
+    const history: FairTrack[][] = [];
+    let hits = 0;
+    for (let k = 0; k < 200; k++) {
+      const cooling = new Set(history.slice(-8).flat().map(artistKey));
+      const pair = pickFairPair(withoutCreators(pool, cooling), { judgedCount: judged });
+      history.push(pair);
+      if (pair.some((t) => t.creatorId === 99)) hits++;
+      for (const t of pair) judged.set(t.id, (judged.get(t.id) ?? 0) + 1);
+    }
+    assert.ok(hits <= 200 / 9 + 1, `creator 99 in ${hits}/200 battles`);
+  });
+
+  it("withoutCreators keeps the pool when too few creators would remain", () => {
+    const pool: FairTrack[] = [
+      { id: 1, creatorId: 1, rankingScore: 1 },
+      { id: 2, creatorId: 2, rankingScore: 1 },
+    ];
+    assert.equal(withoutCreators(pool, new Set(["profile:1"])).length, 2);
+  });
+
+  it("one artist on two accounts is never paired with itself", () => {
+    const pool: FairTrack[] = [
+      { id: 1, creatorId: 1, artistName: "GypsyAnn", rankingScore: 1 },
+      { id: 2, creatorId: 2, artistName: "gypsyann ", rankingScore: 1 },
+      { id: 3, creatorId: 3, artistName: "Other", rankingScore: 50 },
+    ];
+    for (let k = 0; k < 50; k++) {
+      const keys = pickFairPair(pool, { judgedCount: new Map() }).map((t) => t.id);
+      assert.ok(keys.includes(3), `paired ${keys}`);
+    }
   });
 });

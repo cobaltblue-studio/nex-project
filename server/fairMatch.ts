@@ -3,7 +3,11 @@
  * A = the track with the fewest judged battles (equal opportunity: nobody is left unjudged).
  * B = among other creators' least-judged tracks, one of the closest in score (informative, close matchups).
  */
-export type FairTrack = { id: number; creatorId: number; rankingScore: number };
+export type FairTrack = { id: number; creatorId: number; rankingScore: number; artistName?: string | null };
+
+/** One artist = one key, even across several accounts (same artist name). */
+export const artistKey = (t: { creatorId: number; artistName?: string | null }) =>
+  t.artistName?.trim().toLowerCase() || `profile:${t.creatorId}`;
 
 export type FairPairOpts = {
   /** Battles with at least one vote, per track id. */
@@ -22,6 +26,17 @@ const OWN_PENALTY = 3;
 const BOOST_DIVISOR = 3;
 const B_NEAREST = 5;
 
+/**
+ * Drop tracks by these creators, unless that leaves fewer than two creators to pair.
+ * Per-track fairness alone lets a creator who uploads many new songs fill every battle
+ * until those songs catch up; this caps how often one creator is seen.
+ */
+export function withoutCreators<T extends FairTrack>(pool: T[], artistKeys: Set<string>): T[] {
+  if (artistKeys.size === 0) return pool;
+  const kept = pool.filter((t) => !artistKeys.has(artistKey(t)));
+  return new Set(kept.map(artistKey)).size >= 2 ? kept : pool;
+}
+
 export function pickFairPair<T extends FairTrack>(pool: T[], opts: FairPairOpts): [T, T] {
   if (pool.length < 2) throw new Error("pickFairPair needs at least 2 tracks");
   const rand = opts.rand ?? Math.random;
@@ -35,7 +50,7 @@ export function pickFairPair<T extends FairTrack>(pool: T[], opts: FairPairOpts)
   const a = pickRandom(pool.filter((t) => debt(t) < minDebt + 1));
 
   const others = pool.filter((t) => t.id !== a.id);
-  const rivals = others.filter((t) => t.creatorId !== a.creatorId);
+  const rivals = others.filter((t) => artistKey(t) !== artistKey(a));
   const field = rivals.length ? rivals : others;
   const minB = Math.min(...field.map(debt));
   const b = pickRandom(
