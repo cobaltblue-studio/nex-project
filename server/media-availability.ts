@@ -1,6 +1,7 @@
 import { resolveSoundCloudShareToPermalink } from "./soundcloud-resolve";
 import {
   diagnoseSunoResolveFailure,
+  isSunoEmbedPlayable,
   resolveSunoPlayableMediaVerified,
 } from "./suno-audio";
 import { resolveSunoShareToSongUuid } from "./suno-resolve";
@@ -113,6 +114,8 @@ export async function inspectTrackPlaybackAvailability(
     // UUID alone is not enough — Private clips still resolve a UUID but have no public stream.
     const media = await resolveSunoPlayableMediaVerified(raw);
     if (media) return { status: "ok", source };
+    // Suno now 403s most raw files; the in-app embed fallback still plays these.
+    if (await isSunoEmbedPlayable(uuid)) return { status: "ok", source };
     const fail = await diagnoseSunoResolveFailure(raw);
     if (fail === "SUNO_PRIVATE") {
       return { status: "blocked", source, reason: "private_or_removed" };

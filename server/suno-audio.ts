@@ -102,9 +102,28 @@ export async function diagnoseSunoResolveFailure(
   }
   if (!uuid) return "NO_PUBLIC_STREAM";
 
+  // is_public:false also covers link-shared (unlisted) songs, which Suno's embed still plays.
+  if (await isSunoEmbedPlayable(uuid)) return "NO_PUBLIC_STREAM";
   const clip = await fetchSunoClipJson(uuid);
   if (clip && clip.is_public === false) return "SUNO_PRIVATE";
   return "NO_PUBLIC_STREAM";
+}
+
+/** Suno's official /embed page answers 200 for songs it will play, 404 for ones it won't. */
+export async function isSunoEmbedPlayable(songUuid: string): Promise<boolean> {
+  const uuid = songUuid.trim().toLowerCase();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(uuid)) return false;
+  try {
+    const res = await fetch(`https://suno.com/embed/${uuid}`, {
+      method: "GET",
+      redirect: "follow",
+      signal: AbortSignal.timeout(12_000),
+      headers: { "User-Agent": SUNO_FETCH_HEADERS["User-Agent"], Accept: "text/html" },
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 const CLIP_CACHE_MAX = 400;
