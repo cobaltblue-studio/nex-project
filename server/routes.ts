@@ -2407,7 +2407,7 @@ export async function registerRoutes(
 
     if (!(await canBypassVoteLimits(req))) {
       const used = await storage.getDailyBattleVoteCount(getUserId(req));
-      if (used >= MAX_BATTLE_ROUNDS) {
+      if (MAX_BATTLE_ROUNDS != null && used >= MAX_BATTLE_ROUNDS) {
         return res.status(429).json({
           message: apiMsg("오늘 배틀 한도에 도달했습니다", "Daily battle limit reached"),
         });
@@ -2478,7 +2478,7 @@ export async function registerRoutes(
       const bypass = await canBypassVoteLimits(req);
       if (!bypass) {
         const used = await storage.getDailyBattleVoteCount(userId);
-        if (used >= MAX_BATTLE_ROUNDS) {
+        if (MAX_BATTLE_ROUNDS != null && used >= MAX_BATTLE_ROUNDS) {
           return res.status(429).json({
           message: apiMsg("오늘 배틀 한도에 도달했습니다", "Daily battle limit reached"),
         });
@@ -2529,7 +2529,7 @@ export async function registerRoutes(
       const bypass = await canBypassVoteLimits(req);
       if (!bypass) {
         const used = await storage.getDailyBattleVoteCount(userId);
-        if (used >= MAX_BATTLE_ROUNDS) {
+        if (MAX_BATTLE_ROUNDS != null && used >= MAX_BATTLE_ROUNDS) {
           return res.status(429).json({
           message: apiMsg("오늘 배틀 한도에 도달했습니다", "Daily battle limit reached"),
         });

@@ -518,6 +518,7 @@
     "blindTitleOff": "블라인드 끔 — 클릭하면 블라인드 심사 모드.",
     "blindVeil": "장막 뒤…",
     "dailyProgress": "오늘 배틀 {{count}} / {{max}} (일일 한도 {{max}})",
+    "dailyProgressUnlimited": "오늘 배틀 {{count}}판",
     "statsTitle": "오늘 배틀 통계",
     "votesToday": "오늘 투표",
     "battlesPlayed": "진행한 배틀",

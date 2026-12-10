@@ -1,5 +1,8 @@
-/** Max battle votes per listener per UTC day (each completed battle = one vote). */
-export const MAX_BATTLE_ROUNDS = 5;
+/**
+ * Max battle votes per listener per UTC day (each completed battle = one vote).
+ * null = no limit (until there are enough regular listeners; set a number to bring it back).
+ */
+export const MAX_BATTLE_ROUNDS: number | null = null;
 
 /**
  * Cheer / heart likes: enforced per `(userId, trackId)` on the server (`storage.likeTrack`).

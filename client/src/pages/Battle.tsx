@@ -520,7 +520,7 @@ export function Battle() {
     setNexiCue({ type, nonce: nexiNonceRef.current, anchor });
   }, []);
 
-  const { data: dailyCount } = useQuery<{ count: number; dailyMax: number }>({
+  const { data: dailyCount } = useQuery<{ count: number; dailyMax: number | null }>({
     queryKey: ["/api/battles/daily-count"],
     enabled: isAuthenticated,
   });
@@ -535,9 +535,10 @@ export function Battle() {
     refetchInterval: 60000,
   });
 
-  const dailyMax = dailyCount?.dailyMax ?? 5;
-  const displayCount = dailyCount ? Math.min(dailyCount.count, dailyMax) : 0;
-  const limitReached = dailyCount ? dailyCount.count >= dailyMax : false;
+  // dailyMax null = no daily limit.
+  const dailyMax = dailyCount ? dailyCount.dailyMax : 5;
+  const displayCount = dailyCount ? Math.min(dailyCount.count, dailyMax ?? Infinity) : 0;
+  const limitReached = dailyCount != null && dailyMax != null && dailyCount.count >= dailyMax;
   const limitReachedRef = useRef(limitReached);
   limitReachedRef.current = limitReached;
 
@@ -961,7 +962,9 @@ export function Battle() {
           className="text-xs font-black uppercase tracking-[0.18em] md:tracking-[0.35em] text-zinc-400 mt-[4px] md:mt-0 max-w-full break-words px-1"
           data-testid="battle-progress-indicator"
         >
-          {t("battle.dailyProgress", { count: displayCount, max: dailyMax })}
+          {dailyMax == null
+            ? t("battle.dailyProgressUnlimited", { count: displayCount })
+            : t("battle.dailyProgress", { count: displayCount, max: dailyMax })}
         </p>
       </div>
 

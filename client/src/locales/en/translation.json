@@ -518,6 +518,7 @@
     "blindTitleOff": "Blind mode off — click for blind judging.",
     "blindVeil": "Behind the veil…",
     "dailyProgress": "Today's battles {{count}} / {{max}} (daily limit {{max}})",
+    "dailyProgressUnlimited": "Today's battles: {{count}}",
     "statsTitle": "Today battle stats",
     "votesToday": "Votes today",
     "battlesPlayed": "Battles played",
