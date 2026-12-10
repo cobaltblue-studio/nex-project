@@ -3077,6 +3077,14 @@ export async function registerRoutes(
   });
 
   /** Admin: email + in-app alert to a track's creator with a hand-written playback issue/fix. */
+  // Move an MV-section entry into the battle pool (audio). No email to the creator.
+  app.post("/api/admin/tracks/:id/move-to-battle", isAuthenticated, async (req: any, res) => {
+    if (!(await isAdmin(req))) return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
+    const track = await storage.moveTrackToBattlePool(Number(req.params.id));
+    if (!track) return res.status(404).json({ message: apiMsg("트랙을 찾을 수 없습니다", "Track not found") });
+    res.json({ id: track.id, title: track.title, trackType: track.trackType, status: track.status });
+  });
+
   app.post("/api/admin/tracks/:id/notify-playback-issue", isAuthenticated, async (req: any, res) => {
     if (!(await isAdmin(req))) {
       return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });

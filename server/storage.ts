@@ -388,6 +388,7 @@ export interface IStorage {
     opts?: { completed?: boolean; deviceClass?: string | null; referrerHost?: string | null },
   ): Promise<{ counted: boolean; completionUpdated: boolean }>;
   updateTrackStatus(id: number, status: string, aiCraftScore?: number): Promise<void>;
+  moveTrackToBattlePool(id: number): Promise<Track | undefined>;
   updateTrackMetadata(
     id: number,
     data: {
@@ -2149,6 +2150,16 @@ export class DatabaseStorage implements IStorage {
     // This keeps guest play tracking alive without blocking runtime on missing guest-specific columns.
     const guestUserId = `guest:${key.slice(0, 120)}`;
     return this.recordPlay(guestUserId, trackId, { completed: opts?.completed });
+  }
+
+  async moveTrackToBattlePool(id: number): Promise<Track | undefined> {
+    const [row] = await db
+      .update(tracks)
+      .set({ trackType: "audio", status: "BATTLE_POOL" })
+      .where(and(eq(tracks.id, id), eq(tracks.isDeleted, false)))
+      .returning();
+    if (row) this.scheduleRecomputeTrackRankingScore(id);
+    return row;
   }
 
   async updateTrackStatus(id: number, status: string, aiCraftScore?: number): Promise<void> {
