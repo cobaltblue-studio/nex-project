@@ -11,6 +11,7 @@ import {
   isSunoSongUuid,
 } from "@/lib/streamingEmbed";
 import { SunoListenFallback } from "@/components/SunoListenFallback";
+import { chorusPreviewStart } from "@/components/YoutubePlayer";
 import { SunoEmbedOutboundShield } from "@/components/SunoEmbedOutboundShield";
 
 type AudioApiOk = {
@@ -304,6 +305,10 @@ export function SunoInAppPlayer({
           className="pointer-events-none absolute h-px w-px opacity-0"
           playsInline
           preload="auto"
+          onLoadedMetadata={(e) => {
+            // Battle preview: jump to the chorus instead of the intro.
+            if (previewSeconds) e.currentTarget.currentTime = chorusPreviewStart(e.currentTarget.duration, previewSeconds);
+          }}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => {
@@ -325,6 +330,10 @@ export function SunoInAppPlayer({
           src={meta.streamUrl}
           preload="auto"
           className="hidden"
+          onLoadedMetadata={(e) => {
+            // Battle preview: jump to the chorus instead of the intro.
+            if (previewSeconds) e.currentTarget.currentTime = chorusPreviewStart(e.currentTarget.duration, previewSeconds);
+          }}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => {

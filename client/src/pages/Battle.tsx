@@ -24,7 +24,8 @@ import {
   YoutubePlayer,
   extractYoutubeId,
   warmYoutubeIframeApi,
-  randomMiddlePreviewStart,
+  chorusPreviewStart,
+  CHORUS_GUESS_SECONDS,
 } from "@/components/YoutubePlayer";
 import { classifyStreamingSource, buildStreamingIframeSrc } from "@/lib/streamingEmbed";
 import { usePlayableStreamingSrc } from "@/hooks/use-playable-streaming-src";
@@ -80,6 +81,21 @@ interface BattleData {
 }
 
 const PREVIEW_DURATION = 20;
+
+/** SoundCloud's widget ignores #t= deep links; seek through its JS API once it is ready. */
+function seekSoundCloudToChorus(iframe: HTMLIFrameElement, previewLen: number) {
+  const run = () => {
+    const w = (window as any).SC.Widget(iframe);
+    w.bind((window as any).SC.Widget.Events.READY, () =>
+      w.getDuration((ms: number) => w.seekTo(Math.round(chorusPreviewStart(ms / 1000, previewLen) * 1000))),
+    );
+  };
+  if ((window as any).SC?.Widget) return run();
+  const s = document.createElement("script");
+  s.src = "https://w.soundcloud.com/player/api.js";
+  s.onload = run;
+  document.head.appendChild(s);
+}
 
 function isDirectAudioUrl(rawUrl: string, ytId: string | null): boolean {
   return (
@@ -295,7 +311,7 @@ function BattleTrackPlayer({
       setIframeGuessSeek(0);
       return;
     }
-    setIframeGuessSeek(Math.floor(45 + Math.random() * 135));
+    setIframeGuessSeek(CHORUS_GUESS_SECONDS);
   }, [autoplay, rawUrl, ytId, isDirectAudio, track.id]);
 
   const battleYtEmbedSrc =
@@ -384,7 +400,7 @@ function BattleTrackPlayer({
               onLoadedMetadata={(e) => {
                 const audio = e.currentTarget;
                 if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
-                audio.currentTime = randomMiddlePreviewStart(audio.duration, PREVIEW_DURATION);
+                audio.currentTime = chorusPreviewStart(audio.duration, PREVIEW_DURATION);
                 if (autoplay) void audio.play().catch(() => {});
               }}
             />
@@ -415,6 +431,9 @@ function BattleTrackPlayer({
                   ref={streamingIframeRef}
                   key={`battle-stream-${track.id}`}
                   src={battleIframeSrc}
+                  onLoad={(e) => {
+                    if (autoplay && iframeKind === "soundcloud") seekSoundCloudToChorus(e.currentTarget, PREVIEW_DURATION);
+                  }}
                   className="w-full h-full min-h-[120px] pointer-events-none"
                   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                   allowFullScreen

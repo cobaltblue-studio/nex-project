@@ -56,15 +56,8 @@ interface Props {
 const BATTLE_PREVIEW_SECONDS = 20;
 
 /** Exported for battle direct-audio / iframe preview windows (same rule as YouTube battle). */
-export function randomMiddlePreviewStart(durationSec: number, previewLen: number): number {
-  if (!Number.isFinite(durationSec) || durationSec <= previewLen + 2) return 0;
-  const low = Math.max(0, durationSec * 0.25);
-  const high = Math.max(
-    low,
-    Math.min(durationSec * 0.75 - previewLen, durationSec - previewLen),
-  );
-  return low + Math.random() * (high - low);
-}
+export { chorusPreviewStart, CHORUS_GUESS_SECONDS } from "@shared/battleTiming";
+import { chorusPreviewStart } from "@shared/battleTiming";
 
 export function YoutubePlayer({
   videoId,
@@ -135,7 +128,7 @@ export function YoutubePlayer({
     };
 
     /** getDuration() is often 0 on onReady; wait until the player reports a real length. */
-    const startBattleFromRandomMiddle = (p: any) => {
+    const startBattleFromChorus = (p: any) => {
       let attempts = 0;
       const maxAttempts = 50;
       const tick = () => {
@@ -145,7 +138,7 @@ export function YoutubePlayer({
         if (Number.isFinite(dur) && dur > BATTLE_PREVIEW_SECONDS + 2) {
           clearBattlePoll();
           try {
-            const start = randomMiddlePreviewStart(dur, BATTLE_PREVIEW_SECONDS);
+            const start = chorusPreviewStart(dur, BATTLE_PREVIEW_SECONDS);
             if (start > 0) p.seekTo(start, true);
             p.playVideo?.();
           } catch {}
@@ -212,7 +205,7 @@ export function YoutubePlayer({
               iframe?.setAttribute?.("referrerpolicy", "strict-origin-when-cross-origin");
             } catch {}
             if (battleAutoplay) {
-              startBattleFromRandomMiddle(p);
+              startBattleFromChorus(p);
             } else if (autoplay) {
               try {
                 p.playVideo?.();
