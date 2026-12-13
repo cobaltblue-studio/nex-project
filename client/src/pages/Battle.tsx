@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef, useLayoutEffect } from "react";
+import { MAX_BATTLE_ROUNDS } from "@shared/constants";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -555,7 +556,7 @@ export function Battle() {
   });
 
   // dailyMax null = no daily limit.
-  const dailyMax = dailyCount ? dailyCount.dailyMax : 5;
+  const dailyMax = dailyCount ? dailyCount.dailyMax : MAX_BATTLE_ROUNDS;
   const displayCount = dailyCount ? Math.min(dailyCount.count, dailyMax ?? Infinity) : 0;
   const limitReached = dailyCount != null && dailyMax != null && dailyCount.count >= dailyMax;
   const limitReachedRef = useRef(limitReached);
