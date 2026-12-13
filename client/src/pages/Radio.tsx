@@ -19,6 +19,7 @@ import { publicAudioChartSearchParams } from "@shared/constants";
 import { useRecordPlayAfterListen } from "@/hooks/use-record-play-after-listen";
 import { useRecordLikeAfterListen } from "@/hooks/use-record-like-after-listen";
 import { getOfficialGenreIcon } from "@/lib/officialGenreIcon";
+import { RadioStage } from "@/components/RadioStage";
 
 type Track = {
   id: number;
@@ -357,9 +358,13 @@ export default function NexRadio() {
 
             <div className="shrink-0">{genreChips(true)}</div>
 
-            <div className="radio-player-container border border-white/5 rounded-sm overflow-hidden bg-black relative shrink-0" style={{ maxHeight: "45vh" }}>
+            <div className="relative shrink-0 overflow-hidden rounded-2xl border border-white/10 aspect-[4/3] sm:aspect-video" data-testid="radio-stage">
+              <RadioStage genre={genre} />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-end gap-3 sm:bottom-5 sm:left-5 sm:gap-4">
+            <div className="relative aspect-video w-[46%] max-w-[360px] shrink-0 overflow-hidden rounded-lg border border-white/15 bg-black shadow-2xl shadow-black/60">
               {isLoading ? (
-                <div className="aspect-video flex items-center justify-center" style={{ maxHeight: "45vh" }}>
+                <div className="absolute inset-0 flex items-center justify-center">
                   <Loader2 className="w-8 h-8 text-zinc-500 animate-spin" />
                 </div>
               ) : ytVideoId ? (
@@ -372,8 +377,9 @@ export default function NexRadio() {
                   onError={skipBrokenTrack}
                 />
               ) : isSuno ? (
-                <div className="relative min-h-[280px] h-[320px]">
+                <div className="absolute inset-0">
                   <SunoInAppPlayer
+                    compact
                     key={playerKey.current}
                     shareUrl={activeUrl}
                     coverImageUrl={currentTrack?.coverImageUrl}
@@ -384,21 +390,12 @@ export default function NexRadio() {
                   />
                 </div>
               ) : rawForIframe && iframeLoading && !iframeUrl ? (
-                <div
-                  className="aspect-video flex flex-col items-center justify-center gap-2"
-                  style={{ maxHeight: "45vh" }}
-                >
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
                   <Loader2 className="w-8 h-8 text-primary/60 animate-spin" />
                   <p className="text-[11px] text-zinc-400 uppercase tracking-widest">{t("suno.resolving")}</p>
                 </div>
               ) : iframeUrl ? (
-                <div
-                  className={
-                    iframeKind === "soundcloud"
-                      ? "relative min-h-[166px] h-[200px] sm:h-[220px]"
-                      : "relative aspect-video"
-                  }
-                >
+                <div className="absolute inset-0">
                   <iframe
                     key={`${playerKey.current}-${iframeUrl}`}
                     src={iframeUrl}
@@ -411,9 +408,10 @@ export default function NexRadio() {
                   />
                 </div>
               ) : (
-                <div className="aspect-video flex flex-col items-center justify-center gap-3 px-4">
-                  <Music2 className="w-10 h-10 text-zinc-800" strokeWidth={1} />
-                  <p className="text-xs text-zinc-500 uppercase tracking-widest text-center leading-relaxed">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3">
+                  {currentTrack?.coverImageUrl ? <img src={currentTrack.coverImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" /> : null}
+                  <Music2 className="relative w-8 h-8 text-zinc-500" strokeWidth={1} />
+                  <p className="relative text-[11px] text-zinc-300 uppercase tracking-widest text-center leading-relaxed">
                     {iframeError
                       ? iframeError
                       : playlist.length === 0
@@ -421,12 +419,25 @@ export default function NexRadio() {
                         : t("radio.noPlayableLink")}
                   </p>
                   {playlist.length > 0 && !iframeError && (
-                    <button onClick={handleNext} className="text-[11px] text-primary/70 hover:text-primary uppercase tracking-widest transition-colors">
+                    <button onClick={handleNext} className="relative text-[11px] text-primary/70 hover:text-primary uppercase tracking-widest transition-colors">
                       {t("radio.tryNext")}
                     </button>
                   )}
                 </div>
               )}
+            </div>
+                {currentTrack ? (
+                  <div className="min-w-0 flex-1 pb-1">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-arena sm:text-xs">{t("radio.nowPlaying")}</p>
+                    <h2 data-testid="text-now-playing-title" className="mt-1 line-clamp-2 break-keep text-base font-black normal-case leading-tight tracking-tight text-white drop-shadow sm:text-2xl">
+                      {currentTrack.title}
+                    </h2>
+                    <p data-testid="text-now-playing-artist" className="mt-1 truncate text-xs text-zinc-300 sm:text-sm">
+                      {currentTrack.creatorName}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             {currentTrack ? (
@@ -441,7 +452,6 @@ export default function NexRadio() {
                 >
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold text-primary mb-1">{t("radio.nowPlaying")}</p>
                       <div className="flex items-center gap-2 mb-1">
                         {musicChartRank ? (
                           <span
@@ -456,19 +466,6 @@ export default function NexRadio() {
                           {currentTrack.genre}
                         </span>
                       </div>
-                      <h2
-                        data-testid="text-now-playing-title"
-                        className="text-lg font-black uppercase tracking-[0.1em] text-white leading-tight truncate"
-                      >
-                        {currentTrack.title}
-                      </h2>
-                      <p
-                        data-testid="text-now-playing-artist"
-                        className="text-xs text-zinc-400 uppercase tracking-widest mt-0.5 flex items-center gap-1"
-                      >
-                        <Mic2 className="w-3 h-3 shrink-0" />
-                        {currentTrack.creatorName}
-                      </p>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
