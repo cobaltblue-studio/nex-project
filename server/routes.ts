@@ -6,6 +6,7 @@ import { api } from "@shared/routes";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./auth";
 import { db } from "./db";
 import { listeningStreak } from "@shared/listeningStreak";
+import { createTodayBattle, todayStats } from "./todayBattle";
 import { battles, battleVotes, tracks, votes, type Profile } from "@shared/schema";
 import { and, count, eq, isNotNull, sql } from "drizzle-orm";
 import {
@@ -2445,6 +2446,32 @@ export async function registerRoutes(
         ? { active: true, reason: clashNight.reason, poolWeighted: true }
         : { active: false },
     });
+  });
+
+  // Today's battle: one shared pair per KST day. The overall split is revealed only after you vote.
+  app.get("/api/battles/today", async (req: any, res) => {
+    const stats = await todayStats(req.user?.id ? String(req.user.id) : null);
+    if (!stats) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
+    const card = (t: any) => ({ id: t.id, title: t.title, artistName: t.artistName, genre: t.genre, coverImageUrl: t.coverImageUrl });
+    const voted = stats.myPick != null;
+    res.set("Cache-Control", "private, no-store");
+    res.json({
+      day: stats.day,
+      trackA: card(stats.a),
+      trackB: card(stats.b),
+      myPick: stats.myPick,
+      totals: voted ? { a: stats.votesA, b: stats.votesB } : null,
+    });
+  });
+
+  app.post("/api/battles/today", isAuthenticated, async (req: any, res) => {
+    const stats = await todayStats(getUserId(req));
+    if (!stats) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
+    if (stats.myPick != null) return res.status(409).json({ message: apiMsg("오늘의 배틀은 이미 판정했어요", "You already judged today's battle") });
+    const battle = await createTodayBattle();
+    if (!battle) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
+    const enriched = await enrichBattleForPublic(battle as Record<string, unknown>);
+    res.json({ ...enriched, today: true, clashNight: { active: false } });
   });
 
   // Get a specific battle

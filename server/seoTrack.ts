@@ -84,6 +84,10 @@ interface Seo {
   /** Extra pre-escaped HTML appended to the summary (links, lyrics, lists). */
   extraHtml?: string;
   jsonLd: object;
+  /** Page language (default "en"). */
+  lang?: "en" | "ko";
+  /** hreflang → absolute URL. */
+  alternates?: Record<string, string>;
 }
 
 function readShell(): string | null {
@@ -118,7 +122,11 @@ export function inject(html: string, seo: Seo): string {
   const ld = `<script type="application/ld+json">${JSON.stringify(seo.jsonLd).replace(/</g, "\\u003c")}</script>`;
   out = out.replace(/<\/head>/i, () => `    ${ld}\n  </head>`);
   const summary = `<noscript><section id="nex-search-summary" style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h1>${esc(seo.title)}</h1><p>${esc(seo.summary)}</p>${seo.extraHtml || ""}<nav><a href="/music">AI music chart</a> · <a href="/battle">AI music battles</a> · <a href="/ko/about">넥스 소개</a> · <a href="/en/about">About NEX</a></nav></section></noscript>`;
-  out = out.replace(/<html lang="[^"]*"/i, '<html lang="en"');
+  out = out.replace(/<html lang="[^"]*"/i, `<html lang="${seo.lang ?? "en"}"`);
+  if (seo.alternates) {
+    const alt = Object.entries(seo.alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}" />`).join("");
+    out = out.replace(/<\/head>/i, () => `${alt}</head>`);
+  }
   out = out.replace(/<\/body>/i, () => `${summary}</body>`);
   return out;
 }
@@ -207,6 +215,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     for (const t of tracks) {
       const mod = lastmodOf(t.updatedAt || t.createdAt);
       urls.push(xmlLoc(`${ORIGIN}/${t.trackType === "video" ? "mv" : "track"}/${t.id}`, mod, "daily", "0.6"));
+      if (t.trackType !== "video") urls.push(xmlLoc(`${ORIGIN}/ko/track/${t.id}`, mod, "daily", "0.6"));
       const uname = t.creator?.username;
       if (uname && (creators.get(uname) ?? "") < mod) creators.set(uname, mod);
     }
@@ -294,7 +303,7 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     return res.type("html").send(html);
   });
 
-  app.get(["/track/:id", "/mv/:id"], async (req, res, next) => {
+  app.get(["/track/:id", "/mv/:id", "/ko/track/:id"], async (req, res, next) => {
     const id = Number(req.params.id);
     if (!Number.isSafeInteger(id) || id <= 0) return unavailable(res,404);
     let track: any;
@@ -308,7 +317,8 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     if (!shell) return unavailable(res,503);
     const isVideo = track.trackType === "video";
     if (req.path.startsWith("/mv/") && !isVideo) return unavailable(res,404);
-    if (req.path.startsWith("/track/") && isVideo) return res.redirect(301, `/mv/${id}`);
+    if ((req.path.startsWith("/track/") || req.path.startsWith("/ko/track/")) && isVideo) return res.redirect(301, `/mv/${id}`);
+    const ko = req.path.startsWith("/ko/");
 
     const artist = track.artistName || track.creator?.username || "NEX Artist";
     const uname = track.creator?.username;
@@ -317,11 +327,15 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     const toolName = aiToolName(track.aiTool);
     const tool = toolName ? ` made with ${toolName}` : "";
     const kind = isVideo ? "music video" : "track";
-    const title = clip(`${track.title} — ${artist} | NEX 넥스 AI Music`, 70);
+    const title = clip(ko ? `${track.title} — ${artist} | 넥스 NEX AI 음악` : `${track.title} — ${artist} | NEX 넥스 AI Music`, 70);
     const fallback = `${track.title} by ${artist} — an AI-generated ${genre}${kind}${tool}. Listen and vote in head-to-head AI music battles on NEX 넥스.`;
     const about = publicText(track.description);
-    const description = clip(about || fallback, 160);
-    const url = `${ORIGIN}/${isVideo ? "mv" : "track"}/${id}`;
+    const koFallback = `${artist}의 AI ${track.genre ? `${track.genre} ` : ""}음악 「${track.title}」${toolName ? ` (${toolName})` : ""}. 넥스에서 듣고 1:1 AI 음악 배틀에서 직접 투표하세요.`;
+    const description = clip(ko ? koFallback : about || fallback, 160);
+    const enUrl = `${ORIGIN}/${isVideo ? "mv" : "track"}/${id}`;
+    const koUrl = `${ORIGIN}/ko/track/${id}`;
+    const url = ko ? koUrl : enUrl;
+    const alternates = isVideo ? undefined : { en: enUrl, ko: koUrl, "x-default": enUrl };
     const image = safeSeoImageUrl(track.coverImageUrl);
     const plays = Number(track.playsCount ?? track.playCount) || 0;
     const jsonLd = {
@@ -376,7 +390,9 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       (uname ? `<p>Creator: <a href="/profile/${esc(encodeURIComponent(uname))}">${esc(artist)}</a></p>` : "") +
       (lyrics ? `<h2>Lyrics · 가사</h2><p style="white-space:pre-line">${esc(lyrics)}</p>` : "");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-    return res.send(inject(shell, { title, description, url, image, summary, extraHtml, jsonLd }));
+    return res.send(
+      inject(shell, { title, description, url, image, summary: ko ? koSummary : summary, extraHtml, jsonLd, lang: ko ? "ko" : "en", alternates }),
+    );
   });
 
   app.get("/community/:id", async (req, res) => {

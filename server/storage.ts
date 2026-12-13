@@ -72,6 +72,8 @@ import {
   getFridayRankingBonus,
 } from "./clashNight";
 import { eq, desc, and, or, sql, count, gt, gte, ne, inArray, notInArray, isNotNull, isNull } from "drizzle-orm";
+import { ratingFactor } from "@shared/elo";
+import { trackRating } from "./champions";
 
 const RANKING_WEIGHT_BATTLE = 0.5;
 const RANKING_WEIGHT_LIKES = 0.2;
@@ -147,9 +149,11 @@ export function computeRankingScore(input: {
   saveRelistenRate: number;
   uniqueListeners: number;
   createdAt: Date;
+  /** Battle rating (Elo). Scales the battle signal 0.8–1.2× by strength of opposition beaten. */
+  rating?: number;
 }): number {
   const battleQuality = input.battleWins * 2 + input.battleTotal;
-  const battleNorm = Math.log1p(Math.max(0, battleQuality));
+  const battleNorm = Math.log1p(Math.max(0, battleQuality)) * ratingFactor(input.rating);
   const likesNorm = Math.log1p(Math.max(0, input.likesCount));
   const playsNorm = Math.log1p(Math.max(0, input.playCount));
   const followersNorm = Math.log1p(Math.max(0, input.followerCount));
@@ -971,6 +975,7 @@ export class DatabaseStorage implements IStorage {
         saveRelistenRate,
         uniqueListeners: m.uniqueListenersCount,
         createdAt: t.createdAt,
+        rating: await trackRating(trackId).catch(() => undefined),
       });
     }
 

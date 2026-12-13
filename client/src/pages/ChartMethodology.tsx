@@ -125,6 +125,13 @@ export default function ChartMethodology() {
           )}
         </p>
 
+        <p id="rating" className="scroll-mt-20">
+          {L(
+            "배틀 성적에는 레이팅(Elo)이 함께 반영됩니다. 모든 곡은 1500에서 시작하고, 이길 때마다 오르고 질 때마다 내려갑니다. 강한 곡을 이기면 크게 오르고 약한 곡을 이기면 조금 오릅니다. 레이팅에 따라 배틀 점수에 0.8~1.2배를 곱하므로, 많이 싸운 곡보다 강한 상대를 이긴 곡이 더 높이 올라갑니다. 레이팅은 곡 페이지에 공개됩니다.",
+            "Battle performance is weighted by a rating (Elo). Every track starts at 1500, rises with each win and falls with each loss; beating a strong track moves it far more than beating a weak one. The battle signal is multiplied by 0.8–1.2× according to the rating, so beating strong rivals counts for more than simply playing many battles. Ratings are shown on each track page.",
+          )}
+        </p>
+
         <p>
           {L(
             "현재 승격 기준은 배틀 10회 이상, 승률 55% 이상입니다. 이 기준을 넘으면 차트에 오를 수 있지만, TOP 100 순위·순위 유지·노출·수익을 보장하지는 않습니다.",

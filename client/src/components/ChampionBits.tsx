@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, Crown, Trophy, X as XIcon } from "lucide-react";
 import { isStudioCreator } from "@shared/champions";
 import { trackCoverUrl } from "@/lib/trackCover";
-import { useChampions, weekRange, winRate, type ChampionEntry } from "@/lib/champions";
+import { useChampions, useRatings, weekRange, winRate, type ChampionEntry } from "@/lib/champions";
 
 const useKo = () => Boolean(useTranslation().i18n.language?.startsWith("ko"));
 
@@ -71,6 +71,42 @@ export function CreatorChampionBadge({ trackIds }: { trackIds: number[] }) {
       <Trophy className="h-3.5 w-3.5" aria-hidden />
       {ko ? `주간 챔피언 ${n}회` : `Weekly champion ×${n}`}
     </Link>
+  );
+}
+
+/** Battle rating (Elo) chip for a track page. */
+export function RatingChip({ trackId }: { trackId: number }) {
+  const ko = useKo();
+  const r = useRatings().data?.ratings[String(trackId)];
+  if (r == null) return null;
+  return (
+    <Link
+      href="/chart-methodology#rating"
+      title={ko ? "배틀 레이팅: 강한 곡을 이길수록 크게 오릅니다 (시작 1500)" : "Battle rating: beating stronger tracks moves it more (starts at 1500)"}
+      className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2.5 py-1 text-xs font-bold text-zinc-200 hover:text-white"
+      data-testid="chip-rating"
+    >
+      {ko ? "레이팅" : "Rating"} {r}
+    </Link>
+  );
+}
+
+/** This week's upsets: wins over a track rated 100+ points higher. */
+export function UpsetList() {
+  const ko = useKo();
+  const ups = useRatings().data?.upsets ?? [];
+  if (!ups.length) return <p className="text-sm text-zinc-400">{ko ? "이번 주에는 아직 이변이 없습니다." : "No upsets yet this week."}</p>;
+  return (
+    <ul className="space-y-2">
+      {ups.map((u) => (
+        <li key={`${u.winnerId}-${u.loserId}-${u.at}`} className="break-keep text-sm text-zinc-200">
+          <Link href={`/track/${u.winnerId}`} className="font-semibold text-white hover:underline">{u.winner.title}</Link>
+          {ko ? " 이(가) " : " beat "}
+          <Link href={`/track/${u.loserId}`} className="hover:underline">{u.loser.title}</Link>
+          {ko ? ` 을(를) 꺾었습니다 · 레이팅 차이 ${u.gap}` : ` · rated ${u.gap} higher`}
+        </li>
+      ))}
+    </ul>
   );
 }
 

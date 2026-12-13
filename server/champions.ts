@@ -2,7 +2,8 @@ import type { Express } from "express";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "./db";
 import { battles, battleVotes, profiles, tracks } from "@shared/schema";
-import { battleReport, championBoard, isStudioCreator, type BattleOutcome } from "@shared/champions";
+import { battleReport, championBoard, isStudioCreator, weekStartKst, type BattleOutcome } from "@shared/champions";
+import { computeRatings } from "@shared/elo";
 
 type TrackCard = {
   id: number;
@@ -15,7 +16,7 @@ type TrackCard = {
 };
 
 // ponytail: whole-table scan cached 5 min; move to a weekly snapshot table once votes reach ~1e6.
-let cache: { at: number; outcomes: BattleOutcome[]; studioTrackIds: Set<number> } | null = null;
+let cache: { at: number; outcomes: BattleOutcome[]; studioTrackIds: Set<number>; elo?: ReturnType<typeof computeRatings> } | null = null;
 
 async function loadOutcomes() {
   if (cache && Date.now() - cache.at < 5 * 60_000) return cache;
@@ -62,7 +63,44 @@ export async function trackBattleFacts(id: number) {
   return { ...battleReport(outcomes, id).allTime, championWeeks };
 }
 
+async function elo() {
+  const c = await loadOutcomes();
+  return (c.elo ??= computeRatings(c.outcomes));
+}
+
+/** Current Elo of a track (undefined until it has played). ponytail: up to 5 min stale via the outcome cache. */
+export async function trackRating(id: number): Promise<number | undefined> {
+  const r = (await elo()).ratings.get(id);
+  return r == null ? undefined : Math.round(r);
+}
+
+/** Most recent finished week's champion (null until one exists). */
+export async function lastWeekChampion() {
+  const { outcomes, studioTrackIds } = await loadOutcomes();
+  const board = championBoard(outcomes, studioTrackIds);
+  const w = board.weeks.filter((x) => !x.isCurrent && x.top[0]).sort((a, b) => b.weekStart.localeCompare(a.weekStart))[0];
+  if (!w) return null;
+  const top = w.top[0];
+  const card = (await trackCards([top.trackId])).get(top.trackId);
+  return card ? { weekStart: w.weekStart, season: w.season, wins: top.wins, losses: top.losses, track: card } : null;
+}
+
 export function registerChampionRoutes(app: Express) {
+  // Battle ratings (Elo) + this week's upsets (a win over a track rated 100+ higher).
+  app.get("/api/ratings", async (_req, res) => {
+    const { ratings, upsets } = await elo();
+    const week = weekStartKst(new Date());
+    const recent = upsets.filter((u) => weekStartKst(u.at) === week).slice(-8).reverse();
+    const cards = await trackCards(Array.from(new Set(recent.flatMap((u) => [u.winnerId, u.loserId]))));
+    res.set("Cache-Control", "public, max-age=120");
+    res.json({
+      ratings: Object.fromEntries(Array.from(ratings, ([id, r]) => [id, Math.round(r)])),
+      upsets: recent
+        .map((u) => ({ ...u, winner: cards.get(u.winnerId) ?? null, loser: cards.get(u.loserId) ?? null }))
+        .filter((u) => u.winner && u.loser),
+    });
+  });
+
   // Weekly champions, current race, seasons (hall of fame). NEX Studio tracks never place.
   app.get("/api/champions", async (_req, res) => {
     const { outcomes, studioTrackIds } = await loadOutcomes();

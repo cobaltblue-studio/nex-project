@@ -12,7 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { YoutubePlayer, extractYoutubeId } from "@/components/YoutubePlayer";
 import { TrackAdminActions } from "@/components/TrackAdminActions";
 import { useTranslation } from "react-i18next";
-import { ChampionBadge, StudioBadge } from "@/components/ChampionBits";
+import { ChampionBadge, RatingChip, StudioBadge } from "@/components/ChampionBits";
 import { api } from "@shared/routes";
 import { buildStreamingIframeSrc, classifyStreamingSource, urlLooksLikeSunoShare } from "@/lib/streamingEmbed";
 import { usePlayableStreamingSrc } from "@/hooks/use-playable-streaming-src";
@@ -23,8 +23,11 @@ import { isTrackDetailPath } from "@/lib/trackRoute";
 
 export function TrackDetail() {
   const { t } = useTranslation();
-  const [, params] = useRoute("/track/:id");
+  const [, enParams] = useRoute("/track/:id");
+  const [, koParams] = useRoute("/ko/track/:id");
+  const params = enParams ?? koParams;
   const [location, setLocation] = useLocation();
+  const trackBase = koParams ? "/ko/track" : "/track";
   const { toast } = useToast();
   const { user, isAuthenticated } = useAuth();
 
@@ -163,7 +166,7 @@ export function TrackDetail() {
     setIsTransitioning(true);
     playerKey.current += 1;
     setCurrentTrackId(nextTrack.id);
-    setLocation(`/track/${nextTrack.id}`, { replace: false });
+    setLocation(`${trackBase}/${nextTrack.id}`, { replace: false });
     setTimeout(() => setIsTransitioning(false), 400);
   }, [canAutoAdvance, nextTrack, isTransitioning, setLocation]);
 
@@ -174,7 +177,7 @@ export function TrackDetail() {
     setIsTransitioning(true);
     playerKey.current += 1;
     setCurrentTrackId(prevTrack.id);
-    setLocation(`/track/${prevTrack.id}`, { replace: false });
+    setLocation(`${trackBase}/${prevTrack.id}`, { replace: false });
     setTimeout(() => setIsTransitioning(false), 400);
   }, [prevTrack, isTransitioning, setLocation]);
 
@@ -591,6 +594,7 @@ export function TrackDetail() {
                 </Link>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <ChampionBadge trackId={track.id} />
+                  <RatingChip trackId={track.id} />
                   <StudioBadge creatorId={(track as { creatorId?: number }).creatorId} />
                   <Link href={`/track/${track.id}/report`} className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs font-bold text-zinc-200 hover:border-arena hover:text-white">
                     {t("trackDetail.battleReport", { defaultValue: "Battle report" })}

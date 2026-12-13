@@ -111,3 +111,14 @@ test('TOP 100 page carries the live chart as ItemList JSON-LD and an escaped bot
   assert.ok(r.body.includes('https://nexmusic.ai/track/1'));
   assert.ok(!r.body.includes('<script>alert'));
 });
+test('Korean track URL: ko lang, own canonical, reciprocal hreflang; listed in sitemap', async () => {
+  const ko = await request('/ko/track/:id', '1');
+  assert.equal(ko.code, 200);
+  assert.ok(ko.body.includes('<html lang="ko"'));
+  assert.ok(ko.body.includes('rel="canonical" href="https://nexmusic.ai/ko/track/1"'));
+  assert.ok(ko.body.includes('hreflang="en" href="https://nexmusic.ai/track/1"'));
+  const en = await request('/track/:id', '1');
+  assert.ok(en.body.includes('hreflang="ko" href="https://nexmusic.ai/ko/track/1"'));
+  assert.ok((await request('/sitemap.xml')).body.includes('https://nexmusic.ai/ko/track/1'));
+  assert.ok(!(await request('/sitemap.xml')).body.includes('/ko/track/2')); // MVs have no Korean URL
+});

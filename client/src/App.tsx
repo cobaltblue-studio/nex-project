@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Switch, Route } from "wouter";
 import { lazy, Suspense, type ComponentType } from "react";
 import { queryClient } from "./lib/queryClient";
@@ -23,6 +25,14 @@ const CreatorList = lazyNamed(() => import("@/pages/CreatorList"), "CreatorList"
 const ProfileMe = lazyNamed(() => import("@/pages/ProfileMe"), "ProfileMe");
 const CreatorAnalytics = lazyNamed(() => import("@/pages/CreatorAnalytics"), "CreatorAnalytics");
 const TrackDetail = lazyNamed(() => import("@/pages/WorkDetail"), "TrackDetail");
+/** /ko/track/:id — the Korean-language URL of a track page (search engines index it separately). */
+function KoTrackDetail() {
+  const { i18n } = useTranslation();
+  useEffect(() => {
+    if (!i18n.language?.startsWith("ko")) void i18n.changeLanguage("ko");
+  }, [i18n]);
+  return <TrackDetail />;
+}
 const MVDetail = lazyNamed(() => import("@/pages/MVDetail"), "MVDetail");
 const UploadTrack = lazyNamed(() => import("@/pages/UploadTrack"), "UploadTrack");
 const MyTracks = lazyNamed(() => import("@/pages/MyTracks"), "MyTracks");
@@ -78,6 +88,7 @@ function Router() {
         <Route path="/chart-methodology" component={ChartMethodology} />
         <Route path="/track/:id/report" component={BattleReport} />
         <Route path="/track/:id" component={TrackDetail} />
+        <Route path="/ko/track/:id" component={KoTrackDetail} />
         <Route path="/hall-of-fame" component={HallOfFame} />
         <Route path="/guide" component={Guide} />
         <Route path="/pricing" component={Guide} />

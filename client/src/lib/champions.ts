@@ -25,3 +25,10 @@ export function weekRange(weekStart: string): string {
 }
 
 export const winRate = (e: { wins: number; losses: number }) => Math.round((100 * e.wins) / Math.max(1, e.wins + e.losses));
+
+type RatingCard = { id: number; title: string; creatorName: string | null };
+export type RatingsData = {
+  ratings: Record<string, number>;
+  upsets: Array<{ winnerId: number; loserId: number; gap: number; at: string; winner: RatingCard; loser: RatingCard }>;
+};
+export const useRatings = () => useQuery<RatingsData>({ queryKey: ["/api/ratings"], staleTime: 120_000 });

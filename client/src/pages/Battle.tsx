@@ -35,6 +35,9 @@ import { BlindRevealRitual } from "@/components/BlindRevealRitual";
 import { IntentDuelChips, readLastClashIntent, type ClashIntentId } from "@/components/IntentDuelChips";
 import { ArenaShareCard } from "@/components/ArenaShareCard";
 import { BattleStoryCardButton } from "@/components/BattleStoryCardButton";
+import { TodayBattleCard } from "@/components/TodayBattleCard";
+
+const TODAY_GENRE = "__today__";
 import { FridayClashNightChrome } from "@/components/FridayClashNightChrome";
 import { useClashNight } from "@/hooks/use-clash-night";
 import { prefetchPlayableStreamingEmbed, warmStreamingEmbedOrigins } from "@/lib/prefetchStreamingEmbed";
@@ -573,7 +576,7 @@ export function Battle() {
 
   const createBattleMutation = useMutation({
     mutationFn: (genre: string) =>
-      apiRequest("POST", "/api/battles/new", {
+      genre === TODAY_GENRE ? apiRequest("POST", "/api/battles/today", {}) : apiRequest("POST", "/api/battles/new", {
         genre,
         ...(sendServerPreview ? { clashNightPreview: true } : {}),
       }),
@@ -641,6 +644,7 @@ export function Battle() {
 
       void queryClient.invalidateQueries({ queryKey: ["/api/tracks"] });
       void queryClient.invalidateQueries({ queryKey: ["/api/battles/daily-count"] });
+      void queryClient.invalidateQueries({ queryKey: ["/api/battles/today"] });
       void queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
     },
     onError: (err: any, _variables, _ctx) => {
@@ -776,7 +780,7 @@ export function Battle() {
       return;
     }
     setPhase("loading");
-    createBattleMutation.mutate(selectedGenre);
+    createBattleMutation.mutate(selectedGenre === TODAY_GENRE ? "ALL" : selectedGenre);
   }, [selectedGenre, createBattleMutation]);
 
   useEffect(() => {
@@ -1048,6 +1052,7 @@ export function Battle() {
                 <div className="w-full text-left">
                   <LatestBattleCard showJudgeButton={false} />
                 </div>
+                <TodayBattleCard canPlay={false} />
                 <p className="text-sm text-zinc-300">
                   {t("battle.guestPrompt")}
                 </p>
@@ -1064,6 +1069,8 @@ export function Battle() {
                 </a>
               </div>
             ) : (
+              <div className="flex w-full flex-col items-center gap-5">
+              <TodayBattleCard canPlay onPlay={() => startBattle(TODAY_GENRE)} />
               <button
                 onClick={() => startBattle("ALL")}
                 data-testid="button-start-battle"
@@ -1075,6 +1082,7 @@ export function Battle() {
               >
                 {clashNight ? t("battle.clashNightEnter") : t("battle.startNow")}
               </button>
+              </div>
             )}
           </motion.div>
         )}
@@ -1225,7 +1233,7 @@ export function Battle() {
             )}
 
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-400 mb-1 md:mb-3">
-              Which track wins the {selectedGenre} battle?
+              Which track wins the {selectedGenre === TODAY_GENRE ? "today's" : selectedGenre} battle?
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 battle-vote-grid">
               <BattleBlindCard
@@ -1385,6 +1393,10 @@ export function Battle() {
                 intent={clashIntent}
                 handoffReady={!verdictRitualOpen && !blindRevealOpen}
               />
+            )}
+
+            {(battle as any).today && (
+              <div className="flex justify-center"><TodayBattleCard canPlay={false} /></div>
             )}
 
             {winnerTrack && (

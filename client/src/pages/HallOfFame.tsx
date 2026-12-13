@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { Crown, ShieldCheck, Trophy } from "lucide-react";
-import { ChampionRow } from "@/components/ChampionBits";
+import { ChampionRow, UpsetList } from "@/components/ChampionBits";
 import { useChampions, weekRange } from "@/lib/champions";
 
 export function HallOfFame() {
@@ -69,6 +69,11 @@ export function HallOfFame() {
           ))}
         </section>
       ) : null}
+
+      <section className={box} id="upsets">
+        <h2 className="mb-2 text-lg font-bold normal-case tracking-normal text-white">{ko ? "이번 주 이변" : "Upsets this week"}</h2>
+        <UpsetList />
+      </section>
 
       <section className="rounded-2xl border border-[hsl(var(--nex-wow-teal)/0.35)] bg-[hsl(var(--nex-wow-teal)/0.08)] p-5" id="rules">
         <h2 className="flex items-center gap-2 text-lg font-bold normal-case tracking-normal text-white">

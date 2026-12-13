@@ -294,6 +294,11 @@ app.use((req, res, next) => {
     .then(() => console.log("[boot] ranking scores recalculated"))
     .catch((err) => console.error("[boot] recalculateAllRankingScores failed:", err));
 
+  if (process.env.NODE_ENV === "production") {
+    const { startChampionAnnouncer } = await import("./championAnnounce");
+    startChampionAnnouncer(storage);
+  }
+
   const { backfillCommunityEnglishTranslations } = await import("./communityLocalize");
   void (async () => {
     for (let round = 0; round < 30; round += 1) {
