@@ -5,6 +5,7 @@ import { seed } from "./seed";
 import { api } from "@shared/routes";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./auth";
 import { db } from "./db";
+import { listeningStreak } from "@shared/listeningStreak";
 import { battles, battleVotes, tracks, votes, type Profile } from "@shared/schema";
 import { and, count, eq, isNotNull, sql } from "drizzle-orm";
 import {
@@ -2320,11 +2321,15 @@ export async function registerRoutes(
   });
 
   app.get("/api/battles/daily-count", isAuthenticated, async (req: any, res) => {
+    const userId = getUserId(req);
+    // ponytail: per-request scan of one user's vote times; cache or store per-day once a user has ~10k votes.
+    const voteTimes = (await db.select({ at: battleVotes.votedAt }).from(battleVotes).where(eq(battleVotes.userId, userId))).map((r) => r.at);
+    const streak = listeningStreak(voteTimes);
     if (await canBypassVoteLimits(req)) {
-      return res.json({ count: 0, dailyMax: MAX_BATTLE_ROUNDS });
+      return res.json({ count: 0, dailyMax: MAX_BATTLE_ROUNDS, streak });
     }
-    const count = await storage.getDailyBattleVoteCount(getUserId(req));
-    res.json({ count, dailyMax: MAX_BATTLE_ROUNDS });
+    const count = await storage.getDailyBattleVoteCount(userId);
+    res.json({ count, dailyMax: MAX_BATTLE_ROUNDS, streak });
   });
 
   app.get("/api/boost/me", isAuthenticated, async (req: any, res) => {

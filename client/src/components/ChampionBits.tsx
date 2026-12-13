@@ -55,6 +55,25 @@ export function ChampionBadge({ trackId, compact = false, className = "" }: { tr
   );
 }
 
+/** Creator profile: weekly titles won by any of this creator's tracks. */
+export function CreatorChampionBadge({ trackIds }: { trackIds: number[] }) {
+  const ko = useKo();
+  const { data } = useChampions();
+  const ids = new Set(trackIds);
+  const n = (data?.weeks ?? []).filter((w) => !w.isCurrent && w.top[0] && ids.has(w.top[0].trackId)).length;
+  if (!n) return null;
+  return (
+    <Link
+      href="/hall-of-fame"
+      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[hsl(var(--nex-wow-ember)/0.18)] px-2.5 py-1 text-xs font-bold text-arena"
+      data-testid="badge-creator-champion"
+    >
+      <Trophy className="h-3.5 w-3.5" aria-hidden />
+      {ko ? `주간 챔피언 ${n}회` : `Weekly champion ×${n}`}
+    </Link>
+  );
+}
+
 function Cover({ e, size }: { e: ChampionEntry; size: string }) {
   const src = trackCoverUrl(e.track);
   return src ? (

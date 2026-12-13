@@ -77,7 +77,7 @@ export function HallOfFame() {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-zinc-300">
           <li>{ko ? "기간: 월요일 0시 ~ 일요일 24시 (한국 시간)" : "Week: Monday 00:00 – Sunday 24:00 (Korea time)"}</li>
           <li>{ko ? "기준: 그 주 배틀 승리 수 1위. 같으면 승률이 높은 곡" : "Most battle wins that week; ties go to the higher win rate"}</li>
-          <li>{ko ? "집계되는 표: 로그인한 1인 1표, 두 곡을 각각 20초 이상 들은 것이 서버에서 확인된 표만" : "Only signed-in, one-person-one-vote picks where the server confirmed both 20-second previews"}</li>
+          <li>{ko ? "집계되는 표: 로그인한 1인 1표, 두 곡의 20초 미리듣기를 실제로 들은 것이 서버에서 확인된 표만" : "Only signed-in, one-person-one-vote picks where the server confirmed both 20-second previews were played"}</li>
           <li>{ko ? "NEX Studio(운영진) 곡은 순위에는 그대로 오르지만 챔피언·상금 대상에서는 제외" : "NEX Studio (team) tracks rank normally but never take titles or prizes"}</li>
         </ul>
         <Link href="/chart-methodology#trust" className="mt-3 inline-block text-sm font-semibold text-verdict hover:underline">

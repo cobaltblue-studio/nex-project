@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { publicAudioChartSearchParams, isCreatorProfileRole } from "@shared/constants";
 import { GuestCheerModal } from "@/components/GuestCheerModal";
 import { TrackNewBadge } from "@/components/TrackNewBadge";
+import { CreatorChampionBadge } from "@/components/ChampionBits";
 
 type BattleSummary = {
   trackId: number;
@@ -278,6 +279,7 @@ export function ProfileMe() {
                 {isCreatorProfileRole(creatorProfile?.role) && (
                   <span className="text-[11px] font-bold uppercase tracking-widest border border-primary/40 text-primary px-2 py-0.5 rounded-sm shrink-0">CREATOR</span>
                 )}
+                <CreatorChampionBadge trackIds={creatorTracks.map((t: any) => Number(t.id))} />
                 {!isOwnProfile && isCreatorProfileRole(creatorProfile?.role) && (
                   <motion.button
                     type="button"

@@ -103,3 +103,9 @@ export function resolveHomeWeekBackground(now: Date = new Date()): HomeWeekBg {
   }
   return HOME_WEEK_BACKGROUNDS.find((b) => b.day === day) ?? HOME_WEEK_BACKGROUNDS[0];
 }
+
+/** Responsive WebP set (1280/1920 re-encodes + the 3840 original); phones load ~130KB instead of ~1.1MB. Mirrored by the preload in client/index.html. */
+export function homeBgSrcSet(bg: HomeWeekBg): string {
+  const base = bg.webp.replace(/\.webp$/, "");
+  return `${base}-1280.webp 1280w, ${base}-1920.webp 1920w, ${bg.webp} 3840w`;
+}

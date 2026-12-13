@@ -26,8 +26,8 @@ const REASONS: { icon: typeof Crown; t: L; d: L; href?: string }[] = [
 
 const TRUST: L[] = [
   { ko: "Google 로그인 1인 1표. 로그인하지 않은 표는 순위에 들어가지 않습니다", en: "One Google sign-in, one vote. Signed-out picks never count" },
-  { ko: "두 곡을 각각 20초 이상 들었는지 서버가 직접 확인한 표만 집계합니다", en: "The server confirms both 20-second previews before a vote counts" },
-  { ko: "투표 품앗이·맞투표가 적발되면 해당 표를 집계에서 뺍니다", en: "Vote swaps are removed from the count when detected" },
+  { ko: "두 곡의 20초 미리듣기를 실제로 들었는지 서버가 직접 확인한 표만 집계합니다", en: "The server confirms both 20-second previews were played before a vote counts" },
+  { ko: "중복·비정상 투표는 집계에서 뺄 수 있습니다", en: "Duplicate or abnormal votes can be excluded from the count" },
   { ko: "차트 점수 공식은 모두 공개합니다", en: "The full chart formula is public" },
   { ko: "돈으로 표·순위·배틀 대진을 살 수 없습니다. 유료 회원 표도 1표입니다", en: "Money never buys votes, rank or match-ups. A paid member's vote is still one vote" },
 ];

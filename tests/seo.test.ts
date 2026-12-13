@@ -104,3 +104,10 @@ test('production build splits route code into multiple JavaScript chunks',()=>{
  const largest=Math.max(...files.map(name=>fs.statSync(`client/dist/assets/${name}`).size));
   assert.ok(largest<450_000,`largest JS chunk is ${largest} bytes`);
 });
+test('TOP 100 page carries the live chart as ItemList JSON-LD and an escaped bot list', async () => {
+  const r = await request('/music');
+  assert.equal(r.code, 200);
+  assert.ok(r.body.includes('"@type":"ItemList"'));
+  assert.ok(r.body.includes('https://nexmusic.ai/track/1'));
+  assert.ok(!r.body.includes('<script>alert'));
+});

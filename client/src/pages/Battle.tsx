@@ -34,6 +34,7 @@ import { ClashVerdictRitual } from "@/components/ClashVerdictRitual";
 import { BlindRevealRitual } from "@/components/BlindRevealRitual";
 import { IntentDuelChips, readLastClashIntent, type ClashIntentId } from "@/components/IntentDuelChips";
 import { ArenaShareCard } from "@/components/ArenaShareCard";
+import { BattleStoryCardButton } from "@/components/BattleStoryCardButton";
 import { FridayClashNightChrome } from "@/components/FridayClashNightChrome";
 import { useClashNight } from "@/hooks/use-clash-night";
 import { prefetchPlayableStreamingEmbed, warmStreamingEmbedOrigins } from "@/lib/prefetchStreamingEmbed";
@@ -540,7 +541,7 @@ export function Battle() {
     setNexiCue({ type, nonce: nexiNonceRef.current, anchor });
   }, []);
 
-  const { data: dailyCount } = useQuery<{ count: number; dailyMax: number | null }>({
+  const { data: dailyCount } = useQuery<{ count: number; dailyMax: number | null; streak?: { current: number; best: number; votedToday: boolean } }>({
     queryKey: ["/api/battles/daily-count"],
     enabled: isAuthenticated,
   });
@@ -986,6 +987,13 @@ export function Battle() {
             ? t("battle.dailyProgressUnlimited", { count: displayCount })
             : t("battle.dailyProgress", { count: displayCount, max: dailyMax })}
         </p>
+        {dailyCount?.streak && dailyCount.streak.current > 0 && (
+          <p className="mt-1 text-xs font-bold text-orange-300" data-testid="battle-listening-streak">
+            {t("battle.listeningStreak", { count: dailyCount.streak.current })}
+            {dailyCount.streak.current >= 28 ? ` · ${t("battle.streakBadgeSeason")}` : dailyCount.streak.current >= 7 ? ` · ${t("battle.streakBadgeWeek")}` : ""}
+            {!dailyCount.streak.votedToday ? ` · ${t("battle.streakKeepToday")}` : ""}
+          </p>
+        )}
       </div>
 
       {phase !== "vote" && (
@@ -1376,6 +1384,22 @@ export function Battle() {
                 })}
                 intent={clashIntent}
                 handoffReady={!verdictRitualOpen && !blindRevealOpen}
+              />
+            )}
+
+            {winnerTrack && (
+              <BattleStoryCardButton
+                battleId={battle.id}
+                winnerTrackId={winnerTrack.id}
+                battleGenre={(winnerTrack as any).genre ?? ""}
+                winnerTitle={winnerTrack.title}
+                winnerCreator={winnerTrack.creatorName}
+                winnerCoverUrl={(winnerTrack as any).coverImageUrl ?? null}
+                trackATitle={battle.trackA.title}
+                trackBTitle={battle.trackB.title}
+                pctA={pctA}
+                pctB={pctB}
+                totalVotes={totalVotes}
               />
             )}
 

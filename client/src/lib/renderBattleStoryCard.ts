@@ -361,7 +361,9 @@ export async function renderBattleStoryCardPng(input: BattleStoryCardInput): Pro
   const barH = 108;
   const barGap = 14;
 
-  drawBattleResultBar(
+  // A one- or two-vote split (100:0) says nothing about the songs: only draw the bars once a few people voted.
+  const showBars = (input.totalVotes ?? 0) >= 3;
+  if (showBars) drawBattleResultBar(
     ctx,
     barX,
     barY,
@@ -372,7 +374,7 @@ export async function renderBattleStoryCardPng(input: BattleStoryCardInput): Pro
     "A",
     input.trackATitle,
   );
-  drawBattleResultBar(
+  if (showBars) drawBattleResultBar(
     ctx,
     barX,
     barY + barH + barGap,

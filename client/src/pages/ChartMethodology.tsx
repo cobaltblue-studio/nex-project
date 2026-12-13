@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 
 const TRUST = [
   { ko: "Google 로그인 1인 1표. 로그인하지 않은 표는 순위에 들어가지 않습니다.", en: "One Google sign-in, one vote. Signed-out picks never reach the ranking." },
-  { ko: "두 곡을 각각 20초 이상 들었는지 서버가 시간까지 확인한 표만 집계합니다.", en: "A vote counts only after the server confirms both 20-second previews actually took that long." },
-  { ko: "하루 배틀 수에 한도가 있고, 투표 품앗이·맞투표가 적발되면 해당 표를 뺍니다.", en: "Daily battles are capped, and detected vote swaps are removed." },
+  { ko: "두 곡의 20초 미리듣기를 실제로 들었는지 서버가 시간까지 확인한 표만 집계합니다.", en: "A vote counts only after the server confirms, by timing, that both 20-second previews were actually played." },
+  { ko: "한 배틀에는 한 번만 투표할 수 있고, 중복·비정상 투표는 집계에서 뺄 수 있습니다.", en: "Each battle takes one vote per person, and duplicate or abnormal votes can be excluded." },
   { ko: "운영진 곡은 크리에이터가 충분히 모일 때까지 차트 맨 아래에 두고, 주간 챔피언·상금 대상에서도 제외합니다.", en: "Until the community grows, NEX team tracks sit below every creator track and are excluded from champion titles and prizes." },
   { ko: "돈으로 표·순위·배틀 대진을 살 수 없습니다. 유료 기능이 생겨도 1인 1표는 그대로입니다.", en: "Money never buys votes, rank or match-ups. Paid features will not change one person, one vote." },
 ];

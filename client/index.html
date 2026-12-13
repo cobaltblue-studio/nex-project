@@ -27,6 +27,20 @@
     <link rel="alternate" type="application/rss+xml" title="NEX 넥스 — New AI Music" href="https://nexmusic.ai/rss.xml" />
     <meta name="theme-color" content="#0B0E16" />
     <meta name="mobile-web-app-capable" content="no" />
+    <script>
+      // Preload today's Home background (LCP) before the JS bundle mounts it. Keep in sync with lib/homeWeekBackground.ts.
+      (function () {
+        if (location.pathname !== "/") return;
+        var m = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+        var d = m[new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", weekday: "short" }).format(new Date())] || 1;
+        var b = "/backgrounds/nex-home-week-" + d;
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.type = "image/webp"; l.setAttribute("fetchpriority", "high");
+        l.setAttribute("imagesrcset", b + "-1280.webp 1280w, " + b + "-1920.webp 1920w, " + b + ".webp 3840w");
+        l.setAttribute("imagesizes", "100vw");
+        document.head.appendChild(l);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">

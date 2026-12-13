@@ -55,6 +55,13 @@ async function trackCards(ids: number[]): Promise<Map<number, TrackCard>> {
   );
 }
 
+/** All-time battle record + champion weeks of one track (for the bot-facing track page). */
+export async function trackBattleFacts(id: number) {
+  const { outcomes, studioTrackIds } = await loadOutcomes();
+  const championWeeks = championBoard(outcomes, studioTrackIds).weeks.filter((w) => !w.isCurrent && w.top[0]?.trackId === id).length;
+  return { ...battleReport(outcomes, id).allTime, championWeeks };
+}
+
 export function registerChampionRoutes(app: Express) {
   // Weekly champions, current race, seasons (hall of fame). NEX Studio tracks never place.
   app.get("/api/champions", async (_req, res) => {

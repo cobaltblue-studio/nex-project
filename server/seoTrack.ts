@@ -256,6 +256,44 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     return res.send(xml);
   });
 
+  // TOP 100 page: prerendered shell + the live chart as ItemList JSON-LD and a plain list for bots.
+  app.get("/music", async (_req, res, next) => {
+    let html: string;
+    let top: any[];
+    try {
+      html = fs.readFileSync(path.join(CLIENT_DIST, "music", "index.html"), "utf8");
+      const { isStudioCreator } = await import("@shared/champions");
+      top = (await storage.getTracks({ status: "CHART", sortBy: "rankingScore", limit: 100 }))
+        .filter(isIndexableTrack)
+        .sort((a: any, b: any) => Number(isStudioCreator(a.creatorId)) - Number(isStudioCreator(b.creatorId)));
+    } catch {
+      return next();
+    }
+    if (!top.length) return next();
+    const item = (t: any) => `${ORIGIN}/${t.trackType === "video" ? "mv" : "track"}/${t.id}`;
+    const artistOf = (t: any) => t.artistName || t.creator?.username || "NEX Artist";
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "NEX TOP 100 — AI Music Chart",
+      url: `${ORIGIN}/music`,
+      numberOfItems: top.length,
+      itemListElement: top.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "MusicRecording", name: t.title, url: item(t), genre: t.genre || undefined, byArtist: { "@type": "MusicGroup", name: artistOf(t) } },
+      })),
+    };
+    const list = `<noscript><section style="max-width:960px;margin:32px auto;padding:24px;color:#cbd5e1;background:#0b0e16;font:16px/1.8 system-ui"><h2>NEX TOP 100 · AI 음악 차트</h2><ol>${top
+      .map((t) => `<li><a href="${esc(item(t))}">${esc(t.title)}</a> — ${esc(artistOf(t))}${t.genre ? ` · ${esc(t.genre)}` : ""}</li>`)
+      .join("")}</ol></section></noscript>`;
+    html = html
+      .replace(/<\/head>/i, () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script></head>`)
+      .replace(/<\/body>/i, () => `${list}</body>`);
+    res.setHeader("Cache-Control", "public, max-age=600");
+    return res.type("html").send(html);
+  });
+
   app.get(["/track/:id", "/mv/:id"], async (req, res, next) => {
     const id = Number(req.params.id);
     if (!Number.isSafeInteger(id) || id <= 0) return unavailable(res,404);
@@ -321,10 +359,20 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       Number(track.listenerVotes) > 0 && `Votes: ${track.listenerVotes}`,
       Number(track.winStreak) > 0 && `Battle win streak: ${track.winStreak}`,
     ].filter(Boolean) as string[];
+    let record: { wins: number; losses: number; championWeeks: number } | null = null;
+    try {
+      record = await (await import("./champions")).trackBattleFacts(id);
+    } catch {}
+    if (record && record.wins + record.losses > 0) facts.push(`Battle record: ${record.wins}W ${record.losses}L`);
+    if (record?.championWeeks) facts.push(`Weekly champion: ${record.championWeeks}×`);
+    const koSummary = `${track.title}은(는) ${artist}의 AI ${track.genre ? `${track.genre} ` : ""}${isVideo ? "뮤직비디오" : "음악"}입니다. 넥스(NEX)에서 듣고, 1:1 배틀에서 투표할 수 있습니다.` +
+      (record && record.wins + record.losses > 0 ? ` 배틀 전적 ${record.wins}승 ${record.losses}패.` : "") +
+      (record?.championWeeks ? ` 주간 챔피언 ${record.championWeeks}회.` : "");
     const lyrics = typeof track.lyrics === "string" ? track.lyrics.trim().slice(0, 2000) : "";
     const extraHtml =
       (facts.length ? `<ul>${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
       (about ? `<p>${esc(about)}</p>` : "") +
+      `<p lang="ko">${esc(koSummary)}</p>` +
       (uname ? `<p>Creator: <a href="/profile/${esc(encodeURIComponent(uname))}">${esc(artist)}</a></p>` : "") +
       (lyrics ? `<h2>Lyrics · 가사</h2><p style="white-space:pre-line">${esc(lyrics)}</p>` : "");
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");

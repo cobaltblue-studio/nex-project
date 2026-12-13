@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { resolveHomeWeekBackground, type HomeWeekBg } from "@/lib/homeWeekBackground";
+import { homeBgSrcSet, resolveHomeWeekBackground, type HomeWeekBg } from "@/lib/homeWeekBackground";
 
 /**
  * Full-viewport Home atmosphere — portaled to document.body so Layout's
@@ -25,7 +25,7 @@ export function HomeWeekBackgroundLayer() {
       data-bg-id={bg.id}
     >
       <picture className="nex-home-page-bg-picture">
-        <source srcSet={bg.webp} type="image/webp" />
+        <source srcSet={homeBgSrcSet(bg)} sizes="100vw" type="image/webp" />
         <img
           src={bg.jpg}
           alt=""
