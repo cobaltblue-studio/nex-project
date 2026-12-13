@@ -2468,7 +2468,8 @@ export async function registerRoutes(
     const stats = await todayStats(getUserId(req));
     if (!stats) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
     if (stats.myPick != null) return res.status(409).json({ message: apiMsg("오늘의 배틀은 이미 판정했어요", "You already judged today's battle") });
-    const battle = await createTodayBattle();
+    const row = await createTodayBattle();
+    const battle = row ? await storage.getBattle(row.id) : null; // with trackA/trackB joined
     if (!battle) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
     const enriched = await enrichBattleForPublic(battle as Record<string, unknown>);
     res.json({ ...enriched, today: true, clashNight: { active: false } });
