@@ -35,7 +35,9 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
       p === "/api/arena/clash-night" ||
       p === "/api/battles/recent" ||
       p === "/api/battles/genres" ||
-      p === "/api/champions"
+      p === "/api/champions" ||
+      p === "/api/ratings" ||
+      p === "/api/battles/today"
     ) {
       return true;
     }
