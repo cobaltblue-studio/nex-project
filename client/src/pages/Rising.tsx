@@ -90,17 +90,6 @@ export function Rising() {
         <h1 className="nex-rising-title">{t("rising.title")}</h1>
         <p className="text-zinc-400 text-sm mt-2">{t("rising.subtitle")}</p>
 
-        <div className="flex flex-wrap gap-2 mt-4">
-          <span className="nex-rising-badge nex-rising-badge--lead">
-            {t("rising.badgePlaysSort")}
-          </span>
-          <span className="nex-rising-badge">
-            {t("rising.badgeNotTop100")}
-          </span>
-          <span className="nex-rising-badge">
-            {t("rising.badgeAudioOnly")}
-          </span>
-        </div>
         <div className="mt-4 relative max-w-md">
           <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden />
           <input
