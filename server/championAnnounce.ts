@@ -59,6 +59,27 @@ export async function announceLastWeekChampion(storage: any): Promise<"posted" |
       href: `/track/${champ.track.id}`,
     });
   }
+  // Weekly champion email to everyone with an address (opt-out link added per recipient).
+  const { enqueueCustomAnnouncement } = await import("./announcementCampaigns");
+  await enqueueCustomAnnouncement(
+    {
+      internalTitle: `Weekly champion ${champ.weekStart}`,
+      subjectKo: `🏆 지난주 챔피언: ${champ.track.title}`,
+      headlineKo: `리스너들이 고른 한 곡, 「${champ.track.title}」`,
+      bodyKo:
+        `${range(champ.weekStart)} 한 주 동안 1:1 배틀에서 가장 많이 이긴 곡은 ${who}의 「${champ.track.title}」입니다. ${champ.wins}승 ${champ.losses}패.\n\n` +
+        `로그인한 1인 1표, 두 곡을 모두 들은 표만 셌습니다.\n\n이번 주 레이스는 이미 시작됐어요. 다음 챔피언은 당신의 한 표로 정해집니다.`,
+      ctaLabelKo: "이번 주 배틀 하러 가기",
+      ctaHref: `${ORIGIN}/battle`,
+      subjectEn: `🏆 Last week's champion: ${champ.track.title}`,
+      headlineEn: `The track listeners picked: "${champ.track.title}"`,
+      bodyEn:
+        `For ${range(champ.weekStart)}, the track with the most head-to-head wins was "${champ.track.title}" by ${who}. ${champ.wins}W ${champ.losses}L.\n\n` +
+        `One signed-in vote per listener, counted only after both tracks were heard.\n\nThis week's race has started. Your vote picks the next champion.`,
+      ctaLabelEn: "Battle this week",
+    },
+    { audience: "all", requestedBy: "champion-auto" },
+  );
   return "posted";
 }
 

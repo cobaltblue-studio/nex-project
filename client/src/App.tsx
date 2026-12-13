@@ -51,6 +51,7 @@ const DataPolicy = lazy(() => import("@/pages/DataPolicy"));
 const ChartMethodology = lazy(() => import("@/pages/ChartMethodology"));
 const Auth = lazy(() => import("@/pages/Auth"));
 const HallOfFame = lazyNamed(() => import("@/pages/HallOfFame"), "HallOfFame");
+const Season = lazyNamed(() => import("@/pages/Season"), "Season");
 const BattleReport = lazyNamed(() => import("@/pages/BattleReport"), "BattleReport");
 const Guide = lazyNamed(() => import("@/pages/Guide"), "Guide");
 const Live = lazyNamed(() => import("@/pages/Live"), "Live");
@@ -90,6 +91,7 @@ function Router() {
         <Route path="/track/:id" component={TrackDetail} />
         <Route path="/ko/track/:id" component={KoTrackDetail} />
         <Route path="/hall-of-fame" component={HallOfFame} />
+        <Route path="/season" component={Season} />
         <Route path="/guide" component={Guide} />
         <Route path="/pricing" component={Guide} />
         <Route path="/live" component={Live} />

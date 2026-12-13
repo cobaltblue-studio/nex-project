@@ -564,7 +564,8 @@
     "guestCta": "Start with Google to vote",
     "startNow": "⚡ Start battle ⚡",
     "dailyLimit": "Daily limit of {{max}} reached. Come back tomorrow.",
-    "loading": "Loading battle…"
+    "loading": "Loading battle…",
+    "mySeason": "My season"
   },
   "radio": {
     "platform": "NEX Platform",

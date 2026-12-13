@@ -31,4 +31,25 @@ export type RatingsData = {
   ratings: Record<string, number>;
   upsets: Array<{ winnerId: number; loserId: number; gap: number; at: string; winner: RatingCard; loser: RatingCard }>;
 };
+export type LeagueData = {
+  weekStart: string;
+  players: number;
+  top: Array<{ rank: number; username: string | null; points: number; votes: number; pct: number }>;
+  me: { rank: number; points: number; votes: number; pct: number } | null;
+};
+export const useLeague = () => useQuery<LeagueData>({ queryKey: ["/api/league"], staleTime: 60_000 });
+
+export type MySeason = {
+  season: number;
+  start: string;
+  end: string;
+  votes: number;
+  ear: number | null;
+  genres: Array<{ name: string; count: number }>;
+  artists: Array<{ name: string; count: number }>;
+  called: Array<{ id: number; title: string; creatorName: string | null }>;
+  streak: { current: number; best: number };
+  league: { rank: number; players: number; points: number } | null;
+};
+
 export const useRatings = () => useQuery<RatingsData>({ queryKey: ["/api/ratings"], staleTime: 120_000 });

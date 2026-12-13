@@ -1,9 +1,11 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import { eq, inArray } from "drizzle-orm";
 import { db } from "./db";
 import { battles, battleVotes, profiles, tracks } from "@shared/schema";
 import { battleReport, championBoard, isStudioCreator, weekStartKst, type BattleOutcome } from "@shared/champions";
 import { computeRatings } from "@shared/elo";
+import { agrees, currentSeason, seasonRange, weeklyLeague, type Vote } from "@shared/listener";
+import { listeningStreak } from "@shared/listeningStreak";
 
 type TrackCard = {
   id: number;
@@ -16,15 +18,15 @@ type TrackCard = {
 };
 
 // ponytail: whole-table scan cached 5 min; move to a weekly snapshot table once votes reach ~1e6.
-let cache: { at: number; outcomes: BattleOutcome[]; studioTrackIds: Set<number>; elo?: ReturnType<typeof computeRatings> } | null = null;
+let cache: { at: number; outcomes: Vote[]; studioTrackIds: Set<number>; elo?: ReturnType<typeof computeRatings> } | null = null;
 
 async function loadOutcomes() {
   if (cache && Date.now() - cache.at < 5 * 60_000) return cache;
   const rows = await db
-    .select({ picked: battleVotes.trackId, a: battles.trackAId, b: battles.trackBId, at: battleVotes.votedAt })
+    .select({ userId: battleVotes.userId, picked: battleVotes.trackId, a: battles.trackAId, b: battles.trackBId, at: battleVotes.votedAt })
     .from(battleVotes)
     .innerJoin(battles, eq(battleVotes.battleId, battles.id));
-  const outcomes = rows.map((r) => ({ winnerId: r.picked, loserId: r.picked === r.a ? r.b : r.a, at: r.at }));
+  const outcomes: Vote[] = rows.map((r) => ({ userId: r.userId, winnerId: r.picked, loserId: r.picked === r.a ? r.b : r.a, at: r.at }));
   const ids = Array.from(new Set(outcomes.flatMap((o) => [o.winnerId, o.loserId])));
   const owners = ids.length ? await db.select({ id: tracks.id, creatorId: tracks.creatorId }).from(tracks).where(inArray(tracks.id, ids)) : [];
   const studioTrackIds = new Set(owners.filter((t) => isStudioCreator(t.creatorId)).map((t) => t.id));
@@ -85,7 +87,86 @@ export async function lastWeekChampion() {
   return card ? { weekStart: w.weekStart, season: w.season, wins: top.wins, losses: top.losses, track: card } : null;
 }
 
-export function registerChampionRoutes(app: Express) {
+async function usernames(userIds: string[]) {
+  if (!userIds.length) return new Map<string, string>();
+  const rows = await db.select({ userId: profiles.userId, username: profiles.username }).from(profiles).where(inArray(profiles.userId, userIds));
+  return new Map(rows.map((r) => [r.userId, r.username]));
+}
+
+export function registerChampionRoutes(app: Express, getViewerId: (req: Request) => string | null) {
+  // Weekly listener league: points for picks that agree with the crowd's battle ratings.
+  app.get("/api/league", async (req, res) => {
+    const c = await loadOutcomes();
+    const { ratings } = await elo();
+    const week = weekStartKst(new Date());
+    const rows = weeklyLeague(c.outcomes, ratings, week);
+    const names = await usernames(rows.slice(0, 10).map((r) => r.userId));
+    const me = getViewerId(req);
+    const myIdx = me ? rows.findIndex((r) => r.userId === me) : -1;
+    res.set("Cache-Control", "private, max-age=60");
+    res.json({
+      weekStart: week,
+      players: rows.length,
+      top: rows.slice(0, 10).map((r, i) => ({ rank: i + 1, username: names.get(r.userId) ?? null, points: r.points, votes: r.votes, pct: r.pct })),
+      me: myIdx >= 0 ? { rank: myIdx + 1, ...rows[myIdx], userId: undefined } : null,
+    });
+  });
+
+  // "My NEX season": the signed-in listener's season in numbers.
+  app.get("/api/me/season", async (req, res) => {
+    const me = getViewerId(req);
+    if (!me) return res.status(401).json({ message: "Unauthorized" });
+    const c = await loadOutcomes();
+    const { ratings } = await elo();
+    const season = currentSeason();
+    const { start, end } = seasonRange(season);
+    const mine = c.outcomes.filter((v) => v.userId === me);
+    const inSeason = mine.filter((v) => {
+      const w = weekStartKst(v.at);
+      return w >= start && w <= end;
+    });
+    const picked = Array.from(new Set(inSeason.map((v) => v.winnerId)));
+    const info = picked.length
+      ? await db
+          .select({ id: tracks.id, genre: tracks.genre, artistName: tracks.artistName, username: profiles.username })
+          .from(tracks)
+          .leftJoin(profiles, eq(tracks.creatorId, profiles.id))
+          .where(inArray(tracks.id, picked))
+      : [];
+    const byId = new Map(info.map((t) => [t.id, t]));
+    const tally = (key: (id: number) => string | null | undefined) => {
+      const m = new Map<string, number>();
+      for (const v of inSeason) {
+        const k = key(v.winnerId);
+        if (k) m.set(k, (m.get(k) ?? 0) + 1);
+      }
+      return Array.from(m, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 3);
+    };
+    // Picks that went on to win their week ("you called it").
+    const board = championBoard(c.outcomes, c.studioTrackIds);
+    const champByWeek = new Map(board.weeks.filter((w) => !w.isCurrent && w.top[0]).map((w) => [w.weekStart, w.top[0].trackId]));
+    const calledIds = Array.from(new Set(inSeason.filter((v) => champByWeek.get(weekStartKst(v.at)) === v.winnerId).map((v) => v.winnerId)));
+    const called = Array.from((await trackCards(calledIds)).values()).map((t) => ({ id: t.id, title: t.title, creatorName: t.creatorName }));
+    const agree = inSeason.filter((v) => agrees(v, ratings)).length;
+    const week = weekStartKst(new Date());
+    const league = weeklyLeague(c.outcomes, ratings, week);
+    const myRank = league.findIndex((r) => r.userId === me);
+    const streak = listeningStreak(mine.map((v) => new Date(v.at)));
+    res.set("Cache-Control", "private, no-store");
+    res.json({
+      season,
+      start,
+      end,
+      votes: inSeason.length,
+      ear: inSeason.length ? Math.round((100 * agree) / inSeason.length) : null,
+      genres: tally((id) => byId.get(id)?.genre),
+      artists: tally((id) => byId.get(id)?.artistName || byId.get(id)?.username),
+      called,
+      streak: { current: streak.current, best: streak.best },
+      league: myRank >= 0 ? { rank: myRank + 1, players: league.length, points: league[myRank].points } : null,
+    });
+  });
+
   // Battle ratings (Elo) + this week's upsets (a win over a track rated 100+ higher).
   app.get("/api/ratings", async (_req, res) => {
     const { ratings, upsets } = await elo();

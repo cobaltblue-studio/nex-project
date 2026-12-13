@@ -1,7 +1,8 @@
 import { announcementEmailCampaignRuns, announcementEmailDeliveries } from "@shared/schema";
 import { db } from "./db";
 import { sendPlatformAnnouncementEmail, isDeliverableEmail } from "./email";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
+import { OPT_OUT_SLUG, unsubscribeUrl } from "./emailOptOut";
 import { z } from "zod";
 import { createTriggeredWorker } from "./triggeredWorker";
 
@@ -345,7 +346,7 @@ async function sendAnnouncementContent(
   const delivered = await db
     .select({ recipientEmail: announcementEmailDeliveries.recipientEmail })
     .from(announcementEmailDeliveries)
-    .where(eq(announcementEmailDeliveries.campaignSlug, campaignSlug));
+    .where(inArray(announcementEmailDeliveries.campaignSlug, [campaignSlug, OPT_OUT_SLUG]));
   const deliveredSet = new Set(delivered.map((row) => row.recipientEmail.trim().toLowerCase()));
 
   const pendingRecipients = recipients
@@ -367,9 +368,14 @@ async function sendAnnouncementContent(
   let sent = 0;
 
   for (const recipient of pendingRecipients) {
+    const unsub = unsubscribeUrl(recipient.email);
     const result = await sendPlatformAnnouncementEmail({
       to: recipient.email,
       ...content,
+      englishHtml: `${content.englishHtml}<p style="font-size:12px;color:#888"><a href="${unsub}">Unsubscribe</a></p>`,
+      koreanHtml: `${content.koreanHtml}<p style="font-size:12px;color:#888"><a href="${unsub}">수신 거부</a></p>`,
+      textEn: `${content.textEn}\n\nUnsubscribe: ${unsub}`,
+      textKo: `${content.textKo}\n\n수신 거부: ${unsub}`,
     });
 
     if (!result.sent) {

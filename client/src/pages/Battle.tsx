@@ -35,6 +35,7 @@ import { BlindRevealRitual } from "@/components/BlindRevealRitual";
 import { IntentDuelChips, readLastClashIntent, type ClashIntentId } from "@/components/IntentDuelChips";
 import { ArenaShareCard } from "@/components/ArenaShareCard";
 import { BattleStoryCardButton } from "@/components/BattleStoryCardButton";
+import { BattleOneLiner } from "@/components/BattleOneLiner";
 import { TodayBattleCard } from "@/components/TodayBattleCard";
 
 const TODAY_GENRE = "__today__";
@@ -996,6 +997,8 @@ export function Battle() {
             {t("battle.listeningStreak", { count: dailyCount.streak.current })}
             {dailyCount.streak.current >= 28 ? ` · ${t("battle.streakBadgeSeason")}` : dailyCount.streak.current >= 7 ? ` · ${t("battle.streakBadgeWeek")}` : ""}
             {!dailyCount.streak.votedToday ? ` · ${t("battle.streakKeepToday")}` : ""}
+            {" · "}
+            <Link href="/season" className="underline">{t("battle.mySeason")}</Link>
           </p>
         )}
       </div>
@@ -1398,6 +1401,8 @@ export function Battle() {
             {(battle as any).today && (
               <div className="flex justify-center"><TodayBattleCard canPlay={false} /></div>
             )}
+
+            {winnerTrack && <BattleOneLiner key={battle.id} trackId={winnerTrack.id} title={winnerTrack.title} />}
 
             {winnerTrack && (
               <BattleStoryCardButton

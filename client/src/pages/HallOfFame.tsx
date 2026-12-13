@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { Crown, ShieldCheck, Trophy } from "lucide-react";
-import { ChampionRow, UpsetList } from "@/components/ChampionBits";
+import { ChampionRow, LeagueList, UpsetList } from "@/components/ChampionBits";
 import { useChampions, weekRange } from "@/lib/champions";
 
 export function HallOfFame() {
@@ -69,6 +69,17 @@ export function HallOfFame() {
           ))}
         </section>
       ) : null}
+
+      <section className={box} id="league">
+        <h2 className="mb-1 text-lg font-bold normal-case tracking-normal text-white">{ko ? "리스너 주간 리그" : "Weekly listener league"}</h2>
+        <p className="mb-3 break-keep text-sm text-zinc-400">
+          {ko
+            ? "내가 고른 곡이 배틀 레이팅이 더 높은 곡이면 1점. 많이 듣고 정확히 고를수록 올라갑니다. 매주 월요일 0시에 새로 시작해요."
+            : "1 point each time your pick is the higher-rated track. Listen more, pick sharper. Resets every Monday 00:00 KST."}{" "}
+          <Link href="/season" className="text-verdict hover:underline">{ko ? "나의 시즌 보기" : "See my season"}</Link>
+        </p>
+        <LeagueList />
+      </section>
 
       <section className={box} id="upsets">
         <h2 className="mb-2 text-lg font-bold normal-case tracking-normal text-white">{ko ? "이번 주 이변" : "Upsets this week"}</h2>

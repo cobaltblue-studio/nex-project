@@ -16,7 +16,8 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
       path === "/api/logout" ||
       path === "/api/callback" ||
       path === "/api/auth/google/callback" ||
-      path === "/api/auth/callback/google"
+      path === "/api/auth/callback/google" ||
+      path === "/api/email/unsubscribe"
     );
   }
 
@@ -37,7 +38,8 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
       p === "/api/battles/genres" ||
       p === "/api/champions" ||
       p === "/api/ratings" ||
-      p === "/api/battles/today"
+      p === "/api/battles/today" ||
+      p === "/api/league"
     ) {
       return true;
     }

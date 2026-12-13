@@ -564,7 +564,8 @@
     "guestCta": "Google로 시작하고 투표하기",
     "startNow": "⚡ 배틀 시작 ⚡",
     "dailyLimit": "오늘 배틀 {{max}}회를 모두 했어요. 내일 다시 만나요.",
-    "loading": "배틀 불러오는 중…"
+    "loading": "배틀 불러오는 중…",
+    "mySeason": "나의 시즌"
   },
   "radio": {
     "platform": "NEX 플랫폼",

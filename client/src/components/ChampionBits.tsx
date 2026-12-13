@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, Crown, Trophy, X as XIcon } from "lucide-react";
 import { isStudioCreator } from "@shared/champions";
 import { trackCoverUrl } from "@/lib/trackCover";
-import { useChampions, useRatings, weekRange, winRate, type ChampionEntry } from "@/lib/champions";
+import { useChampions, useLeague, useRatings, weekRange, winRate, type ChampionEntry } from "@/lib/champions";
 
 const useKo = () => Boolean(useTranslation().i18n.language?.startsWith("ko"));
 
@@ -92,6 +92,36 @@ export function RatingChip({ trackId }: { trackId: number }) {
 }
 
 /** This week's upsets: wins over a track rated 100+ points higher. */
+/** Weekly listener league: 1 point per pick that agrees with the crowd's battle ratings. */
+export function LeagueList() {
+  const ko = useKo();
+  const d = useLeague().data;
+  if (!d?.top.length) return <p className="text-sm text-zinc-400">{ko ? "이번 주 첫 판정을 기다리고 있어요." : "Waiting for this week's first picks."}</p>;
+  return (
+    <div>
+      <ol className="space-y-1">
+        {d.top.map((r) => (
+          <li key={r.rank} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm">
+            <span className={`w-6 text-center font-display font-bold ${r.rank === 1 ? "text-arena" : "text-zinc-300"}`}>{r.rank}</span>
+            {r.username ? (
+              <Link href={`/profile/${r.username}`} className="min-w-0 flex-1 truncate text-white hover:underline">{r.username}</Link>
+            ) : (
+              <span className="min-w-0 flex-1 truncate text-zinc-400">{ko ? "리스너" : "Listener"}</span>
+            )}
+            <b className="text-white">{r.points}{ko ? "점" : " pts"}</b>
+            <span className="w-12 text-right text-xs text-zinc-400">{r.pct}%</span>
+          </li>
+        ))}
+      </ol>
+      {d.me ? (
+        <p className="mt-3 text-sm text-verdict">
+          {ko ? `나는 ${d.players}명 중 ${d.me.rank}위 · ${d.me.points}점` : `You: #${d.me.rank} of ${d.players} · ${d.me.points} pts`}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export function UpsetList() {
   const ko = useKo();
   const ups = useRatings().data?.upsets ?? [];

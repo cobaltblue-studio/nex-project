@@ -2450,7 +2450,7 @@ export async function registerRoutes(
 
   // Today's battle: one shared pair per KST day. The overall split is revealed only after you vote.
   app.get("/api/battles/today", async (req: any, res) => {
-    const stats = await todayStats(req.user?.id ? String(req.user.id) : null);
+    const stats = await todayStats(getUserId(req) || null);
     if (!stats) return res.status(404).json({ message: apiMsg("오늘의 배틀을 준비 중입니다", "Today's battle is not ready") });
     const card = (t: any) => ({ id: t.id, title: t.title, artistName: t.artistName, genre: t.genre, coverImageUrl: t.coverImageUrl });
     const voted = stats.myPick != null;
@@ -2612,7 +2612,9 @@ export async function registerRoutes(
   });
 
   // Live stats for today
-  registerChampionRoutes(app);
+  registerChampionRoutes(app, (req: any) => getUserId(req) || null);
+  const { registerEmailOptOut } = await import("./emailOptOut");
+  registerEmailOptOut(app);
 
   app.get("/api/stats/today", async (_req, res) => {
     const stats = await storage.getTodayStats();
