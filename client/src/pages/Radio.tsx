@@ -297,7 +297,10 @@ export default function NexRadio() {
   return (
     <div className="max-w-4xl mx-auto radio-page-container" style={{ display: "flex", flexDirection: "column" }}>
       {!radioStarted ? (
-        <div className="flex flex-col items-center justify-center px-8 text-center gap-0 radio-pre-start">
+        <div className="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 px-6 py-12 text-center gap-0 radio-pre-start sm:min-h-[560px]" data-testid="radio-intro-stage">
+            <RadioStage genre={genre} />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/80" />
+            <div className="relative z-10 flex flex-col items-center">
             <div className="w-16 h-16 rounded-full border border-primary/20 bg-primary/5 flex items-center justify-center mb-5">
               <Radio className="w-7 h-7 text-primary" strokeWidth={1.5} />
             </div>
@@ -313,7 +316,7 @@ export default function NexRadio() {
             <button
               onClick={startRadio}
               data-testid="button-start-radio"
-              className="flex items-center gap-3 px-8 py-3 border border-primary/40 text-primary bg-primary/10 hover:bg-primary/25 rounded-sm text-xs font-black uppercase tracking-[0.14em] transition-all mt-2"
+              className="flex items-center gap-3 px-8 py-3 border border-primary/60 text-primary bg-black/50 backdrop-blur hover:bg-primary/25 rounded-sm text-xs font-black uppercase tracking-[0.14em] transition-all mt-2"
               aria-label="Start Radio"
             >
               <Play className="w-4 h-4" />
@@ -325,9 +328,10 @@ export default function NexRadio() {
               className="sr-only"
               aria-label="Start Radio"
             />
-            <p className="text-[11px] text-zinc-500 uppercase tracking-widest mt-4">
+            <p className="text-[11px] text-zinc-300 uppercase tracking-widest mt-4">
               {isLoading ? t("radio.loadingTracks") : t("radio.tracksAvailable", { count: pool.length })}
             </p>
+            </div>
         </div>
       ) : (
         <div className="flex flex-col flex-1 overflow-hidden gap-2">
