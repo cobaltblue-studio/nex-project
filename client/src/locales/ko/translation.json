@@ -180,7 +180,8 @@
     "footerContact": "문의",
     "footerDataPolicy": "데이터 정책",
     "footerGuide": "크리에이터 가이드",
-    "footerPricing": "크리에이터 풀·요금제"
+    "footerPricing": "크리에이터 풀·요금제",
+    "footerPartners": "파트너·스폰서"
   },
   "adminPanel": {
     "insightsTitle": "채널 인사이트",

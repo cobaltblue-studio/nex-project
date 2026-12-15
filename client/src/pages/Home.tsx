@@ -84,7 +84,8 @@ function SectionHead({ icon, title, sub, href, linkLabel }: { icon: React.ReactN
 }
 
 export function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isKo = Boolean(i18n.language?.startsWith("ko"));
   const [, setLocation] = useLocation();
   const { isAuthenticated } = useAuth();
   const { active: clashNight } = useClashNight();
@@ -141,6 +142,13 @@ export function Home() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl space-y-14 px-4 pt-6 md:px-8 md:pt-10">
+        {/* Partner notice: sponsor / licensing inquiries */}
+        <Link href="/partners" className="group flex items-center gap-3 rounded-2xl border border-[hsl(var(--nex-wow-ember)/0.45)] bg-[hsl(var(--nex-wow-ember)/0.10)] px-4 py-3 text-sm text-zinc-100 transition hover:bg-[hsl(var(--nex-wow-ember)/0.18)]" data-testid="home-partner-notice">
+          <span className="shrink-0 rounded-full bg-arena px-2.5 py-0.5 text-[11px] font-black text-[hsl(var(--nex-on-wow))]">{isKo ? "창립 파트너 모집" : "Founding Partners"}</span>
+          <span className="break-keep">{isKo ? "AI 음악 무대의 첫 스폰서·곡 사용권 문의를 받습니다" : "Now taking sponsor and AI track licensing inquiries"}</span>
+          <span className="ml-auto shrink-0 font-bold text-arena transition group-hover:translate-x-0.5">→</span>
+        </Link>
+
         {/* 1. Hero: promise + the live product side by side */}
         <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_1fr]" data-testid="section-hero">
           <div>

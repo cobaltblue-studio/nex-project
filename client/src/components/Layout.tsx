@@ -380,6 +380,7 @@ export function Layout({ children }: LayoutProps) {
               { href: "/pricing", label: t("layout.footerPricing") },
               { href: "/live", label: "LIVE MIX" },
               { href: "/about", label: t("layout.footerAbout") },
+              { href: "/partners", label: t("layout.footerPartners") },
               { href: "/data-policy", label: t("layout.footerDataPolicy") },
               { href: "/chart-methodology", label: t("layout.footerMethodology") },
               ...(ui.showSubmitTrackNav ? [{ href: "/submit-track", label: t("layout.footerSubmit") }] as const : []),

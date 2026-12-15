@@ -180,7 +180,8 @@
     "footerContact": "Contact",
     "footerDataPolicy": "Data Policy",
     "footerGuide": "Creator guide",
-    "footerPricing": "Creator Pool & plans"
+    "footerPricing": "Creator Pool & plans",
+    "footerPartners": "Partners"
   },
   "adminPanel": {
     "insightsTitle": "Channel insights",

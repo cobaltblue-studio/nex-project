@@ -61,6 +61,7 @@ import {
 } from "./suno-audio";
 import { resolveSoundCloudShareToPermalink } from "./soundcloud-resolve";
 import { recordAnalyticsEvents, recordServerAnalyticsEvent, type AnalyticsEventInput } from "./analytics";
+import { registerPartnerInquiry } from "./partnerInquiry";
 import { emailFromPreview, isDeliverableEmail, isEmailEnabled, isSandboxEmailFrom, probeResendApiKey, sendTestEmail } from "./email";
 import {
   enqueueAnnouncementCampaign,
@@ -311,6 +312,11 @@ export async function registerRoutes(
   } catch (err) {
     console.warn("[community] ensure EN columns failed", err);
   }
+  try {
+    await db.execute(sql`ALTER TABLE profiles ADD COLUMN IF NOT EXISTS channel_url text, ADD COLUMN IF NOT EXISTS streaming_url text, ADD COLUMN IF NOT EXISTS support_url text`);
+  } catch (err) {
+    console.warn("[profiles] ensure link columns failed", err);
+  }
 
   // Get current user's profile — auto-creates a minimal profile on first access
   app.get(api.profiles.me.path, isAuthenticated, async (req: any, res) => {
@@ -349,6 +355,8 @@ export async function registerRoutes(
     const { userId: _uid, ...pub } = p;
     res.json({ ...pub, followerCount });
   });
+
+  registerPartnerInquiry(app);
 
   app.post("/api/analytics/event", async (req: any, res) => {
     const headerSession =
@@ -2258,6 +2266,16 @@ export async function registerRoutes(
 
     const { username, country, bio, aiToolUsed, avatarUrl } = req.body;
     const updates: any = {};
+    for (const key of ["channelUrl", "streamingUrl", "supportUrl"] as const) {
+      const v = req.body[key];
+      if (v === undefined) continue;
+      const s = typeof v === "string" ? v.trim() : "";
+      if (!s) { updates[key] = null; continue; }
+      let ok = false;
+      try { ok = new URL(s).protocol === "https:" && s.length <= 300; } catch { ok = false; }
+      if (!ok) return res.status(400).json({ message: apiMsg("링크는 https:// 로 시작하는 300자 이하 주소여야 합니다", "Links must be https:// URLs up to 300 characters") });
+      updates[key] = s;
+    }
     if (username !== undefined) {
       const normalized = String(username).trim().toLowerCase();
       if (!/^[a-z0-9_]{3,24}$/.test(normalized)) {

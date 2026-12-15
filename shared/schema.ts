@@ -15,6 +15,10 @@ export const profiles = pgTable("profiles", {
   /** Creator profile image — https URL or data URL (max 500KB enforced in API) */
   avatarUrl: text("avatar_url"),
   aiToolUsed: text("ai_tool_used"),
+  /** Creator links shown on the profile: own channel, streaming page, external support (tip) page. https only. */
+  channelUrl: text("channel_url"),
+  streamingUrl: text("streaming_url"),
+  supportUrl: text("support_url"),
   role: text("role").default("listener").notNull(), // "listener", "creator", "nex" (legacy), "founder", "admin"
   /** `none` | `pending` | `rejected` — listeners who applied to become creators wait for admin approval */
   creatorApplicationStatus: text("creator_application_status").default("none").notNull(),

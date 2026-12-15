@@ -47,6 +47,7 @@ const AdminLogin = lazy(() => import("@/pages/AdminLogin"));
 const NexRadio = lazy(() => import("@/pages/Radio"));
 const Community = lazy(() => import("@/pages/Community"));
 const About = lazy(() => import("@/pages/About"));
+const Partners = lazy(() => import("@/pages/Partners"));
 const DataPolicy = lazy(() => import("@/pages/DataPolicy"));
 const ChartMethodology = lazy(() => import("@/pages/ChartMethodology"));
 const Auth = lazy(() => import("@/pages/Auth"));
@@ -85,6 +86,7 @@ function Router() {
         <Route path="/admin" component={AdminPanel} />
         <Route path="/admin-login" component={AdminLogin} />
         <Route path="/about" component={About} />
+        <Route path="/partners" component={Partners} />
         <Route path="/data-policy" component={DataPolicy} />
         <Route path="/chart-methodology" component={ChartMethodology} />
         <Route path="/track/:id/report" component={BattleReport} />

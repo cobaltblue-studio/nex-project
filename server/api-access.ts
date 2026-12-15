@@ -84,6 +84,11 @@ export function createApiAccessControl(isAdmin: AdminChecker) {
       return;
     }
 
+    if (req.method === "POST" && req.path === "/api/partners/inquiry") {
+      next();
+      return;
+    }
+
     if (req.method === "POST" && req.path === "/api/analytics/event") {
       next();
       return;

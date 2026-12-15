@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/use-auth";
-import { Loader2, Music, Trophy, TrendingUp, MapPin, Edit3, Check, X, Heart, ImagePlus, Users, Zap } from "lucide-react";
+import { Loader2, Music, Trophy, TrendingUp, MapPin, Edit3, Check, X, Heart, ImagePlus, Users, Zap, Youtube, Headphones, HandHeart } from "lucide-react";
 import { useRoute, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useMemo, type ChangeEvent } from "react";
@@ -58,6 +58,7 @@ export function ProfileMe() {
   const [editUsername, setEditUsername] = useState("");
   const [editCountry, setEditCountry] = useState("");
   const [editBio, setEditBio] = useState("");
+  const [editLinks, setEditLinks] = useState({ channelUrl: "", streamingUrl: "", supportUrl: "" });
   const [saving, setSaving] = useState(false);
   const [pendingAvatarDataUrl, setPendingAvatarDataUrl] = useState<string | null>(null);
   const [guestCheerOpen, setGuestCheerOpen] = useState(false);
@@ -201,6 +202,7 @@ export function ProfileMe() {
     setEditUsername(creatorProfile?.username || "");
     setEditCountry(creatorProfile?.country || "");
     setEditBio(creatorProfile?.bio || "");
+    setEditLinks({ channelUrl: creatorProfile?.channelUrl || "", streamingUrl: creatorProfile?.streamingUrl || "", supportUrl: creatorProfile?.supportUrl || "" });
     setPendingAvatarDataUrl(null);
     setIsEditingProfile(true);
   };
@@ -235,6 +237,7 @@ export function ProfileMe() {
         username: editUsername || creatorProfile?.username || "",
         country: editCountry || null,
         bio: editBio || null,
+        ...editLinks,
         ...(pendingAvatarDataUrl != null ? { avatarUrl: pendingAvatarDataUrl } : {}),
       });
       queryClient.invalidateQueries({ queryKey: ["/api/profiles/me"] });
@@ -339,6 +342,25 @@ export function ProfileMe() {
             {visibleBio}
           </p>
         ) : null}
+        {(creatorProfile?.channelUrl || creatorProfile?.streamingUrl || creatorProfile?.supportUrl) && (
+          <div className="flex flex-wrap gap-2 pt-2" data-testid="profile-links">
+            {creatorProfile?.supportUrl && (
+              <a href={creatorProfile.supportUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 rounded-full bg-arena px-3.5 py-1.5 text-xs font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110" data-testid="link-support">
+                <HandHeart className="h-3.5 w-3.5" aria-hidden /> Support · 후원하기
+              </a>
+            )}
+            {creatorProfile?.channelUrl && (
+              <a href={creatorProfile.channelUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/5">
+                <Youtube className="h-3.5 w-3.5" aria-hidden /> Channel · 채널
+              </a>
+            )}
+            {creatorProfile?.streamingUrl && (
+              <a href={creatorProfile.streamingUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/5">
+                <Headphones className="h-3.5 w-3.5" aria-hidden /> Listen · 스트리밍
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       {/* EDIT PROFILE FORM */}
@@ -419,6 +441,26 @@ export function ProfileMe() {
                 className="w-full bg-black border border-white/10 rounded-sm px-3 py-2.5 text-sm text-white focus:border-primary/40 focus:outline-none transition-colors resize-none"
               />
             </div>
+
+            {([
+              ["channelUrl", "My channel · 내 채널", "https://youtube.com/@..."],
+              ["streamingUrl", "Streaming · 스트리밍", "https://open.spotify.com/artist/..."],
+              ["supportUrl", "Support link · 후원 링크", "https://ko-fi.com/... · buymeacoffee.com/... · paypal.me/..."],
+            ] as const).map(([key, label, ph]) => (
+              <div key={key}>
+                <label className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2 block">{label}</label>
+                <input
+                  type="url"
+                  value={editLinks[key]}
+                  onChange={(e) => setEditLinks((l) => ({ ...l, [key]: e.target.value }))}
+                  placeholder={ph}
+                  maxLength={300}
+                  data-testid={`input-${key}`}
+                  className="w-full bg-black border border-white/10 rounded-sm px-3 py-2.5 text-sm text-white focus:border-primary/40 focus:outline-none transition-colors"
+                />
+              </div>
+            ))}
+            <p className="text-[11px] leading-relaxed text-zinc-500">Support goes straight from listeners to you. NEX takes no fee and support never affects rankings. · 후원은 리스너가 크리에이터에게 직접 보내며, 넥스는 수수료를 받지 않고 순위에도 영향이 없습니다.</p>
           </div>
 
           <div className="flex items-center gap-3">
