@@ -65,7 +65,7 @@ export default function Partners() {
               [stats.tracksInPool, L("배틀 중인 곡", "Tracks in battle")],
               [stats.battlesPlayedToday, L("오늘 배틀", "Battles today")],
               [stats.totalVotesToday, L("오늘 투표", "Votes today")],
-            ].map(([n, label]) => (
+            ].filter(([n]) => Number(n) > 0).map(([n, label]) => (
               <div key={String(label)}>
                 <dt className="text-xs text-zinc-500">{label}</dt>
                 <dd className="mt-1 text-3xl font-black tabular-nums text-white">{n}</dd>
