@@ -21,6 +21,7 @@ import {
   CircleHelp,
   Loader2,
 } from "lucide-react";
+import { SupportLink } from "@/components/SupportLink";
 import {
   YoutubePlayer,
   extractYoutubeId,
@@ -68,6 +69,7 @@ interface BattleTrack {
   coverImageUrl?: string | null;
   rankingScore: number;
   winStreak?: number;
+  supportUrl?: string | null;
 }
 
 function battleTrackStreamUrl(track: BattleTrack): string {
@@ -234,6 +236,7 @@ function BattleBlindCard({
             <p className="text-xs text-zinc-400 uppercase tracking-widest mt-0.5 battle-reveal-text">
               {track.creatorName}
             </p>
+            {pickedTrackId != null && <SupportLink url={track.supportUrl} className="mt-2" testId={`link-support-${dataTestIdPrefix}`} />}
           </>
         ) : (
           <p

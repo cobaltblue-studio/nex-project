@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useWork, useWorks } from "@/hooks/use-works";
 import { useAuth } from "@/hooks/use-auth";
 import { Loader2, ArrowLeft, Music, ChevronUp, SkipForward, Infinity, Zap } from "lucide-react";
+import { SupportLink } from "@/components/SupportLink";
 import { useState, useMemo, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { useRecordPlayAfterListen } from "@/hooks/use-record-play-after-listen";
 import { recordTrackPlay } from "@/lib/recordPlay";
@@ -599,6 +600,7 @@ export function TrackDetail() {
                   <Link href={`/track/${track.id}/report`} className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 text-xs font-bold text-zinc-200 hover:border-arena hover:text-white">
                     {t("trackDetail.battleReport", { defaultValue: "Battle report" })}
                   </Link>
+                  <SupportLink url={(trackData as { creator?: { supportUrl?: string | null } } | null)?.creator?.supportUrl} testId="link-support-track" />
                 </div>
               </motion.div>
             </AnimatePresence>

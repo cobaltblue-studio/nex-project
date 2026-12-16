@@ -3387,10 +3387,10 @@ export class DatabaseStorage implements IStorage {
     return {
       ...battle,
       trackA: trackA
-        ? { ...trackA.track, creatorName: trackA.track.artistName || trackA.creator.username }
+        ? { ...trackA.track, creatorName: trackA.track.artistName || trackA.creator.username, supportUrl: trackA.creator.supportUrl }
         : null,
       trackB: trackB
-        ? { ...trackB.track, creatorName: trackB.track.artistName || trackB.creator.username }
+        ? { ...trackB.track, creatorName: trackB.track.artistName || trackB.creator.username, supportUrl: trackB.creator.supportUrl }
         : null,
     };
   }

@@ -138,8 +138,31 @@ export function Guide() {
         <p className="rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white">{ko ? "지금은 베타 기간이라 모든 기능이 무료입니다. 결제는 아직 열리지 않았습니다." : "During the beta everything is free. Payments are not open yet."}</p>
       </section>
 
+      <section id="support" className="space-y-4 scroll-mt-20">
+        <h2 className={h2}>{ko ? "5. 후원 링크: 함께 여는 또 하나의 길" : "5. Support links: another road we open together"}</h2>
+        <div className={`${box} border-[hsl(var(--nex-wow-ember)/0.4)]`}>
+          <p className="break-keep text-sm leading-relaxed text-zinc-300">
+            {ko
+              ? "프로필에 후원 링크(Ko-fi, Buy Me a Coffee, PayPal.me 등)를 넣으면 곡 페이지, 배틀 결과, 프로필에 ‘이 크리에이터 후원하기’ 버튼이 생깁니다. 후원은 리스너가 크리에이터에게 바로 보내고, 넥스는 수수료를 받지 않으며 순위에도 영향이 없습니다."
+              : "Add a support link (Ko-fi, Buy Me a Coffee, PayPal.me and so on) to your profile and a “Support this creator” button appears on your track pages, battle results and profile. Listeners send support straight to you. NEX takes no fee, and support never affects rankings."}
+          </p>
+          <p className="mt-3 break-keep text-sm leading-relaxed text-white">
+            {ko
+              ? "아직은 작은 시작입니다. AI로 만든 음악이 제 이름으로 응원받는 길, 넥스와 크리에이터가 함께 넓혀 갑니다."
+              : "It's a small start. Together, NEX and its creators are widening the road for AI-made music to be supported under its maker's name."}
+          </p>
+          <ol className="mt-4 space-y-1.5 text-sm text-zinc-300">
+            {(ko
+              ? ["로그인 후 내 프로필 → 편집", "‘후원 링크’ 칸에 https:// 주소 입력 (채널·스트리밍 링크도 함께)", "저장하면 바로 버튼이 보입니다"]
+              : ["Sign in → your profile → Edit", "Paste an https:// address in “Support link” (add your channel and streaming links too)", "Save, and the button shows right away"]
+            ).map((x, i) => <li key={x} className="flex gap-2"><span className="font-black text-arena">{i + 1}</span>{x}</li>)}
+          </ol>
+          <Link href="/profile/me" className="mt-4 inline-flex rounded-xl bg-arena px-4 py-2 text-sm font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110">{ko ? "내 프로필에 후원 링크 넣기" : "Add a support link to my profile"}</Link>
+        </div>
+      </section>
+
       <section id="rules" className="space-y-4">
-        <h2 className={h2}>{ko ? "5. 커뮤니티 규칙" : "5. Community rules"}</h2>
+        <h2 className={h2}>{ko ? "6. 커뮤니티 규칙" : "6. Community rules"}</h2>
         <ol className={`${box} list-decimal space-y-1.5 pl-9 text-zinc-200`}>{COMMUNITY_RULES.map((r) => <li key={r.en} className="break-keep">{t(r)}</li>)}</ol>
         <Link href="/community" className="inline-block text-sm font-semibold text-arena hover:underline">{ko ? "커뮤니티로 가기" : "Go to the community"}</Link>
       </section>
