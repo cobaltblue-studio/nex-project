@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare, Trophy } from "lucide-react";
+import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare, Trophy, Instagram, Youtube } from "lucide-react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -218,6 +218,18 @@ export function Layout({ children }: LayoutProps) {
               {t("layout.login")}
             </Link>
           ) : null}
+
+          {/* NEX 공식 SNS: 로그인 버튼 바로 아래에 떠 있는 팔로우 칩 */}
+          <div className="absolute top-full right-4 sm:right-6 lg:right-8 xl:right-12 mt-2 flex items-center gap-1.5" data-testid="header-social">
+            <a href="https://www.instagram.com/nexmusic.ai/" target="_blank" rel="noopener noreferrer" aria-label="NEX Instagram"
+              className="flex h-8 items-center gap-1.5 rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] px-3 text-[11px] font-bold text-white shadow-lg shadow-black/40 hover:brightness-110">
+              <Instagram className="h-3.5 w-3.5" aria-hidden /><span className="hidden sm:inline">Instagram</span>
+            </a>
+            <a href="https://www.youtube.com/@nexmusic_ai" target="_blank" rel="noopener noreferrer" aria-label="NEX YouTube"
+              className="flex h-8 items-center gap-1.5 rounded-full bg-[#ff0033] px-3 text-[11px] font-bold text-white shadow-lg shadow-black/40 hover:brightness-110">
+              <Youtube className="h-3.5 w-3.5" aria-hidden /><span className="hidden sm:inline">YouTube</span>
+            </a>
+          </div>
 
           {!isLoading && ui.showUserMenu && (
             <div className="relative">
