@@ -17,6 +17,12 @@ const isProductionBoot = process.env.NODE_ENV === "production";
 // Restart on a stuck event loop and log what was in flight (see server/stallWatchdog.ts).
 if (isProductionBoot) app.use(startStallWatchdog());
 
+// www.nexmusic.ai → nexmusic.ai (one canonical host for search and cookies).
+app.use((req, res, next) => {
+  if (req.headers.host?.toLowerCase().startsWith("www.nexmusic.ai")) return res.redirect(301, `https://nexmusic.ai${req.originalUrl}`);
+  next();
+});
+
 // Compress HTML, JSON, JavaScript and CSS before they leave the Express app.
 // Hashed assets remain cacheable; compression varies responses by Accept-Encoding.
 app.use(staticCompression);
