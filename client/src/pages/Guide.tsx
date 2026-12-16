@@ -153,10 +153,18 @@ export function Guide() {
           </p>
           <ol className="mt-4 space-y-1.5 text-sm text-zinc-300">
             {(ko
-              ? ["로그인 후 내 프로필 → 편집", "‘후원 링크’ 칸에 https:// 주소 입력 (채널·스트리밍 링크도 함께)", "저장하면 바로 버튼이 보입니다"]
-              : ["Sign in → your profile → Edit", "Paste an https:// address in “Support link” (add your channel and streaming links too)", "Save, and the button shows right away"]
+              ? ["후원 서비스(Ko-fi, Buy Me a Coffee, PayPal.me 중 하나)에 가입해 내 후원 페이지 주소를 만듭니다", "넥스 로그인 → 내 프로필 → ‘후원 링크 넣기’", "‘후원 링크’ 칸에 그 https:// 주소를 붙여 넣고 저장 (채널·스트리밍 링크도 함께)", "끝. 내 모든 곡 페이지와 배틀 결과에 버튼이 붙습니다"]
+              : ["Sign up for a support service (Ko-fi, Buy Me a Coffee or PayPal.me) and get your page address", "Sign in to NEX → your profile → “Add a support link”", "Paste that https:// address in “Support link” and save (add channel and streaming links too)", "Done. The button appears on all your track pages and battle results"]
             ).map((x, i) => <li key={x} className="flex gap-2"><span className="font-black text-arena">{i + 1}</span>{x}</li>)}
           </ol>
+          <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm leading-relaxed text-zinc-300 break-keep">
+            <p className="font-bold text-white">{ko ? "돈은 어떻게 오나요?" : "How does the money reach me?"}</p>
+            <p className="mt-1.5">
+              {ko
+                ? "리스너가 버튼을 누르면 크리에이터의 후원 페이지로 이동하고, 결제는 그 서비스에서 이뤄집니다. 돈은 넥스를 거치지 않고 크리에이터 계정으로 바로 들어가요. 넥스 수수료는 0원이고, 후원 서비스 자체 수수료는 서비스마다 다릅니다."
+                : "When a listener taps the button, they go to your support page and pay there. The money goes straight to your account, never through NEX. NEX takes 0%; each support service has its own fee."}
+            </p>
+          </div>
           <Link href="/profile/me#support-link" className="mt-4 inline-flex rounded-xl bg-arena px-4 py-2 text-sm font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110">{ko ? "내 프로필에 후원 링크 넣기" : "Add a support link to my profile"}</Link>
         </div>
       </section>

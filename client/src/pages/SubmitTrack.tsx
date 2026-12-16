@@ -30,6 +30,7 @@ import {
   AlertTriangle,
   ImageIcon,
   Loader2,
+  HandHeart,
 } from "lucide-react";
 
 class SubmitTrackErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
@@ -342,6 +343,20 @@ function SubmitTrackForm() {
         <p className="text-xs text-zinc-400 mt-3 leading-relaxed normal-case">
           {t("submitTrack.adminBlurb")}
         </p>
+        <a
+          href="/profile/me#support-link"
+          data-testid="submit-support-link-banner"
+          className="mt-3 flex items-start gap-2.5 rounded-sm border border-arena/40 bg-arena/10 p-3 text-xs leading-relaxed text-zinc-100 normal-case break-keep hover:bg-arena/15"
+        >
+          <HandHeart className="mt-0.5 h-4 w-4 shrink-0 text-arena" aria-hidden />
+          <span>
+            {isKorean ? (
+              <><b className="text-arena">NEW · 응원받는 곡</b> 프로필에 후원 링크(Ko-fi·Buy Me a Coffee·PayPal.me)를 넣으면, 이 곡 페이지와 배틀 결과에 ‘이 크리에이터 후원하기’ 버튼이 붙어요. 넥스 수수료 0원. <u>후원 링크 넣기 →</u></>
+            ) : (
+              <><b className="text-arena">NEW · Get supported</b> Add a support link (Ko-fi, Buy Me a Coffee, PayPal.me) to your profile and a “Support this creator” button appears on this track and its battle results. NEX takes no fee. <u>Add your link →</u></>
+            )}
+          </span>
+        </a>
         {showListenerSubmitNotice ? (
           <p
             className="text-xs text-amber-200/90 mt-3 p-3 rounded-sm border border-amber-500/25 bg-amber-500/5 leading-relaxed normal-case"
@@ -445,6 +460,24 @@ function SubmitTrackForm() {
                   </div>
                 </>
               )}
+            </div>
+            <div className="mb-6 rounded-sm border border-arena/50 bg-arena/10 p-5 text-left normal-case break-keep" data-testid="submit-success-support">
+              <p className="flex items-center gap-2 text-sm font-bold text-white">
+                <HandHeart className="h-4 w-4 text-arena" aria-hidden />
+                {isKorean ? "이제 이 곡이 응원받을 차례예요" : "Now let this track get supported"}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                {isKorean
+                  ? "배틀에서 이 곡에 표를 던진 리스너가 그 자리에서 후원할 수 있어요. 후원 서비스(Ko-fi·Buy Me a Coffee·PayPal.me)에 가입해 내 후원 주소를 만들고, 프로필에 붙여 넣으면 끝. 돈은 넥스를 거치지 않고 바로 크리에이터에게 가요."
+                  : "Listeners who vote for this track in battles can support you right there. Create a page on Ko-fi, Buy Me a Coffee or PayPal.me, paste the address in your profile, done. Money goes straight to you, never through NEX."}
+              </p>
+              <a
+                href="/profile/me#support-link"
+                data-testid="button-submit-add-support"
+                className="mt-3 inline-flex rounded-full bg-arena px-4 py-2 text-xs font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110"
+              >
+                {isKorean ? "내 프로필에 후원 링크 넣기" : "Add a support link"}
+              </a>
             </div>
             <button
               onClick={() => {
