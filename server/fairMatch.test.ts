@@ -84,4 +84,11 @@ describe("pickFairPair", () => {
       assert.ok(keys.includes(3), `paired ${keys}`);
     }
   });
+  it("refuses a pool with only one artist instead of a self-battle", () => {
+    const pool: FairTrack[] = [
+      { id: 1, creatorId: 215, artistName: "GypsyAnn", rankingScore: 1 },
+      { id: 2, creatorId: 214, artistName: "GypsyAnn", rankingScore: 1 },
+    ];
+    assert.throws(() => pickFairPair(pool, { judgedCount: new Map() }));
+  });
 });

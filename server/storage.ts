@@ -287,10 +287,6 @@ function weightedPickTwoDifferentCreators<T extends { rankingScore: number; id: 
     (sum, w, i) => sum + (i === idxA || artistKey(items[i]) === creatorA ? 0 : w),
     0,
   );
-  if (totalDifferentCreator <= 1e-9) {
-    const idxB = pickIndexExcluding(idxA, weights);
-    return [items[idxA], items[idxB]];
-  }
   let rB = Math.random() * totalDifferentCreator;
   for (let i = 0; i < items.length; i++) {
     if (i === idxA || artistKey(items[i]) === creatorA) continue;
@@ -2404,11 +2400,13 @@ export class DatabaseStorage implements IStorage {
         : eligibleSql
     );
 
-    if (pool.length < 2) {
+    // A battle needs two different artists: widen a single-artist genre to the whole pool.
+    const artistCount = (xs: { creatorId: number; artistName?: string | null }[]) => new Set(xs.map(artistKey)).size;
+    if (artistCount(pool) < 2) {
       pool = await db.select().from(tracks).where(eligibleSql);
     }
 
-    if (pool.length < 2) return null;
+    if (artistCount(pool) < 2) return null;
 
     // Track ids → artist keys, looked up across all tracks (an artist may have songs in other genres or accounts).
     const creatorsOf = async (ids: number[]): Promise<Set<string>> => {
@@ -2425,7 +2423,7 @@ export class DatabaseStorage implements IStorage {
       if (sessionExcludeIds.length > 0) {
         const exclude = new Set(sessionExcludeIds);
         const withoutSession = pool.filter((t) => !exclude.has(t.id));
-        if (withoutSession.length < 2) return null;
+        if (artistCount(withoutSession) < 2) return null;
         // Same listener, same day: a creator they already met waits (other songs included).
         pool = withoutCreators(withoutSession, await creatorsOf(sessionExcludeIds));
       }

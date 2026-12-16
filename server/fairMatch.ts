@@ -51,7 +51,8 @@ export function pickFairPair<T extends FairTrack>(pool: T[], opts: FairPairOpts)
 
   const others = pool.filter((t) => t.id !== a.id);
   const rivals = others.filter((t) => artistKey(t) !== artistKey(a));
-  const field = rivals.length ? rivals : others;
+  if (!rivals.length) throw new Error("pickFairPair needs tracks from at least 2 artists");
+  const field = rivals;
   const minB = Math.min(...field.map(debt));
   const b = pickRandom(
     field
