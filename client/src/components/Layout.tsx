@@ -222,11 +222,11 @@ export function Layout({ children }: LayoutProps) {
           {/* NEX 공식 SNS: 로그인 버튼 바로 아래 네모 아이콘 */}
           <div className="absolute top-full right-4 sm:right-6 lg:right-8 xl:right-12 mt-2 flex items-center gap-1.5" data-testid="header-social">
             {([
-              ["https://www.instagram.com/nexmusic.ai/", "NEX Instagram", Instagram],
-              ["https://www.youtube.com/@nexmusic_ai", "NEX YouTube", Youtube],
-            ] as const).map(([href, label, Icon]) => (
+              ["https://www.instagram.com/nexmusic.ai/", "NEX Instagram", Instagram, "bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af]"],
+              ["https://www.youtube.com/@nexmusic_ai", "NEX YouTube", Youtube, "bg-[#ff0033]"],
+            ] as const).map(([href, label, Icon, bg]) => (
               <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-black/50 text-white/80 backdrop-blur-md transition-colors hover:border-primary/50 hover:text-primary">
+                className={clsx("flex h-8 w-8 items-center justify-center rounded-md text-white shadow-lg shadow-black/40 transition hover:brightness-110 hover:scale-105", bg)}>
                 <Icon className="h-4 w-4" aria-hidden />
               </a>
             ))}
