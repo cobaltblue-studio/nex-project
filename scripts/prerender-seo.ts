@@ -154,6 +154,15 @@ const ROUTES: Route[] = [
     priority: 0.6,
   },
   {
+    path: "/partners",
+    title: "Partner with NEX — Sponsors & AI Music Licensing",
+    description:
+      "Sponsor NEX weekly champions and seasons, license AI tracks proven in listener battles, or collaborate with the AI music battle chart. Founding Partner spots are open.",
+    summary:
+      "NEX is taking sponsor, AI track licensing and collaboration inquiries. Battle results are decided by listener votes only, never by sponsors.",
+    priority: 0.5,
+  },
+  {
     path: "/chart-methodology",
     title: "How the NEX Chart Works — Ranking Methodology",
     description:

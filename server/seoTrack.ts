@@ -143,6 +143,7 @@ const STATIC_ROUTES: Array<[path: string, priority: string, freq: string]> = [
   ["/music-video", "0.7", "weekly"],
   ["/community", "0.7", "weekly"],
   ["/about", "0.6", "weekly"],
+  ["/partners", "0.5", "monthly"],
   ["/chart-methodology", "0.6", "weekly"],
   ["/guide", "0.7", "weekly"],
   ["/hall-of-fame", "0.7", "weekly"],
