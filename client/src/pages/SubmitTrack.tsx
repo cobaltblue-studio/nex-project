@@ -468,7 +468,7 @@ function SubmitTrackForm() {
               </p>
               <p className="mt-2 text-xs leading-relaxed text-zinc-300">
                 {isKorean
-                  ? "배틀에서 이 곡에 표를 던진 리스너가 그 자리에서 후원할 수 있어요. 후원 서비스(Ko-fi·Buy Me a Coffee·PayPal.me)에 가입해 내 후원 주소를 만들고, 프로필에 붙여 넣으면 끝. 돈은 넥스를 거치지 않고 바로 크리에이터에게 가요."
+                  ? "배틀에서 이 곡에 표를 던진 리스너가 그 자리에서 후원할 수 있어요. 후원 서비스(Ko-fi·Buy Me a Coffee·PayPal.me)에 가입해 내 후원 주소를 만들고, 프로필에 붙여 넣으면 끝. 후원금은 넥스를 거치지 않고 바로 크리에이터에게 전달돼요."
                   : "Listeners who vote for this track in battles can support you right there. Create a page on Ko-fi, Buy Me a Coffee or PayPal.me, paste the address in your profile, done. Money goes straight to you, never through NEX."}
               </p>
               <a

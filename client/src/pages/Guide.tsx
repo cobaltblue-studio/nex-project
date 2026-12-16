@@ -158,10 +158,10 @@ export function Guide() {
             ).map((x, i) => <li key={x} className="flex gap-2"><span className="font-black text-arena">{i + 1}</span>{x}</li>)}
           </ol>
           <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm leading-relaxed text-zinc-300 break-keep">
-            <p className="font-bold text-white">{ko ? "돈은 어떻게 오나요?" : "How does the money reach me?"}</p>
+            <p className="font-bold text-white">{ko ? "후원금은 어떻게 전달되나요?" : "How does the money reach me?"}</p>
             <p className="mt-1.5">
               {ko
-                ? "리스너가 버튼을 누르면 크리에이터의 후원 페이지로 이동하고, 결제는 그 서비스에서 이뤄집니다. 돈은 넥스를 거치지 않고 크리에이터 계정으로 바로 들어가요. 넥스 수수료는 0원이고, 후원 서비스 자체 수수료는 서비스마다 다릅니다."
+                ? "리스너가 버튼을 누르면 크리에이터의 후원 페이지로 이동하고, 결제는 그 서비스에서 이뤄집니다. 후원금은 넥스를 거치지 않고 크리에이터 계정으로 바로 전달돼요. 넥스 수수료는 0원이고, 후원 서비스 자체 수수료는 서비스마다 다릅니다."
                 : "When a listener taps the button, they go to your support page and pay there. The money goes straight to your account, never through NEX. NEX takes 0%; each support service has its own fee."}
             </p>
           </div>
