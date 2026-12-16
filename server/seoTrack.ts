@@ -304,6 +304,9 @@ export function registerDynamicSeo(app: Express, storage: any): void {
     return res.type("html").send(html);
   });
 
+  // /ko is the same Korean home as "/" — one URL only.
+  app.get(["/ko", "/ko/"], (_req, res) => res.redirect(301, "/"));
+
   app.get(["/track/:id", "/mv/:id", "/ko/track/:id"], async (req, res, next) => {
     const id = Number(req.params.id);
     if (!Number.isSafeInteger(id) || id <= 0) return unavailable(res,404);
@@ -384,12 +387,20 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       (record && record.wins + record.losses > 0 ? ` 배틀 전적 ${record.wins}승 ${record.losses}패.` : "") +
       (record?.championWeeks ? ` 주간 챔피언 ${record.championWeeks}회.` : "");
     const lyrics = typeof track.lyrics === "string" ? track.lyrics.trim().slice(0, 2000) : "";
+    let more: any[] = [];
+    try {
+      if (track.creatorId) more = (await storage.getTracksByCreator(track.creatorId)).filter((t: any) => t.id !== id && isIndexableTrack(t)).slice(0, 6);
+    } catch {}
+    const moreHtml = more.length
+      ? `<h2>${ko ? `${esc(artist)}의 다른 AI 음악` : `More AI music by ${esc(artist)}`}</h2><ul>${more.map((t: any) => `<li><a href="/${t.trackType === "video" ? "mv" : ko ? "ko/track" : "track"}/${t.id}">${esc(t.title)}</a>${t.genre ? ` · ${esc(t.genre)}` : ""}</li>`).join("")}</ul>`
+      : "";
     const extraHtml =
       (facts.length ? `<ul>${facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
       (about ? `<p>${esc(about)}</p>` : "") +
       `<p lang="ko">${esc(koSummary)}</p>` +
       (uname ? `<p>Creator: <a href="/profile/${esc(encodeURIComponent(uname))}">${esc(artist)}</a></p>` : "") +
-      (lyrics ? `<h2>Lyrics · 가사</h2><p style="white-space:pre-line">${esc(lyrics)}</p>` : "");
+      (lyrics ? `<h2>Lyrics · 가사</h2><p style="white-space:pre-line">${esc(lyrics)}</p>` : "") +
+      moreHtml;
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
     return res.send(
       inject(shell, { title, description, url, image, summary: ko ? koSummary : summary, extraHtml, jsonLd, lang: ko ? "ko" : "en", alternates }),
@@ -458,7 +469,11 @@ export function registerDynamicSeo(app: Express, storage: any): void {
       isPartOf: { "@id": `${ORIGIN}/#website` },
     };
     const summary = `${display} is an AI music creator on NEX 넥스, the ranking chart for AI-generated music. View their tracks, battle wins and chart positions.`;
+    const wins = publicTracks.reduce((a, t) => a + (Number(t.wins) || 0), 0);
+    const genres = Array.from(new Set(publicTracks.map((t) => t.genre).filter(Boolean))).slice(0, 4).join(", ");
+    const koLine = `${display}은(는) 넥스(NEX)의 AI 음악 크리에이터입니다. 공개 곡 ${publicTracks.length}곡${genres ? ` (${genres})` : ""}${wins ? ` · 배틀 ${wins}승` : ""}. 곡을 듣고 1:1 AI 음악 배틀에서 투표해 보세요.`;
     const extraHtml =
+      `<p lang="ko">${esc(koLine)}</p>` +
       (bio ? `<p>${esc(bio)}</p>` : "") +
       (publicTracks.length
         ? `<h2>Tracks</h2><ul>${publicTracks.slice(0, 50).map((t) => `<li><a href="${trackUrl(t)}">${esc(t.title)}</a>${t.genre ? ` · ${esc(t.genre)}` : ""}</li>`).join("")}</ul>`

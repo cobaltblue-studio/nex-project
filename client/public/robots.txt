@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Login/redirect endpoints are not content pages (Search Console: soft 404 / 5xx).
+Disallow: /auth
+Disallow: /api/
 
 Sitemap: https://nexmusic.ai/sitemap.xml
