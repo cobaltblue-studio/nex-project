@@ -219,16 +219,17 @@ export function Layout({ children }: LayoutProps) {
             </Link>
           ) : null}
 
-          {/* NEX 공식 SNS: 로그인 버튼 바로 아래에 떠 있는 팔로우 칩 */}
+          {/* NEX 공식 SNS: 로그인 버튼 바로 아래 네모 아이콘 */}
           <div className="absolute top-full right-4 sm:right-6 lg:right-8 xl:right-12 mt-2 flex items-center gap-1.5" data-testid="header-social">
-            <a href="https://www.instagram.com/nexmusic.ai/" target="_blank" rel="noopener noreferrer" aria-label="NEX Instagram"
-              className="flex h-8 items-center gap-1.5 rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] px-3 text-[11px] font-bold text-white shadow-lg shadow-black/40 hover:brightness-110">
-              <Instagram className="h-3.5 w-3.5" aria-hidden /><span className="hidden sm:inline">Instagram</span>
-            </a>
-            <a href="https://www.youtube.com/@nexmusic_ai" target="_blank" rel="noopener noreferrer" aria-label="NEX YouTube"
-              className="flex h-8 items-center gap-1.5 rounded-full bg-[#ff0033] px-3 text-[11px] font-bold text-white shadow-lg shadow-black/40 hover:brightness-110">
-              <Youtube className="h-3.5 w-3.5" aria-hidden /><span className="hidden sm:inline">YouTube</span>
-            </a>
+            {([
+              ["https://www.instagram.com/nexmusic.ai/", "NEX Instagram", Instagram],
+              ["https://www.youtube.com/@nexmusic_ai", "NEX YouTube", Youtube],
+            ] as const).map(([href, label, Icon]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-black/50 text-white/80 backdrop-blur-md transition-colors hover:border-primary/50 hover:text-primary">
+                <Icon className="h-4 w-4" aria-hidden />
+              </a>
+            ))}
           </div>
 
           {!isLoading && ui.showUserMenu && (
