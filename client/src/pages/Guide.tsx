@@ -157,7 +157,7 @@ export function Guide() {
               : ["Sign in → your profile → Edit", "Paste an https:// address in “Support link” (add your channel and streaming links too)", "Save, and the button shows right away"]
             ).map((x, i) => <li key={x} className="flex gap-2"><span className="font-black text-arena">{i + 1}</span>{x}</li>)}
           </ol>
-          <Link href="/profile/me" className="mt-4 inline-flex rounded-xl bg-arena px-4 py-2 text-sm font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110">{ko ? "내 프로필에 후원 링크 넣기" : "Add a support link to my profile"}</Link>
+          <Link href="/profile/me#support-link" className="mt-4 inline-flex rounded-xl bg-arena px-4 py-2 text-sm font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110">{ko ? "내 프로필에 후원 링크 넣기" : "Add a support link to my profile"}</Link>
         </div>
       </section>
 

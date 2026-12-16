@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Loader2, Music, Trophy, TrendingUp, MapPin, Edit3, Check, X, Heart, ImagePlus, Users, Zap, Youtube, Headphones, HandHeart } from "lucide-react";
 import { useRoute, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useState, useMemo, type ChangeEvent } from "react";
+import { useState, useMemo, useEffect, type ChangeEvent } from "react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { publicAudioChartSearchParams, isCreatorProfileRole } from "@shared/constants";
@@ -153,6 +153,23 @@ export function ProfileMe() {
     profileLoading ||
     chartLoading ||
     (!!creatorProfile?.id && creatorTracksLoading);
+  // /profile/me#support-link (안내 메일·가이드 링크) → 후원 링크 칸을 바로 연다. 훅이라 early return 앞에 둔다.
+  const ownLoaded = !isLoading && isAuthenticated && !!creatorProfile && myProfile?.username?.toLowerCase() === creatorName.toLowerCase();
+  useEffect(() => {
+    if (!ownLoaded || window.location.hash !== "#support-link") return;
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    setEditUsername(creatorProfile?.username || "");
+    setEditCountry(creatorProfile?.country || "");
+    setEditBio(creatorProfile?.bio || "");
+    setEditLinks({ channelUrl: creatorProfile?.channelUrl || "", streamingUrl: creatorProfile?.streamingUrl || "", supportUrl: creatorProfile?.supportUrl || "" });
+    setIsEditingProfile(true);
+    setTimeout(() => {
+      const el = document.getElementById("input-supportUrl") as HTMLInputElement | null;
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus({ preventScroll: true });
+    }, 300);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ownLoaded]);
   if (isLoading) return <div className="p-20 flex justify-center"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>;
 
   const totalVotes = creatorTracks.reduce((acc, t) => acc + (t.votes || 0), 0);
@@ -206,6 +223,16 @@ export function ProfileMe() {
     setPendingAvatarDataUrl(null);
     setIsEditingProfile(true);
   };
+
+  const openSupportLinkEditor = () => {
+    startEditing();
+    setTimeout(() => {
+      const el = document.getElementById("input-supportUrl") as HTMLInputElement | null;
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus({ preventScroll: true });
+    }, 150);
+  };
+
 
   const AVATAR_MAX = 500 * 1024;
 
@@ -327,7 +354,7 @@ export function ProfileMe() {
               className="flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs font-bold uppercase tracking-widest border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-all self-start mt-3"
             >
               <Edit3 className="w-3.5 h-3.5" />
-              Edit Profile
+              Edit Profile · 프로필·후원 링크 편집
             </motion.button>
           )}
         </div>
@@ -359,6 +386,22 @@ export function ProfileMe() {
                 <Headphones className="h-3.5 w-3.5" aria-hidden /> Listen · 스트리밍
               </a>
             )}
+          </div>
+        )}
+        {isOwnProfile && isAuthenticated && !creatorProfile?.supportUrl && !isEditingProfile && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-arena/40 bg-arena/10 px-4 py-3" data-testid="support-link-nudge">
+            <p className="text-xs leading-relaxed text-zinc-200">
+              <HandHeart className="mr-1.5 inline h-3.5 w-3.5 text-arena" aria-hidden />
+              후원 링크를 넣으면 곡 페이지·배틀 결과에 ‘이 크리에이터 후원하기’ 버튼이 생겨요. · Add a support link to show a “Support this creator” button.
+            </p>
+            <button
+              type="button"
+              onClick={openSupportLinkEditor}
+              data-testid="button-add-support-link"
+              className="shrink-0 rounded-full bg-arena px-4 py-2 text-xs font-bold text-[hsl(var(--nex-on-wow))] hover:brightness-110"
+            >
+              후원 링크 넣기 · Add link
+            </button>
           </div>
         )}
       </div>
@@ -455,6 +498,7 @@ export function ProfileMe() {
                   onChange={(e) => setEditLinks((l) => ({ ...l, [key]: e.target.value }))}
                   placeholder={ph}
                   maxLength={300}
+                  id={`input-${key}`}
                   data-testid={`input-${key}`}
                   className="w-full bg-black border border-white/10 rounded-sm px-3 py-2.5 text-sm text-white focus:border-primary/40 focus:outline-none transition-colors"
                 />
