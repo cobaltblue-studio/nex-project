@@ -20,6 +20,9 @@ import { useRecordPlayAfterListen } from "@/hooks/use-record-play-after-listen";
 import { useRecordLikeAfterListen } from "@/hooks/use-record-like-after-listen";
 import { getOfficialGenreIcon } from "@/lib/officialGenreIcon";
 import { RadioStage } from "@/components/RadioStage";
+import { SaveButton } from "@/components/SaveButton";
+import { usePlaylist, useSavedTracks } from "@/hooks/use-library";
+import { useSearch } from "wouter";
 
 type Track = {
   id: number;
@@ -52,14 +55,28 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-export default function NexRadio() {
+/** Remount when switching chart ↔ saved ↔ playlist so a running queue never leaks across sources. */
+export default function NexRadioPage() {
+  return <NexRadio key={useSearch()} />;
+}
+
+function NexRadio() {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
 
+  /** "Play all" from 내 보관함: /radio?saved=1 or /radio?playlist=<id> — same player, in-order queue, no genres. */
+  const search = new URLSearchParams(useSearch());
+  const listSaved = search.get("saved") === "1";
+  const listPlaylistId = Number(search.get("playlist")) || null;
+  const listMode = listSaved || listPlaylistId != null;
+  const { data: savedList } = useSavedTracks();
+  const { data: playlistDetail } = usePlaylist(listPlaylistId);
+  const listName = listSaved ? t("library.tabSaved") : (playlistDetail?.title ?? "");
+
   const [playlist, setPlaylist] = useState<Track[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [radioStarted, setRadioStarted] = useState(false);
+  const [radioStarted, setRadioStarted] = useState(listMode);
   const [liked, setLiked] = useState<Set<number>>(new Set());
   const [showQueue, setShowQueue] = useState(false);
   /** True once current YouTube track reaches PLAYING — clears stall skip. */
@@ -75,7 +92,7 @@ export default function NexRadio() {
   useEffect(() => { currentIndexRef.current = currentIndex; }, [currentIndex]);
 
   const radioQs = publicAudioChartSearchParams(100);
-  const { data: tracks = [], isLoading } = useQuery<Track[]>({
+  const { data: chartTracks = [], isLoading: chartLoading } = useQuery<Track[]>({
     queryKey: ["/api/tracks", "radio", "music-chart-sync", "rankingScore", "audio", 100],
     queryFn: async () => {
       const res = await fetch(`/api/tracks?${radioQs}`);
@@ -85,7 +102,14 @@ export default function NexRadio() {
     staleTime: 60 * 1000,
     /** Refetch while idle only — mid-stream refetch used to reshuffle & reset index, which stopped radio. */
     refetchInterval: radioStarted ? false : 60 * 1000,
+    enabled: !listMode,
   });
+  const listSource = listSaved ? savedList : playlistDetail?.tracks;
+  const tracks = useMemo<Track[]>(
+    () => (listMode ? ((listSource ?? []).filter((tr) => tr.playable) as unknown as Track[]) : chartTracks),
+    [listMode, listSource, chartTracks],
+  );
+  const isLoading = listMode ? !listSource : chartLoading;
 
   const genreCounts = useMemo(() => {
     const m = new Map<string, number>();
@@ -99,7 +123,7 @@ export default function NexRadio() {
 
   useEffect(() => {
     if (!pool.length) return;
-    const shuffled = shuffle(pool);
+    const shuffled = listMode ? [...pool] : shuffle(pool);
     if (!radioStarted) {
       setPlaylist(shuffled);
       setCurrentIndex(0);
@@ -112,12 +136,12 @@ export default function NexRadio() {
       playerKey.current += 1;
       return shuffled;
     });
-  }, [pool, radioStarted]);
+  }, [pool, radioStarted, listMode]);
 
   const currentTrack = playlist[currentIndex] ?? null;
   useRecordPlayAfterListen(currentTrack?.id ?? null, radioStarted && !!currentTrack);
-  useRecordLikeAfterListen(currentTrack?.id ?? null, radioStarted && isAuthenticated && !!currentTrack);
-  const musicChartRank = currentTrack
+  useRecordLikeAfterListen(currentTrack?.id ?? null, radioStarted && isAuthenticated && !!currentTrack && !listMode); // 찜·플레이리스트 반복 재생이 좋아요(순위)를 올리지 않게
+  const musicChartRank = currentTrack && !listMode
     ? tracks.findIndex((t) => t.id === currentTrack.id) + 1
     : null;
 
@@ -339,9 +363,9 @@ export default function NexRadio() {
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60 mb-1">{t("radio.platform")}</p>
             <h1 data-testid="heading-radio" className="text-xl md:text-4xl font-black uppercase tracking-[0.15em] text-white neon-text-green">
               <Radio className="w-6 h-6 text-primary inline mr-3" />
-              {t("radio.title")}
+              {listMode ? listName : t("radio.title")}
             </h1>
-            <p className="text-xs text-zinc-400 mt-2">{t("radio.onAirHint")}</p>
+            <p className="text-xs text-zinc-400 mt-2">{t(listMode ? "radio.listHint" : "radio.onAirHint")}</p>
           </div>
 
             <div className="flex items-center justify-between px-1">
@@ -351,16 +375,18 @@ export default function NexRadio() {
                   {t("radio.onAir")}
                 </span>
                 <span className="text-xs font-bold text-white" data-testid="text-radio-channel">
-                  {t("radio.channel", { genre: genre ?? t("radio.allGenres") })}
+                  {listMode ? listName : t("radio.channel", { genre: genre ?? t("radio.allGenres") })}
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-[11px] text-zinc-500 uppercase tracking-widest">
-                <Shuffle className="w-3 h-3" />
-                {t("radio.shuffled")}
-              </div>
+              {!listMode && (
+                <div className="flex items-center gap-1 text-[11px] text-zinc-500 uppercase tracking-widest">
+                  <Shuffle className="w-3 h-3" />
+                  {t("radio.shuffled")}
+                </div>
+              )}
             </div>
 
-            <div className="shrink-0">{genreChips(true)}</div>
+            {!listMode && <div className="shrink-0">{genreChips(true)}</div>}
 
             <div className="relative shrink-0 overflow-hidden rounded-2xl border border-white/10 aspect-[4/3] sm:aspect-video" data-testid="radio-stage">
               <RadioStage genre={genre} />
@@ -472,7 +498,8 @@ export default function NexRadio() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      <SaveButton trackId={currentTrack.id} showLabel withPlaylistMenu />
                       <button
                         onClick={handleLike}
                         disabled={liked.has(currentTrack.id) || likeMutation.isPending}

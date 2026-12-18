@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare, Trophy, Instagram, Youtube } from "lucide-react";
+import { Home, Music, LogOut, ChevronDown, Send, Swords, ShieldCheck, Users, CircleUserRound, Sparkles, Video, TrendingUp, Radio, BarChart3, MessageSquare, Trophy, Instagram, Youtube, Bookmark } from "lucide-react";
 import { clsx } from "clsx";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -294,6 +294,18 @@ export function Layout({ children }: LayoutProps) {
                         </div>
                       </Link>
                     )}
+                    <Link
+                      href="/me/library"
+                      onClick={() => setUserMenuOpen(false)}
+                    >
+                      <div
+                        data-testid="link-my-library"
+                        className="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+                      >
+                        <Bookmark className="w-3 h-3" />
+                        {t("layout.myLibrary")}
+                      </div>
+                    </Link>
                     {showInsightsLink && (
                       <Link
                         href="/profile/me/analytics"

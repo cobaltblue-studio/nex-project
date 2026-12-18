@@ -1,6 +1,8 @@
+import { ensureLibraryTables } from "./librarySchema";
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage, computeMvChartLiveScore, NEW_FEED_TRACK_LIMIT } from "./storage";
+import { storage, computeMvChartLiveScore, NEW_FEED_TRACK_LIMIT, type LibraryTrackRow } from "./storage";
+import { isLibraryTrackPlayable, normalizePlaylistTitle, ownsPlaylist } from "@shared/library";
 import { seed } from "./seed";
 import { api } from "@shared/routes";
 import { setupAuth, registerAuthRoutes, isAuthenticated } from "./auth";
@@ -171,6 +173,30 @@ function publicTrackCoverUrl(t: {
   });
 }
 
+/** Saved / playlist track for the client queue player. Unplayable tracks keep metadata, lose stream links. */
+function libraryTrackPayload(r: LibraryTrackRow, atKey: "savedAt" | "addedAt") {
+  const t = r.track;
+  const playable = isLibraryTrackPlayable(t);
+  return sanitizePublicTrack({
+    id: t.id,
+    title: t.title,
+    creatorName: t.artistName || r.creator.username,
+    creatorId: t.creatorId,
+    genre: t.genre,
+    lyrics: t.lyrics,
+    votes: t.listenerVotes,
+    status: t.status,
+    trackType: t.trackType,
+    rankingScore: t.rankingScore,
+    neoScore: t.neoScore,
+    audioUrl: playable ? t.audioUrl : null,
+    musicVideoUrl: playable ? t.mvUrl : null,
+    coverImageUrl: publicTrackCoverUrl(t),
+    playable,
+    [atKey]: r.at,
+  } as Record<string, unknown>);
+}
+
 function publicTrackPlayCount(t: { playCount?: number | null; playsCount?: number | null }): number {
   return resolvePublicPlayCount(t);
 }
@@ -316,6 +342,11 @@ export async function registerRoutes(
     await db.execute(sql`ALTER TABLE profiles ADD COLUMN IF NOT EXISTS channel_url text, ADD COLUMN IF NOT EXISTS streaming_url text, ADD COLUMN IF NOT EXISTS support_url text`);
   } catch (err) {
     console.warn("[profiles] ensure link columns failed", err);
+  }
+  try {
+    await ensureLibraryTables();
+  } catch (err) {
+    console.error("[library] ensure saves/playlists tables failed", err);
   }
 
   // Get current user's profile — auto-creates a minimal profile on first access
@@ -2170,6 +2201,142 @@ export async function registerRoutes(
         likesCount,
       });
     }
+  });
+
+  // ── 찜 · 내 플레이리스트 (v1). Owner-only; never touches likes, metrics or ranking. ──
+  const libraryTrackNotFound = () => apiMsg("트랙을 찾을 수 없습니다", "Track not found");
+
+  /** Loads the playlist and answers 404/403 itself when the caller may not touch it. */
+  async function loadOwnedPlaylist(req: any, res: any, userId: string) {
+    const playlist = await storage.getPlaylist(Number(req.params.id));
+    if (!playlist) {
+      res.status(404).json({ message: apiMsg("플레이리스트를 찾을 수 없습니다", "Playlist not found") });
+      return null;
+    }
+    if (!ownsPlaylist(playlist, userId)) {
+      res.status(403).json({ message: apiMsg("내 플레이리스트만 바꿀 수 있어요", "You can only change your own playlists") });
+      return null;
+    }
+    return playlist;
+  }
+
+  app.post("/api/tracks/:id/save", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    try {
+      await storage.saveTrack(userId, Number(req.params.id));
+    } catch (err: any) {
+      if (err?.message === "TRACK_NOT_FOUND") return res.status(404).json({ message: libraryTrackNotFound() });
+      throw err;
+    }
+    res.json({ saved: true, message: apiMsg("찜했어요", "Saved") });
+  });
+
+  app.delete("/api/tracks/:id/save", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    await storage.unsaveTrack(userId, Number(req.params.id));
+    res.json({ saved: false, message: apiMsg("찜을 해제했어요", "Removed from saved") });
+  });
+
+  app.get("/api/me/saves", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const rows = await storage.listSavedTracks(userId);
+    res.json(rows.map((r) => libraryTrackPayload(r, "savedAt")));
+  });
+
+  app.get("/api/me/playlists", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    res.json(await storage.listPlaylists(userId));
+  });
+
+  app.post("/api/me/playlists", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const title = normalizePlaylistTitle(req.body?.title);
+    if (!title) return res.status(400).json({ message: apiMsg("플레이리스트 이름을 입력해 주세요", "Enter a playlist name"), field: "title" });
+    try {
+      const playlist = await storage.createPlaylist(userId, title);
+      res.status(201).json({ ...playlist, trackCount: 0 });
+    } catch (err: any) {
+      if (err?.message === "PLAYLIST_LIMIT") {
+        return res.status(409).json({ message: apiMsg("플레이리스트는 최대 50개까지 만들 수 있어요", "You can have up to 50 playlists") });
+      }
+      throw err;
+    }
+  });
+
+  app.get("/api/playlists/:id", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    const rows = await storage.listPlaylistTracks(playlist.id);
+    res.json({ ...playlist, tracks: rows.map((r) => libraryTrackPayload(r, "addedAt")) });
+  });
+
+  app.patch("/api/playlists/:id", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    const title = normalizePlaylistTitle(req.body?.title);
+    if (!title) return res.status(400).json({ message: apiMsg("플레이리스트 이름을 입력해 주세요", "Enter a playlist name"), field: "title" });
+    await storage.renamePlaylist(playlist.id, title);
+    res.json({ ...playlist, title });
+  });
+
+  app.delete("/api/playlists/:id", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    await storage.deletePlaylist(playlist.id);
+    res.json({ deleted: true });
+  });
+
+  app.post("/api/playlists/:id/tracks", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    try {
+      await storage.addTrackToPlaylist(playlist.id, Number(req.body?.trackId));
+    } catch (err: any) {
+      if (err?.message === "TRACK_NOT_FOUND") return res.status(404).json({ message: libraryTrackNotFound() });
+      if (err?.message === "PLAYLIST_FULL") {
+        return res.status(409).json({ message: apiMsg("한 플레이리스트에는 최대 500곡까지 담을 수 있어요", "A playlist can hold up to 500 tracks") });
+      }
+      throw err;
+    }
+    res.json({ added: true, message: apiMsg("플레이리스트에 담았어요", "Added to playlist") });
+  });
+
+  app.delete("/api/playlists/:id/tracks/:trackId", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    await storage.removeTrackFromPlaylist(playlist.id, Number(req.params.trackId));
+    res.json({ removed: true });
+  });
+
+  app.patch("/api/playlists/:id/order", isAuthenticated, async (req: any, res) => {
+    const userId = await persistSessionUser(req);
+    if (!userId) return res.status(401).json({ message: apiMsg("인증이 필요합니다", "Unauthorized") });
+    const playlist = await loadOwnedPlaylist(req, res, userId);
+    if (!playlist) return;
+    try {
+      await storage.reorderPlaylist(playlist.id, req.body?.trackIds);
+    } catch (err: any) {
+      if (err?.message === "INVALID_ORDER") {
+        return res.status(400).json({ message: apiMsg("순서 정보가 올바르지 않아요. 새로고침 후 다시 시도해 주세요", "Invalid order. Refresh and try again"), field: "trackIds" });
+      }
+      throw err;
+    }
+    res.json({ reordered: true });
   });
 
   // Legacy submit endpoint: kept for backward compatibility

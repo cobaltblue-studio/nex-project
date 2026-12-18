@@ -1,4 +1,4 @@
-import { pgTable, text, varchar, timestamp, integer, boolean, serial, doublePrecision, uniqueIndex, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean, serial, doublePrecision, uniqueIndex, index, jsonb } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -137,6 +137,44 @@ export const likes = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (table) => [uniqueIndex("likes_user_id_track_id_unique").on(table.userId, table.trackId)],
+);
+
+/** 찜 (save/bookmark). Separate from `likes` — never feeds ranking. */
+export const trackSaves = pgTable(
+  "track_saves",
+  {
+    id: serial("id").primaryKey(),
+    userId: varchar("user_id").references(() => users.id).notNull(),
+    trackId: integer("track_id").references(() => tracks.id).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("track_saves_user_id_track_id_unique").on(table.userId, table.trackId)],
+);
+
+/** 내 플레이리스트. `isPublic` reserved for v1.1 share links — always false in v1. */
+export const playlists = pgTable(
+  "playlists",
+  {
+    id: serial("id").primaryKey(),
+    userId: varchar("user_id").references(() => users.id).notNull(),
+    title: text("title").notNull(),
+    isPublic: boolean("is_public").default(false).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [index("playlists_user_id_idx").on(table.userId)],
+);
+
+export const playlistTracks = pgTable(
+  "playlist_tracks",
+  {
+    id: serial("id").primaryKey(),
+    playlistId: integer("playlist_id").references(() => playlists.id, { onDelete: "cascade" }).notNull(),
+    trackId: integer("track_id").references(() => tracks.id).notNull(),
+    position: integer("position").default(0).notNull(),
+    addedAt: timestamp("added_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("playlist_tracks_playlist_id_track_id_unique").on(table.playlistId, table.trackId)],
 );
 
 export const votes = pgTable("votes", {
@@ -481,3 +519,6 @@ export type AnnouncementEmailCampaignRun = typeof announcementEmailCampaignRuns.
 export type CommunityPost = typeof communityPosts.$inferSelect;
 export type CommunityPostLike = typeof communityPostLikes.$inferSelect;
 export type CommunityComment = typeof communityComments.$inferSelect;
+export type TrackSave = typeof trackSaves.$inferSelect;
+export type Playlist = typeof playlists.$inferSelect;
+export type PlaylistTrack = typeof playlistTracks.$inferSelect;

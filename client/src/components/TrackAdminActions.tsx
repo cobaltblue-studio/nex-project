@@ -38,6 +38,8 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { GuestCheerModal } from "@/components/GuestCheerModal";
+import { SaveButton } from "@/components/SaveButton";
+import { isLibraryTrackPlayable } from "@shared/library";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { Textarea } from "@/components/ui/textarea";
@@ -134,6 +136,8 @@ export type TrackAdminListItem = {
   audioUrl?: string | null;
   mvUrl?: string | null;
   trackType?: string | null;
+  /** Lifecycle status when the list API includes it (PENDING, CHART, …). */
+  status?: string | null;
   aiPrompt?: string | null;
   aiPromptEditCount?: number | null;
   aiPromptLastEditedAt?: string | null;
@@ -174,9 +178,12 @@ function TrackSocialActions({
   likesCount,
   viewerHasLikedToday,
   onCommentClick,
+  saveable = true,
 }: {
   trackId: number;
   compact?: boolean;
+  /** Pending/archived tracks can't be saved — hide the bookmark instead of failing on tap. */
+  saveable?: boolean;
   likesCount?: number | null;
   /** From GET /api/tracks/:id when logged in */
   viewerHasLikedToday?: boolean;
@@ -273,6 +280,7 @@ function TrackSocialActions({
           />
           <span className="tabular-nums text-zinc-300 min-w-[1.25rem] text-right">{likeCount}</span>
         </button>
+        {saveable && <SaveButton trackId={trackId} compact={compact} withPlaylistMenu={!compact} />}
         <button
           type="button"
           onClick={openComment}
@@ -511,6 +519,7 @@ export function TrackAdminActions({ track, compact, deleteRedirectTo = null, onC
           likesCount={track.likesCount}
           viewerHasLikedToday={track.viewerHasLikedToday === true}
           onCommentClick={onCommentClick}
+          saveable={track.status == null || isLibraryTrackPlayable(track)}
         />
         {showManageTools ? (
           <>

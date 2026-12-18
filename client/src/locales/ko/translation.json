@@ -164,6 +164,7 @@
     "login": "로그인",
     "myPage": "마이페이지",
     "viewProfile": "프로필 보기",
+    "myLibrary": "내 보관함",
     "creatorAnalytics": "인사이트",
     "submitTrackMenu": "트랙 제출",
     "adminPanelMenu": "관리자 패널",
@@ -597,7 +598,8 @@
     "lyrics": "가사",
     "queue": "다음 곡 목록 · {{count}}곡",
     "hideQueue": "목록 닫기",
-    "moreTracks": "+{{count}}곡 더"
+    "moreTracks": "+{{count}}곡 더",
+    "listHint": "곡이 끝나면 목록의 다음 곡이 자동으로 이어집니다."
   },
   "notifications": {
     "aria": "알림",
@@ -695,5 +697,47 @@
   },
   "trackDetail": {
     "battleReport": "이번 주 배틀 리포트"
+  },
+  "library": {
+    "title": "내 보관함",
+    "subtitle": "찜한 곡과 내가 만든 플레이리스트예요. 찜은 순위에 영향을 주지 않아요.",
+    "tabSaved": "찜",
+    "tabPlaylists": "플레이리스트",
+    "save": "찜",
+    "saved": "찜함",
+    "savedTitle": "찜했어요",
+    "savedDesc": "내 보관함에서 언제든 다시 들을 수 있어요.",
+    "unsavedTitle": "찜을 해제했어요",
+    "addToPlaylist": "플레이리스트에 담기",
+    "addedToPlaylist": "플레이리스트에 담았어요",
+    "newPlaylist": "새 플레이리스트",
+    "playlistName": "플레이리스트 이름",
+    "playlistNamePlaceholder": "예: 밤 드라이브",
+    "cancel": "취소",
+    "confirm": "저장",
+    "rename": "이름 바꾸기",
+    "delete": "삭제",
+    "deleteConfirmTitle": "\"{{title}}\"을(를) 삭제할까요?",
+    "deleteConfirmDesc": "플레이리스트만 지워지고 곡은 넥스에 그대로 남아요.",
+    "playlistDeleted": "플레이리스트를 삭제했어요",
+    "playAll": "전체 재생",
+    "trackCount": "{{count}}곡",
+    "unavailable": "지금은 들을 수 없음",
+    "moveUp": "위로",
+    "moveDown": "아래로",
+    "removeFromPlaylist": "플레이리스트에서 빼기",
+    "emptySaved": "아직 찜한 곡이 없어요",
+    "emptySavedHint": "배틀 결과, 라디오, 곡 화면에서 북마크를 누르면 여기에 모여요.",
+    "emptyPlaylists": "아직 플레이리스트가 없어요",
+    "emptyPlaylistsHint": "하나 만든 뒤 찜 목록이나 곡 메뉴에서 곡을 담아 보세요.",
+    "emptyPlaylist": "빈 플레이리스트예요. 찜 목록에서 곡을 담아 보세요.",
+    "loginPrompt": "로그인하면 곡을 찜하고 플레이리스트를 만들 수 있어요.",
+    "loginCta": "Google로 시작"
+  },
+  "guestGate": {
+    "title": "로그인이 필요해요",
+    "body": "찜·좋아요·댓글은 Google로 시작한 뒤에 쓸 수 있어요. 듣기는 지금처럼 로그인 없이 됩니다.",
+    "login": "Google로 시작",
+    "close": "닫기"
   }
 }

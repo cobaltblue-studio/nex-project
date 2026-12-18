@@ -26,6 +26,7 @@
     "test:media": "tsx --test server/media-availability.test.ts server/suno-audio.test.ts",
     "test:community": "tsx --test server/communityFeed.test.ts",
     "test:battle": "tsx --test server/fairMatch.test.ts",
+    "test:library": "tsx --test shared/library.test.ts",
     "test:atomic-claim": "tsx scripts/test-announcement-atomic-claim.ts",
     "seed:community": "tsx scripts/seed-community-posts.ts"
   },

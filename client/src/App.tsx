@@ -36,6 +36,7 @@ function KoTrackDetail() {
 const MVDetail = lazyNamed(() => import("@/pages/MVDetail"), "MVDetail");
 const UploadTrack = lazyNamed(() => import("@/pages/UploadTrack"), "UploadTrack");
 const MyTracks = lazyNamed(() => import("@/pages/MyTracks"), "MyTracks");
+const Library = lazyNamed(() => import("@/pages/Library"), "Library");
 const Battle = lazyNamed(() => import("@/pages/Battle"), "Battle");
 const Rising = lazyNamed(() => import("@/pages/Rising"), "Rising");
 const Music = lazyNamed(() => import("@/pages/Music"), "Music");
@@ -73,6 +74,7 @@ function Router() {
         <Route path="/submit" component={SubmitTrack} />
         <Route path="/upload" component={UploadTrack} />
         <Route path="/my-tracks" component={MyTracks} />
+        <Route path="/me/library" component={Library} />
         <Route path="/profile" component={CreatorList} />
         <Route path="/profile/me" component={ProfileMe} />
         <Route path="/profile/me/analytics" component={CreatorAnalytics} />

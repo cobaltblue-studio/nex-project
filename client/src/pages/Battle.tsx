@@ -47,6 +47,7 @@ import { SunoInAppPlayer } from "@/components/SunoInAppPlayer";
 import { NexiCompanion, type NexiAnchor, type NexiCue, type NexiCueType } from "@/components/NexiCompanion";
 import { useTranslation } from "react-i18next";
 import { LatestBattleCard } from "@/components/LatestBattleCard";
+import { SaveButton } from "@/components/SaveButton";
 import { trackShareUrl } from "@/lib/siteUrl";
 import { hasPublicCount } from "@/lib/displayStats";
 
@@ -1328,8 +1329,8 @@ export function Battle() {
 
             <div className="space-y-2.5 max-w-md mx-auto w-full flex flex-col items-center">
               <div className="space-y-2 w-full">
-                <div className="flex items-center justify-between">
-                  <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">{battle.trackA.title}</span>
                     <p className="text-[11px] text-zinc-400 uppercase tracking-widest">{battle.trackA.creatorName}</p>
                     <p className="text-[7px] text-zinc-500 uppercase tracking-[0.2em]">AI Music Creator</p>
@@ -1339,7 +1340,10 @@ export function Battle() {
                       </span>
                     )}
                   </div>
-                  <span className="text-sm font-bold text-white" data-testid="text-result-pct-a" ref={pctARef}>{pctA}%</span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <SaveButton trackId={battle.trackA.id} compact showLabel />
+                    <span className="text-sm font-bold text-white" data-testid="text-result-pct-a" ref={pctARef}>{pctA}%</span>
+                  </div>
                 </div>
                 <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                   <motion.div
@@ -1353,8 +1357,8 @@ export function Battle() {
                 </div>
               </div>
               <div className="space-y-2 w-full">
-                <div className="flex items-center justify-between">
-                  <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
                     <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">{battle.trackB.title}</span>
                     <p className="text-[11px] text-zinc-400 uppercase tracking-widest">{battle.trackB.creatorName}</p>
                     <p className="text-[7px] text-zinc-500 uppercase tracking-[0.2em]">AI Music Creator</p>
@@ -1364,7 +1368,10 @@ export function Battle() {
                       </span>
                     )}
                   </div>
-                  <span className="text-sm font-bold text-white" data-testid="text-result-pct-b" ref={pctBRef}>{pctB}%</span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <SaveButton trackId={battle.trackB.id} compact showLabel />
+                    <span className="text-sm font-bold text-white" data-testid="text-result-pct-b" ref={pctBRef}>{pctB}%</span>
+                  </div>
                 </div>
                 <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                   <motion.div

@@ -164,6 +164,7 @@
     "login": "LOGIN",
     "myPage": "MY PAGE",
     "viewProfile": "View profile",
+    "myLibrary": "My Library",
     "creatorAnalytics": "Insights",
     "submitTrackMenu": "Submit Track",
     "adminPanelMenu": "Admin",
@@ -597,7 +598,8 @@
     "lyrics": "Lyrics",
     "queue": "Up next · {{count}} tracks",
     "hideQueue": "Hide list",
-    "moreTracks": "+{{count}} more"
+    "moreTracks": "+{{count}} more",
+    "listHint": "When a track ends, the next one in your list starts automatically."
   },
   "notifications": {
     "aria": "Notifications",
@@ -695,5 +697,47 @@
   },
   "trackDetail": {
     "battleReport": "This week's battle report"
+  },
+  "library": {
+    "title": "My Library",
+    "subtitle": "Tracks you saved and playlists you made. Saving never changes the chart.",
+    "tabSaved": "Saved",
+    "tabPlaylists": "Playlists",
+    "save": "Save",
+    "saved": "Saved",
+    "savedTitle": "Saved to your library",
+    "savedDesc": "Find it again any time in My Library.",
+    "unsavedTitle": "Removed from saved",
+    "addToPlaylist": "Add to playlist",
+    "addedToPlaylist": "Added to playlist",
+    "newPlaylist": "New playlist",
+    "playlistName": "Playlist name",
+    "playlistNamePlaceholder": "e.g. Night drive",
+    "cancel": "Cancel",
+    "confirm": "Save",
+    "rename": "Rename",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete \"{{title}}\"?",
+    "deleteConfirmDesc": "The playlist is removed. The tracks themselves stay on NEX.",
+    "playlistDeleted": "Playlist deleted",
+    "playAll": "Play all",
+    "trackCount": "{{count}} tracks",
+    "unavailable": "Not available right now",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeFromPlaylist": "Remove from playlist",
+    "emptySaved": "No saved tracks yet",
+    "emptySavedHint": "Tap the bookmark after a battle, on the radio or on any track to keep it here.",
+    "emptyPlaylists": "No playlists yet",
+    "emptyPlaylistsHint": "Create one, then add tracks from Saved or from any track's menu.",
+    "emptyPlaylist": "This playlist is empty. Add tracks from Saved.",
+    "loginPrompt": "Log in to save tracks and build your playlists.",
+    "loginCta": "Start with Google"
+  },
+  "guestGate": {
+    "title": "Sign in to continue",
+    "body": "Save, like and comment after you start with Google. Listening stays open without signing in.",
+    "login": "Start with Google",
+    "close": "Close"
   }
 }

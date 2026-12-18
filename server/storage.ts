@@ -6,6 +6,9 @@ import {
   profiles,
   tracks,
   likes,
+  trackSaves,
+  playlists,
+  playlistTracks,
   votes,
   follows,
   trackPlays,
@@ -31,10 +34,12 @@ import {
   type Track,
   type Follow,
   type Battle,
+  type Playlist,
 } from "@shared/schema";
 import type { User } from "@shared/models/auth";
 import { BATTLE_AND_NEW_AUDIO_STATUSES } from "@shared/constants";
 import { normalizeCommunityPostInput } from "@shared/community";
+import { MAX_PLAYLISTS_PER_USER, MAX_TRACKS_PER_PLAYLIST, isLibraryTrackPlayable, isValidPlaylistOrder } from "@shared/library";
 import { computeCreatorPopularityScore } from "@shared/creatorPopularity";
 import { resolvePublicPlayCount } from "@shared/publicPlayCount";
 import {
@@ -309,6 +314,10 @@ const BATTLE_FAIRNESS_RECENT_WEIGHT_MUL = 0.16;
 /** When the user who started the battle owns the track (same profile id), extra down-weight. */
 const BATTLE_FAIRNESS_REQUESTER_OWN_MUL = 0.38;
 
+/** Saved / playlist track joined with its creator; `at` = saved or added time. */
+export type LibraryTrackRow = { track: Track; creator: Profile; at: Date; position?: number };
+export type PlaylistSummary = Pick<Playlist, "id" | "title" | "isPublic" | "createdAt" | "updatedAt"> & { trackCount: number };
+
 export interface IStorage {
   getProfileByUserId(userId: string): Promise<Profile | undefined>;
   createUser(u: { id: string; email?: string | null; firstName?: string | null; lastName?: string | null; profileImageUrl?: string | null }): Promise<any>;
@@ -375,6 +384,19 @@ export interface IStorage {
   hasVoted(userId: string, trackId: number): Promise<boolean>;
   voteTrack(userId: string, trackId: number): Promise<void>;
   likeTrack(userId: string, trackId: number): Promise<{ likesCount: number }>;
+  /** 찜 — never touches likes/metrics/ranking. */
+  saveTrack(userId: string, trackId: number): Promise<void>;
+  unsaveTrack(userId: string, trackId: number): Promise<void>;
+  listSavedTracks(userId: string): Promise<LibraryTrackRow[]>;
+  listPlaylists(userId: string): Promise<PlaylistSummary[]>;
+  getPlaylist(id: number): Promise<Playlist | undefined>;
+  createPlaylist(userId: string, title: string): Promise<Playlist>;
+  renamePlaylist(id: number, title: string): Promise<void>;
+  deletePlaylist(id: number): Promise<void>;
+  listPlaylistTracks(playlistId: number): Promise<LibraryTrackRow[]>;
+  addTrackToPlaylist(playlistId: number, trackId: number): Promise<void>;
+  removeTrackFromPlaylist(playlistId: number, trackId: number): Promise<void>;
+  reorderPlaylist(playlistId: number, trackIds: number[]): Promise<void>;
   /** True if this user already has a like for this track for the current UTC calendar day. */
   hasLikedTrackToday(userId: string, trackId: number): Promise<boolean>;
   recordPlay(
@@ -1045,6 +1067,16 @@ export class DatabaseStorage implements IStorage {
         }
 
         await tx.update(likes).set({ userId: toId }).where(eq(likes.userId, fromId));
+        await tx.execute(sql`
+          DELETE FROM track_saves src
+          USING track_saves dst
+          WHERE src.user_id = ${fromId}
+            AND dst.user_id = ${toId}
+            AND src.track_id = dst.track_id
+            AND src.id <> dst.id
+        `);
+        await tx.update(trackSaves).set({ userId: toId }).where(eq(trackSaves.userId, fromId));
+        await tx.update(playlists).set({ userId: toId }).where(eq(playlists.userId, fromId));
         await tx.update(votes).set({ userId: toId }).where(eq(votes.userId, fromId));
         await tx.update(follows).set({ followerId: toId }).where(eq(follows.followerId, fromId));
         await tx.update(trackPlays).set({ userId: toId }).where(eq(trackPlays.userId, fromId));
@@ -2068,6 +2100,127 @@ export class DatabaseStorage implements IStorage {
     }
 
     return { likesCount: await this.readTrackLikesCount(trackId) };
+  }
+
+  /** Only publicly listenable tracks can be newly saved/added (no peeking at pending/removed ones by id). */
+  private async assertTrackExists(trackId: number): Promise<void> {
+    if (!Number.isFinite(trackId) || trackId <= 0) throw new Error("TRACK_NOT_FOUND");
+    const [row] = await db
+      .select({ status: tracks.status, isDeleted: tracks.isDeleted, archivedAt: tracks.archivedAt })
+      .from(tracks)
+      .where(eq(tracks.id, trackId))
+      .limit(1);
+    if (!row || !isLibraryTrackPlayable(row)) throw new Error("TRACK_NOT_FOUND");
+  }
+
+  async saveTrack(userId: string, trackId: number): Promise<void> {
+    await this.assertTrackExists(trackId);
+    await this.createUser({ id: userId });
+    await db.insert(trackSaves).values({ userId, trackId }).onConflictDoNothing();
+  }
+
+  async unsaveTrack(userId: string, trackId: number): Promise<void> {
+    if (!Number.isFinite(trackId)) return;
+    await db.delete(trackSaves).where(and(eq(trackSaves.userId, userId), eq(trackSaves.trackId, trackId)));
+  }
+
+  async listSavedTracks(userId: string): Promise<LibraryTrackRow[]> {
+    return db
+      .select({ track: tracks, creator: profiles, at: trackSaves.createdAt })
+      .from(trackSaves)
+      .innerJoin(tracks, eq(tracks.id, trackSaves.trackId))
+      .innerJoin(profiles, eq(profiles.id, tracks.creatorId))
+      .where(eq(trackSaves.userId, userId))
+      .orderBy(desc(trackSaves.createdAt));
+  }
+
+  async listPlaylists(userId: string): Promise<PlaylistSummary[]> {
+    return db
+      .select({
+        id: playlists.id,
+        title: playlists.title,
+        isPublic: playlists.isPublic,
+        createdAt: playlists.createdAt,
+        updatedAt: playlists.updatedAt,
+        trackCount: count(playlistTracks.id),
+      })
+      .from(playlists)
+      .leftJoin(playlistTracks, eq(playlistTracks.playlistId, playlists.id))
+      .where(eq(playlists.userId, userId))
+      .groupBy(playlists.id)
+      .orderBy(desc(playlists.updatedAt));
+  }
+
+  async getPlaylist(id: number): Promise<Playlist | undefined> {
+    if (!Number.isFinite(id) || id <= 0) return undefined;
+    const [row] = await db.select().from(playlists).where(eq(playlists.id, id)).limit(1);
+    return row;
+  }
+
+  async createPlaylist(userId: string, title: string): Promise<Playlist> {
+    await this.createUser({ id: userId });
+    // ponytail: count-then-insert can overshoot the cap by a request or two under a race; fine for abuse prevention.
+    const [{ n }] = await db.select({ n: count() }).from(playlists).where(eq(playlists.userId, userId));
+    if (n >= MAX_PLAYLISTS_PER_USER) throw new Error("PLAYLIST_LIMIT");
+    const [row] = await db.insert(playlists).values({ userId, title, isPublic: false }).returning();
+    return row;
+  }
+
+  async renamePlaylist(id: number, title: string): Promise<void> {
+    await db.update(playlists).set({ title, updatedAt: new Date() }).where(eq(playlists.id, id));
+  }
+
+  async deletePlaylist(id: number): Promise<void> {
+    await db.delete(playlists).where(eq(playlists.id, id)); // playlist_tracks: ON DELETE CASCADE
+  }
+
+  async listPlaylistTracks(playlistId: number): Promise<LibraryTrackRow[]> {
+    return db
+      .select({ track: tracks, creator: profiles, at: playlistTracks.addedAt, position: playlistTracks.position })
+      .from(playlistTracks)
+      .innerJoin(tracks, eq(tracks.id, playlistTracks.trackId))
+      .innerJoin(profiles, eq(profiles.id, tracks.creatorId))
+      .where(eq(playlistTracks.playlistId, playlistId))
+      .orderBy(playlistTracks.position, playlistTracks.id);
+  }
+
+  async addTrackToPlaylist(playlistId: number, trackId: number): Promise<void> {
+    await this.assertTrackExists(trackId);
+    const [{ n, maxPos }] = await db
+      .select({ n: count(), maxPos: sql<number | null>`max(${playlistTracks.position})` })
+      .from(playlistTracks)
+      .where(eq(playlistTracks.playlistId, playlistId));
+    if (n >= MAX_TRACKS_PER_PLAYLIST) throw new Error("PLAYLIST_FULL");
+    await db
+      .insert(playlistTracks)
+      .values({ playlistId, trackId, position: (maxPos ?? -1) + 1 })
+      .onConflictDoNothing();
+    await db.update(playlists).set({ updatedAt: new Date() }).where(eq(playlists.id, playlistId));
+  }
+
+  async removeTrackFromPlaylist(playlistId: number, trackId: number): Promise<void> {
+    if (!Number.isFinite(trackId)) return;
+    await db
+      .delete(playlistTracks)
+      .where(and(eq(playlistTracks.playlistId, playlistId), eq(playlistTracks.trackId, trackId)));
+    await db.update(playlists).set({ updatedAt: new Date() }).where(eq(playlists.id, playlistId));
+  }
+
+  async reorderPlaylist(playlistId: number, trackIds: number[]): Promise<void> {
+    const current = await db
+      .select({ trackId: playlistTracks.trackId })
+      .from(playlistTracks)
+      .where(eq(playlistTracks.playlistId, playlistId));
+    if (!isValidPlaylistOrder(current.map((r) => r.trackId), trackIds)) throw new Error("INVALID_ORDER");
+    await db.transaction(async (tx) => {
+      for (let i = 0; i < trackIds.length; i++) {
+        await tx
+          .update(playlistTracks)
+          .set({ position: i })
+          .where(and(eq(playlistTracks.playlistId, playlistId), eq(playlistTracks.trackId, trackIds[i])));
+      }
+      await tx.update(playlists).set({ updatedAt: new Date() }).where(eq(playlists.id, playlistId));
+    });
   }
 
   async recordPlay(
