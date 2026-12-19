@@ -4,6 +4,7 @@ import { battles, battleVotes, tracks } from "@shared/schema";
 import { BATTLE_AND_NEW_AUDIO_STATUSES } from "@shared/constants";
 import { isStudioCreator } from "@shared/champions";
 import { kstToday, pickTodayPair } from "@shared/todayBattle";
+import { blockedPlaybackTrackIds } from "./playbackAudit";
 
 /** Today's shared pair (NEX Studio tracks never take the slot). */
 export async function todayPair() {
@@ -12,7 +13,7 @@ export async function todayPair() {
     .select()
     .from(tracks)
     .where(and(inArray(tracks.status, [...BATTLE_AND_NEW_AUDIO_STATUSES]), eq(tracks.isDeleted, false), ne(tracks.trackType, "video")));
-  const pair = pickTodayPair(pool, day, (t) => isStudioCreator(t.creatorId));
+  const pair = pickTodayPair(pool.filter((t) => !blockedPlaybackTrackIds.has(t.id)), day, (t) => isStudioCreator(t.creatorId));
   return pair ? { day, startUtc, a: pair[0], b: pair[1] } : null;
 }
 

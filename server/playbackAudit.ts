@@ -7,6 +7,8 @@ import { describePlaybackIssue, inspectTrackPlaybackAvailability } from "./media
 const PUBLIC_TRACK_STATUSES = ["MV", "BATTLE_POOL", "PUBLISHED", "APPROVED", "CHART"] as const;
 const AUDIT_INTERVAL_MS = 24 * 60 * 60 * 1000;
 let auditStarted = false;
+/** Public tracks whose source can't play (deleted video, terminated account, embed off): kept out of battles. */
+export const blockedPlaybackTrackIds = new Set<number>();
 
 async function runPlaybackAudit(storage: IStorage, label: string): Promise<void> {
   const rows = await db
@@ -25,6 +27,7 @@ async function runPlaybackAudit(storage: IStorage, label: string): Promise<void>
     .limit(200);
 
   let blocked = 0;
+  const nowBlocked = new Set<number>();
   for (const row of rows) {
     const playbackUrl =
       row.trackType === "video"
@@ -34,10 +37,13 @@ async function runPlaybackAudit(storage: IStorage, label: string): Promise<void>
     const check = await inspectTrackPlaybackAvailability(playbackUrl);
     if (check.status !== "blocked") continue;
     blocked += 1;
+    nowBlocked.add(row.id);
     const issue = describePlaybackIssue(check);
     await storage.notifyTrackPlaybackIssue(row.id, issue.en);
   }
 
+  blockedPlaybackTrackIds.clear();
+  nowBlocked.forEach((id) => blockedPlaybackTrackIds.add(id));
   if (blocked > 0) {
     console.log(`[playback-audit] ${label}: notified ${blocked} blocked public track(s)`);
   }

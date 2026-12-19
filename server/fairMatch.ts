@@ -37,11 +37,30 @@ export function withoutCreators<T extends FairTrack>(pool: T[], artistKeys: Set<
   return new Set(kept.map(artistKey)).size >= 2 ? kept : pool;
 }
 
+/**
+ * Cool down the creators of the most recent battles, widest window that still leaves two creators.
+ * Small pools (one genre) shrink the window instead of dropping the cooldown altogether,
+ * so the same creator never plays two battles in a row while anyone else is available.
+ * recentArtistKeys: artist keys per battle, newest first.
+ */
+export function withoutRecentCreators<T extends FairTrack>(pool: T[], recentArtistKeys: string[][], windows = [8, 4, 2, 1]): T[] {
+  for (const w of windows) {
+    const cooling = new Set(recentArtistKeys.slice(0, w).flat());
+    const kept = pool.filter((t) => !cooling.has(artistKey(t)));
+    if (new Set(kept.map(artistKey)).size >= 2) return kept;
+  }
+  return pool;
+}
+
 export function pickFairPair<T extends FairTrack>(pool: T[], opts: FairPairOpts): [T, T] {
   if (pool.length < 2) throw new Error("pickFairPair needs at least 2 tracks");
   const rand = opts.rand ?? Math.random;
+  // A creator's other songs count half: one artist with many uploads can't crowd out single-song creators.
+  const byArtist = new Map<string, number>();
+  for (const t of pool) byArtist.set(artistKey(t), (byArtist.get(artistKey(t)) ?? 0) + (opts.judgedCount.get(t.id) ?? 0));
+  const judged = (t: T) => ((opts.judgedCount.get(t.id) ?? 0) + (byArtist.get(artistKey(t)) ?? 0)) / 2;
   const debt = (t: T) =>
-    (opts.judgedCount.get(t.id) ?? 0) / (opts.boostedIds?.has(t.id) ? BOOST_DIVISOR : 1) +
+    judged(t) / (opts.boostedIds?.has(t.id) ? BOOST_DIVISOR : 1) +
     (opts.recentIds?.has(t.id) ? RECENT_PENALTY : 0) +
     (opts.requesterProfileId != null && t.creatorId === opts.requesterProfileId ? OWN_PENALTY : 0);
   const pickRandom = <U>(xs: U[]) => xs[Math.min(xs.length - 1, Math.floor(rand() * xs.length))];

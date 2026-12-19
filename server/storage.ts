@@ -1,4 +1,5 @@
-import { artistKey, pickFairPair, withoutCreators } from "./fairMatch";
+import { artistKey, pickFairPair, withoutCreators, withoutRecentCreators } from "./fairMatch";
+import { blockedPlaybackTrackIds } from "./playbackAudit";
 import { timingSafeEqual } from "crypto";
 import { battleListenTimingOk } from "@shared/battleTiming";
 import {
@@ -2552,11 +2553,12 @@ export class DatabaseStorage implements IStorage {
         ? and(eligibleSql, eq(tracks.genre, genre))
         : eligibleSql
     );
+    pool = pool.filter((t) => !blockedPlaybackTrackIds.has(t.id));
 
     // A battle needs two different artists: widen a single-artist genre to the whole pool.
     const artistCount = (xs: { creatorId: number; artistName?: string | null }[]) => new Set(xs.map(artistKey)).size;
     if (artistCount(pool) < 2) {
-      pool = await db.select().from(tracks).where(eligibleSql);
+      pool = (await db.select().from(tracks).where(eligibleSql)).filter((t) => !blockedPlaybackTrackIds.has(t.id));
     }
 
     if (artistCount(pool) < 2) return null;
@@ -2592,9 +2594,16 @@ export class DatabaseStorage implements IStorage {
       recentTrackIds.add(row.trackAId);
       recentTrackIds.add(row.trackBId);
     }
-    pool = withoutCreators(
+    const recentRows = recentBattleRows.slice(0, BATTLE_FAIRNESS_CREATOR_COOLDOWN_BATTLES);
+    const artistById = await db
+      .select({ id: tracks.id, creatorId: tracks.creatorId, artistName: tracks.artistName })
+      .from(tracks)
+      .where(inArray(tracks.id, recentRows.flatMap((r) => [r.trackAId, r.trackBId]).concat([-1])));
+    const keyOf = new Map(artistById.map((r) => [r.id, artistKey(r)]));
+    pool = withoutRecentCreators(
       pool,
-      await creatorsOf(recentBattleRows.slice(0, BATTLE_FAIRNESS_CREATOR_COOLDOWN_BATTLES).flatMap((r) => [r.trackAId, r.trackBId])),
+      recentRows.map((r) => [keyOf.get(r.trackAId), keyOf.get(r.trackBId)].filter((k): k is string => !!k)),
+      [BATTLE_FAIRNESS_CREATOR_COOLDOWN_BATTLES, 4, 2, 1],
     );
 
     const boostMultiplierByTrackId = await this.getBoostMultiplierByTrackIds(pool.map((t) => t.id));
