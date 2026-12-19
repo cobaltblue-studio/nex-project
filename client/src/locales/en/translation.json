@@ -565,6 +565,7 @@
     "guestPrompt": "You can listen right now. Start with Google to vote — we'll bring you right back here.",
     "guestCta": "Start with Google to vote",
     "startNow": "⚡ Start battle ⚡",
+    "pickGenre": "Or pick a genre",
     "dailyLimit": "Daily limit of {{max}} reached. Come back tomorrow.",
     "loading": "Loading battle…",
     "mySeason": "My season"

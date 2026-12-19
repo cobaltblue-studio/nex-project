@@ -565,6 +565,7 @@
     "guestPrompt": "지금 바로 들어볼 수 있어요. 투표는 Google로 시작한 뒤에 할 수 있고, 끝나면 이 화면으로 돌아옵니다.",
     "guestCta": "Google로 시작하고 투표하기",
     "startNow": "⚡ 배틀 시작 ⚡",
+    "pickGenre": "또는 장르를 골라 배틀",
     "dailyLimit": "오늘 배틀 {{max}}회를 모두 했어요. 내일 다시 만나요.",
     "loading": "배틀 불러오는 중…",
     "mySeason": "나의 시즌"

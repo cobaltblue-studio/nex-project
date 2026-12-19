@@ -564,6 +564,38 @@ export function Battle() {
     refetchInterval: 60000,
   });
 
+  const { data: battleGenres = [] } = useQuery<string[]>({ queryKey: ["/api/battles/genres"] });
+  const genreChoices = battleGenres.filter((g) => g !== "ALL");
+  const genreChips = genreChoices.length > 0 && (
+    <div className="flex w-full flex-col items-center gap-2" data-testid="battle-genre-picker">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-400">{t("battle.pickGenre")}</p>
+      <div className="flex flex-wrap justify-center gap-2">
+        {genreChoices.map((g) =>
+          isAuthenticated ? (
+            <button
+              key={g}
+              type="button"
+              onClick={() => startBattle(g)}
+              data-testid={`button-genre-${g}`}
+              className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-zinc-200 transition-premium hover:border-primary hover:text-primary"
+            >
+              {g}
+            </button>
+          ) : (
+            <a
+              key={g}
+              href={battleLoginHref}
+              data-testid={`link-genre-${g}`}
+              className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-zinc-200 transition-premium hover:border-primary hover:text-primary"
+            >
+              {g}
+            </a>
+          ),
+        )}
+      </div>
+    </div>
+  );
+
   // dailyMax null = no daily limit.
   const dailyMax = dailyCount ? dailyCount.dailyMax : MAX_BATTLE_ROUNDS;
   const displayCount = dailyCount ? Math.min(dailyCount.count, dailyMax ?? Infinity) : 0;
@@ -1074,6 +1106,7 @@ export function Battle() {
                 >
                   {t("battle.guestCta")}
                 </a>
+                {genreChips}
               </div>
             ) : (
               <div className="flex w-full flex-col items-center gap-5">
@@ -1089,6 +1122,7 @@ export function Battle() {
               >
                 {clashNight ? t("battle.clashNightEnter") : t("battle.startNow")}
               </button>
+              {genreChips}
               </div>
             )}
           </motion.div>
