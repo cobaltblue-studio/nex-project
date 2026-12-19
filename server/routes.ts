@@ -3302,7 +3302,8 @@ export async function registerRoutes(
     if (!(await isAdmin(req))) return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
     const track = await storage.moveTrackToBattlePool(Number(req.params.id));
     if (!track) return res.status(404).json({ message: apiMsg("트랙을 찾을 수 없습니다", "Track not found") });
-    res.json({ id: track.id, title: track.title, trackType: track.trackType, status: track.status });
+    const notify = req.body?.notify === true ? await storage.notifyTrackMovedToBattle(track.id) : undefined;
+    res.json({ id: track.id, title: track.title, trackType: track.trackType, status: track.status, notify });
   });
 
   app.post("/api/admin/tracks/:id/notify-playback-issue", isAuthenticated, async (req: any, res) => {

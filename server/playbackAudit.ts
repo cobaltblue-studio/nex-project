@@ -24,7 +24,7 @@ async function runPlaybackAudit(storage: IStorage, label: string): Promise<void>
     .from(tracks)
     .where(and(eq(tracks.isDeleted, false), inArray(tracks.status, [...PUBLIC_TRACK_STATUSES])))
     .orderBy(desc(tracks.createdAt))
-    .limit(200);
+    .limit(2000);
 
   let blocked = 0;
   const nowBlocked = new Set<number>();
@@ -36,6 +36,13 @@ async function runPlaybackAudit(storage: IStorage, label: string): Promise<void>
     if (!playbackUrl) continue;
     const check = await inspectTrackPlaybackAvailability(playbackUrl);
     if (check.status !== "blocked") continue;
+    // Auto-fix what we can: the other stored link (audio vs MV) still plays → use it.
+    const alt = String((playbackUrl === String(row.audioUrl || "").trim() ? row.mvUrl : row.audioUrl) || "").trim();
+    if (alt && alt !== playbackUrl && (await inspectTrackPlaybackAvailability(alt)).status === "ok") {
+      await db.update(tracks).set(row.trackType === "video" ? { mvUrl: alt } : { audioUrl: alt }).where(eq(tracks.id, row.id));
+      console.log(`[playback-audit] auto-fixed #${row.id} → working alternate link`);
+      continue;
+    }
     blocked += 1;
     nowBlocked.add(row.id);
     const issue = describePlaybackIssue(check);

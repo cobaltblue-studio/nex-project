@@ -69,6 +69,7 @@ import {
   sendCreatorFollowedEmail,
   sendTrackPlayedEmail,
   sendTrackPlaybackIssueEmail,
+  sendTrackMovedToBattleEmail,
 } from "./email";
 import { recordServerAnalyticsEvent } from "./analytics";
 import {
@@ -785,6 +786,7 @@ export interface IStorage {
   getB2bDailyPlatformSnapshotExportRows(opts?: { since?: Date }): Promise<B2bDailyPlatformSnapshotRow[]>;
   getB2bCatalogExportRows(): Promise<B2bCatalogExportRow[]>;
   getB2bAiInsightExportRows(): Promise<B2bAiInsightRow[]>;
+  notifyTrackMovedToBattle(trackId: number): Promise<{ notified: boolean; email: { sent: boolean; skipReason?: string; detail?: string } }>;
   notifyTrackPlaybackIssue(trackId: number, issueSummary: string): Promise<{
     notified: boolean;
     email: { sent: boolean; skipReason?: string; detail?: string };
@@ -2305,6 +2307,23 @@ export class DatabaseStorage implements IStorage {
     // This keeps guest play tracking alive without blocking runtime on missing guest-specific columns.
     const guestUserId = `guest:${key.slice(0, 120)}`;
     return this.recordPlay(guestUserId, trackId, { completed: opts?.completed });
+  }
+
+  async notifyTrackMovedToBattle(trackId: number): Promise<{ notified: boolean; email: { sent: boolean; skipReason?: string; detail?: string } }> {
+    const track = await this.getTrack(trackId);
+    const recipientUserId = track?.creator?.userId;
+    if (!recipientUserId) return { notified: false, email: { sent: false, skipReason: "no_creator_user" } };
+    const title = track.title ?? "Your track";
+    await this.createNotification({
+      recipientUserId,
+      type: "track_moved_to_battle",
+      title: "Moved to New Songs",
+      body: `"${title}" was submitted as a music video but is a song, so the NEX team moved it to New Songs. Reply to the email if you disagree.`,
+      trackId,
+      href: `/track/${trackId}`,
+    });
+    const email = await this.emailCreator(recipientUserId, (to) => sendTrackMovedToBattleEmail({ to, trackTitle: title, trackId }));
+    return { notified: true, email };
   }
 
   async moveTrackToBattlePool(id: number): Promise<Track | undefined> {
@@ -5169,7 +5188,9 @@ export class DatabaseStorage implements IStorage {
       return { ...empty, email: { sent: false, skipReason: "no_creator_user" } };
     }
 
-    const dedupeKey = `track:${trackId}:playback-issue:${issueSummary.trim().toLowerCase()}`;
+    // One reminder per week while the link stays broken (weekly playback audit).
+    const week = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+    const dedupeKey = `track:${trackId}:playback-issue:w${week}:${issueSummary.trim().toLowerCase()}`;
     const reserved = await this.markEngagementEmailSent("track_playback_issue", dedupeKey, recipientUserId);
     if (!reserved) {
       return { ...empty, email: { sent: false, skipReason: "duplicate" } };

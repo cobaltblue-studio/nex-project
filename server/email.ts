@@ -19,6 +19,11 @@ function fromAddress(): string {
   return process.env.NEX_EMAIL_FROM?.trim() || "NEX <onboarding@resend.dev>";
 }
 
+/** Creators reply to NEX mail: same contact mailbox as the site footer. */
+function replyToAddress(): string {
+  return process.env.NEX_EMAIL_REPLY_TO?.trim() || "d9ckoblack@gmail.com";
+}
+
 /** Platform-wide announcements — display name NEX Team, same mailbox as transactional mail. */
 export function announcementFromAddress(): string {
   const base = fromAddress();
@@ -184,6 +189,7 @@ export async function sendEmail(opts: {
   html: string;
   text?: string;
   from?: string;
+  replyTo?: string;
 }): Promise<EmailSendResult> {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) {
@@ -205,6 +211,7 @@ export async function sendEmail(opts: {
       },
       body: JSON.stringify({
         from: opts.from?.trim() || fromAddress(),
+        reply_to: opts.replyTo?.trim() || replyToAddress(),
         to: [to],
         subject: opts.subject,
         html: opts.html,
@@ -425,6 +432,28 @@ export async function sendTrackPlaybackIssueEmail(opts: {
   const issue = escapeHtml(opts.issueSummary);
   const href = `${siteOrigin()}/my-tracks`;
   const sunoPrivate = /suno/i.test(opts.issueSummary) && /private/i.test(opts.issueSummary);
+  const embedBlocked = /embed/i.test(opts.issueSummary);
+  if (embedBlocked && !sunoPrivate) {
+    // YouTube "Allow embedding" off: the most common fix, give the exact steps.
+    const stepsEn = "YouTube Studio → Content → open this video → Show more → check <strong style=\"color:#fff;\">Allow embedding</strong> → Save. NEX plays it again within a day, no resubmission needed.";
+    const stepsKo = "YouTube 스튜디오 → 콘텐츠 → 해당 영상 열기 → 자세히 보기 → <strong style=\"color:#fff;\">퍼가기 허용</strong> 체크 → 저장. 다시 제출할 필요 없이 하루 안에 NEX에서 다시 재생됩니다.";
+    const msg = composeBilingualEmail({
+      subjectEn: `Action needed: "${opts.trackTitle}" is not playing on NEX`,
+      subjectKo: `조치 필요: 「${opts.trackTitle}」 NEX에서 재생되지 않습니다`,
+      headlineEn: "Turn on embedding for your video",
+      headlineKo: "영상의 퍼가기 허용을 켜 주세요",
+      englishHtml: `<p style="margin:0 0 12px;"><strong style="color:#fff;">${title}</strong> is not playing on NEX: embedding is turned off for this YouTube video, so it can't play outside YouTube.</p>
+      <p style="margin:0 0 12px;">${stepsEn}</p><p style="margin:0;">Questions? Just reply to this email.</p>`,
+      koreanHtml: `<p style="margin:0 0 12px;"><strong style="color:#fff;">${title}</strong>이(가) NEX에서 재생되지 않습니다. 이 유튜브 영상의 '퍼가기 허용'이 꺼져 있어 유튜브 밖에서는 재생되지 않습니다.</p>
+      <p style="margin:0 0 12px;">${stepsKo}</p><p style="margin:0;">궁금한 점은 이 메일에 답장해 주세요.</p>`,
+      ctaLabelEn: "Open my tracks",
+      ctaLabelKo: "내 트랙 열기",
+      ctaHref: href,
+      textEn: `"${opts.trackTitle}" is not playing on NEX: embedding is off for this YouTube video.\nYouTube Studio > Content > this video > Show more > Allow embedding > Save.\nReply to this email with questions.`,
+      textKo: `"${opts.trackTitle}"이(가) NEX에서 재생되지 않습니다. 유튜브 '퍼가기 허용'이 꺼져 있습니다.\nYouTube 스튜디오 > 콘텐츠 > 해당 영상 > 자세히 보기 > 퍼가기 허용 > 저장.\n궁금한 점은 답장해 주세요.`,
+    });
+    return sendEmail({ to: opts.to, ...msg });
+  }
   const howEn = sunoPrivate
     ? "Open the song on Suno → set visibility to <strong style=\"color:#fff;\">Public</strong> → refresh NEX. Admins cannot flip this for you."
     : "NEX admins cannot fix this for you. Please make the source link public/playable on the original platform, or resubmit with a correct link.";
@@ -461,6 +490,28 @@ export async function sendTrackPlaybackIssueEmail(opts: {
       `사유: ${opts.issueSummary}\n` +
       `${howTextKo}\n` +
       `내 트랙: ${href}`,
+  });
+  return sendEmail({ to: opts.to, ...msg });
+}
+
+/** Admin moved a song that was submitted as a music video into the battle pool. */
+export async function sendTrackMovedToBattleEmail(opts: { to: string; trackTitle: string; trackId: number }): Promise<EmailSendResult> {
+  const title = escapeHtml(opts.trackTitle);
+  const href = `${siteOrigin()}/track/${opts.trackId}`;
+  const msg = composeBilingualEmail({
+    subjectEn: `"${opts.trackTitle}" moved to New Songs so it can battle`,
+    subjectKo: `「${opts.trackTitle}」을(를) 신곡으로 옮겨 배틀에 나갈 수 있게 했습니다`,
+    headlineEn: "Your song is now in the battles",
+    headlineKo: "곡이 이제 배틀에 나갑니다",
+    englishHtml: `<p style="margin:0 0 12px;"><strong style="color:#fff;">${title}</strong> was submitted as a music video, but it is a song. The NEX team moved it to New Songs, so it now enters blind battles and the chart.</p>
+      <p style="margin:0;">If you meant it as a music video or disagree with this change, just reply to this email and we will sort it out.</p>`,
+    koreanHtml: `<p style="margin:0 0 12px;"><strong style="color:#fff;">${title}</strong>은(는) 뮤직비디오로 제출되었지만 노래여서, NEX 운영진이 신곡으로 옮겼습니다. 이제 블라인드 배틀과 차트에 참여합니다.</p>
+      <p style="margin:0;">뮤직비디오로 올리신 의도였거나 이 변경에 불만이 있으시면 이 메일에 답장해 주세요. 바로 확인하겠습니다.</p>`,
+    ctaLabelEn: "See my song",
+    ctaLabelKo: "내 곡 보기",
+    ctaHref: href,
+    textEn: `"${opts.trackTitle}" was submitted as a music video, but it is a song. The NEX team moved it to New Songs so it can enter battles.\nDisagree? Reply to this email.\n${href}`,
+    textKo: `「${opts.trackTitle}」은(는) 뮤직비디오로 제출되었지만 노래여서 NEX 운영진이 신곡으로 옮겨 배틀에 나갈 수 있게 했습니다.\n불만이 있으시면 이 메일에 답장해 주세요.\n${href}`,
   });
   return sendEmail({ to: opts.to, ...msg });
 }

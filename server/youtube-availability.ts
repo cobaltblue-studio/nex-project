@@ -156,6 +156,10 @@ export async function inspectYoutubeVideoAvailability(
   if (oembed && (oembed.status === 403 || oembed.status === 404)) {
     return { status: "blocked", reason: "private_or_removed" };
   }
+  // oEmbed 401 = owner turned off "Allow embedding" (works even when the watch page shows a bot wall).
+  if (oembed && oembed.status === 401) {
+    return { status: "blocked", reason: "embed_blocked" };
+  }
 
   const watch = await fetchHtml(watchUrl);
   if (!watch) return { status: "unknown" };
