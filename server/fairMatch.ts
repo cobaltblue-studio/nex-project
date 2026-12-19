@@ -6,8 +6,10 @@
 export type FairTrack = { id: number; creatorId: number; rankingScore: number; artistName?: string | null };
 
 /** One artist = one key, even across several accounts (same artist name). */
+// "최태범 (Taebeom Choi)" and "최태범" are one artist: drop a trailing (alias) before comparing.
+// ponytail: name-based; an artist who uses unrelated names on one account still splits — union by creatorId if that shows up.
 export const artistKey = (t: { creatorId: number; artistName?: string | null }) =>
-  t.artistName?.trim().toLowerCase() || `profile:${t.creatorId}`;
+  t.artistName?.replace(/\s*[(\[].*[)\]]\s*$/, "").replace(/\s+/g, " ").trim().toLowerCase() || `profile:${t.creatorId}`;
 
 export type FairPairOpts = {
   /** Battles with at least one vote, per track id. */

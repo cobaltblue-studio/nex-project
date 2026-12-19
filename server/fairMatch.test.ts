@@ -118,3 +118,10 @@ describe("creator balance", () => {
     }
   });
 });
+
+describe("artistKey", () => {
+  it("treats a trailing (alias) as the same artist", () => {
+    assert.equal(artistKey({ creatorId: 1, artistName: "최태범 (Taebeom Choi)" }), artistKey({ creatorId: 1, artistName: "최태범" }));
+    assert.notEqual(artistKey({ creatorId: 1, artistName: "A" }), artistKey({ creatorId: 2, artistName: "B" }));
+  });
+});

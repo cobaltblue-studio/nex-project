@@ -85,6 +85,7 @@ import { normalizeStoredTrackLink } from "@shared/normalizeTrackLink";
 import { isCommunityCategorySlug } from "@shared/community";
 import { rejectArtisticIntent } from "./artisticIntent";
 import { describePlaybackIssue, inspectTrackPlaybackAvailability } from "./media-availability";
+import { blockedPlaybackTrackIds } from "./playbackAudit";
 import {
   ensureCommunityEnColumns,
   localizeCommunityComments,
@@ -3315,6 +3316,7 @@ export async function registerRoutes(
       return res.status(400).json({ message: apiMsg("issue는 10~800자여야 합니다", "issue must be 10-800 characters") });
     }
     const result = await storage.notifyTrackPlaybackIssue(Number(req.params.id), issue);
+    blockedPlaybackTrackIds.add(Number(req.params.id)); // admin confirmed it doesn't play: out of battles until the next audit sees it fixed
     res.json(result);
   });
 
