@@ -301,6 +301,12 @@ export default function AdminPanel() {
     retry: false,
   });
 
+  const { data: visitors } = useQuery<{
+    days: { day: string; visitors: number; members: number; page_views: number }[];
+    sources: { source: string; visitors: number }[];
+    pages: { path: string; views: number }[];
+  }>({ queryKey: ["/api/admin/visitors"], enabled: isAdmin, retry: false, staleTime: 0 });
+
   const {
     data: insights,
     isLoading: insightsLoading,
@@ -698,6 +704,50 @@ export default function AdminPanel() {
                     </a>
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="mb-10">
+        <div className="flex items-center gap-3 mb-4">
+          <BarChart3 className="w-4 h-4 text-orange-300" />
+          <p className="text-xs font-black uppercase tracking-[0.14em] text-orange-300">
+            방문자 · Visitors (KST, 14일)
+          </p>
+        </div>
+        {!visitors ? (
+          <div className="border border-white/5 rounded-sm p-8 flex justify-center">
+            <Loader2 className="w-5 h-5 text-zinc-400 animate-spin" />
+          </div>
+        ) : (
+          <div className="grid gap-3 lg:grid-cols-3">
+            <div className="border border-white/5 rounded-sm p-3 bg-black/20 lg:col-span-1">
+              <table className="w-full text-sm">
+                <thead><tr className="text-[11px] text-zinc-400 uppercase text-left"><th>날짜</th><th className="text-right">방문자</th><th className="text-right">회원</th><th className="text-right">페이지뷰</th></tr></thead>
+                <tbody>
+                  {visitors.days.map((d) => (
+                    <tr key={d.day} className="text-white border-t border-white/5">
+                      <td className="py-1">{d.day.slice(5)}</td>
+                      <td className="text-right font-black">{d.visitors}</td>
+                      <td className="text-right text-zinc-300">{d.members}</td>
+                      <td className="text-right text-zinc-300">{d.page_views}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="border border-white/5 rounded-sm p-3 bg-black/20">
+              <p className="text-[11px] text-zinc-400 uppercase mb-2">어디서 왔나 (7일)</p>
+              {visitors.sources.map((r) => (
+                <div key={r.source} className="flex justify-between text-sm text-white py-0.5"><span className="truncate pr-2">{r.source}</span><span className="font-black">{r.visitors}</span></div>
+              ))}
+            </div>
+            <div className="border border-white/5 rounded-sm p-3 bg-black/20">
+              <p className="text-[11px] text-zinc-400 uppercase mb-2">많이 본 페이지 (7일)</p>
+              {visitors.pages.map((r) => (
+                <div key={r.path} className="flex justify-between text-sm text-white py-0.5"><span className="truncate pr-2">{r.path}</span><span className="font-black">{r.views}</span></div>
               ))}
             </div>
           </div>

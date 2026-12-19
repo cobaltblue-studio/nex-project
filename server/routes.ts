@@ -3114,6 +3114,33 @@ export async function registerRoutes(
     }
   });
 
+  // Admin-only: daily visitors (distinct browser sessions) from our own analytics_events, KST days.
+  app.get("/api/admin/visitors", isAuthenticated, async (req: any, res) => {
+    if (!(await isAdmin(req))) {
+      return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
+    }
+    const days = (await db.execute(sql`
+      SELECT to_char((occurred_at AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Seoul', 'YYYY-MM-DD') AS day,
+             count(DISTINCT session_id)::int AS visitors,
+             count(DISTINCT user_id)::int AS members,
+             count(*) FILTER (WHERE event_name = 'page_view')::int AS page_views
+      FROM analytics_events
+      WHERE occurred_at > now() - interval '14 days'
+      GROUP BY 1 ORDER BY 1 DESC`)).rows;
+    const sources = (await db.execute(sql`
+      SELECT coalesce(nullif(properties->>'utm_source',''), nullif(properties->>'referrer_host',''), 'direct') AS source,
+             count(DISTINCT session_id)::int AS visitors
+      FROM analytics_events
+      WHERE event_name = 'session_start' AND occurred_at > now() - interval '7 days'
+      GROUP BY 1 ORDER BY 2 DESC LIMIT 8`)).rows;
+    const pages = (await db.execute(sql`
+      SELECT page_path AS path, count(*)::int AS views
+      FROM analytics_events
+      WHERE event_name = 'page_view' AND occurred_at > now() - interval '7 days' AND page_path IS NOT NULL
+      GROUP BY 1 ORDER BY 2 DESC LIMIT 8`)).rows;
+    res.json({ days, sources, pages });
+  });
+
   app.get("/api/admin/insights", isAuthenticated, async (req: any, res) => {
     if (!(await isAdmin(req))) {
       return res.status(403).json({ message: apiMsg("관리자 권한이 필요합니다", "Admin access required") });
